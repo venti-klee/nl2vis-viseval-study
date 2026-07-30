@@ -1,0 +1,12 @@
+{
+  "provider": "openai-compatible",
+  "base_url": "https://api.deepseek.com",
+  "api_key_env": "NL2VIS_API_KEY",
+  "model": "REPLACE_WITH_EXACT_MODEL_ID",
+  "temperature": 0,
+  "max_tokens": 4096,
+  "timeout_seconds": 120,
+  "repetitions": 2,
+  "table_sample_rows": 10,
+  "prompt_path": "prompts/direct_llm_baseline_zh.txt"
+}

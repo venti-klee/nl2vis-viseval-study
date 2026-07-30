@@ -1,0 +1,108 @@
+{
+  "records": 2524,
+  "unique_keys": 2524,
+  "state_counts": {
+    "refused": 621,
+    "parse_failed": 92,
+    "spec_generated": 1807,
+    "api_failed": 4
+  },
+  "state_definitions": {
+    "api_failed": "request exhausted configured transport retries",
+    "parse_failed": "API returned but the required top-level JSON object was not parsed",
+    "refused": "parsed answerable=false and no generated chart is counted",
+    "missing_spec": "parsed output did not contain a Vega-Lite object",
+    "spec_generated": "a Vega-Lite object exists; this is not a correctness judgment"
+  },
+  "usage": {
+    "prompt_tokens": 4222206,
+    "completion_tokens": 3435446,
+    "total_tokens": 7657652,
+    "prompt_cache_hit_tokens": 1333120,
+    "prompt_cache_miss_tokens": 2889086
+  },
+  "estimated_cost_usd_at_documented_2026_07_30_rates": 1.37013,
+  "latency_seconds": {
+    "count": 2520,
+    "mean": 13.464,
+    "median": 11.3271,
+    "max": 70.5689
+  },
+  "by_table_stratum": {
+    "multiple_table": {
+      "refused": 580,
+      "parse_failed": 89,
+      "spec_generated": 264,
+      "api_failed": 3
+    },
+    "single_table": {
+      "spec_generated": 1543,
+      "refused": 41,
+      "parse_failed": 3,
+      "api_failed": 1
+    }
+  },
+  "by_chart_type": {
+    "Bar": {
+      "refused": 365,
+      "spec_generated": 1189,
+      "parse_failed": 49,
+      "api_failed": 4
+    },
+    "Grouping Line": {
+      "refused": 5,
+      "spec_generated": 19,
+      "parse_failed": 1
+    },
+    "Grouping Scatter": {
+      "spec_generated": 49,
+      "refused": 8,
+      "parse_failed": 1
+    },
+    "Line": {
+      "refused": 27,
+      "spec_generated": 91,
+      "parse_failed": 5
+    },
+    "Pie": {
+      "refused": 185,
+      "parse_failed": 31,
+      "spec_generated": 345
+    },
+    "Scatter": {
+      "spec_generated": 59,
+      "refused": 18,
+      "parse_failed": 3
+    },
+    "Stacked Bar": {
+      "refused": 13,
+      "spec_generated": 55,
+      "parse_failed": 2
+    }
+  },
+  "by_hardness": {
+    "Easy": {
+      "spec_generated": 593,
+      "refused": 26,
+      "parse_failed": 3
+    },
+    "Extra Hard": {
+      "spec_generated": 92,
+      "refused": 131,
+      "parse_failed": 13,
+      "api_failed": 1
+    },
+    "Hard": {
+      "refused": 235,
+      "parse_failed": 39,
+      "spec_generated": 259,
+      "api_failed": 2
+    },
+    "Medium": {
+      "refused": 229,
+      "parse_failed": 37,
+      "spec_generated": 863,
+      "api_failed": 1
+    }
+  }
+}

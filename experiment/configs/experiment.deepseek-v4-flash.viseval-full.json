@@ -1,0 +1,21 @@
+{
+  "provider": "deepseek",
+  "base_url": "https://api.deepseek.com",
+  "api_key_env": "DEEPSEEK_API_KEY",
+  "model": "deepseek-v4-flash",
+  "thinking": {
+    "type": "enabled"
+  },
+  "reasoning_effort": "high",
+  "temperature": 0,
+  "temperature_note": "ignored by DeepSeek in thinking mode; retained only as legacy metadata",
+  "max_tokens": 8192,
+  "timeout_seconds": 180,
+  "transport_retries": 3,
+  "repetitions": 1,
+  "table_sample_rows": 10,
+  "prompt_path": "prompts/direct_llm_baseline_zh.txt",
+  "dataset_version": "VisEval e31f904bce65b029d2b5fa0edb3be786a73a5452",
+  "input_condition": "sample_rows",
+  "irrelevant_tables": false
+}

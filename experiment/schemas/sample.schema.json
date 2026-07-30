@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NL2VIS Standardized Sample",
+  "type": "object",
+  "required": [
+    "sample_id",
+    "dataset",
+    "split",
+    "stratum",
+    "query",
+    "language",
+    "tables",
+    "answerable"
+  ],
+  "properties": {
+    "sample_id": {"type": "string", "minLength": 1},
+    "dataset": {"type": "string", "minLength": 1},
+    "split": {"type": "string"},
+    "stratum": {"type": "string"},
+    "query": {"type": "string", "minLength": 1},
+    "language": {"type": "string"},
+    "tables": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["name", "path", "columns"],
+        "properties": {
+          "name": {"type": "string"},
+          "path": {"type": "string"},
+          "columns": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["name", "type"],
+              "properties": {
+                "name": {"type": "string"},
+                "type": {"enum": ["quantitative", "nominal", "ordinal", "temporal", "unknown"]},
+                "description": {"type": "string"}
+              }
+            }
+          },
+          "sample_rows": {"type": "array", "items": {"type": "object"}}
+        }
+      }
+    },
+    "gold_semantics": {"type": "object"},
+    "valid_interpretations": {"type": "array", "items": {"type": "object"}},
+    "answerable": {"type": "boolean"},
+    "perturbation_group_id": {"type": ["string", "null"]},
+    "ambiguity_group_id": {"type": ["string", "null"]},
+    "source_version": {"type": "string"}
+  }
+}
+

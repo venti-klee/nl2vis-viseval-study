@@ -1,0 +1,8 @@
+dataset,stratum,target_count,group_column,notes
+VisEval,single_table,6,,单表字段聚合排序与视觉合法性
+VisEval,multi_table,4,,多表连接与重复计数
+Robustness-Pairs,paired_robustness,8,perturbation_group_id,依据nvBench-Rob方法构造并完整保留原始与扰动组
+nvBench-2.0,ambiguity,8,ambiguity_group_id,完整保留多解组
+Text2Vis,complex,6,,统计预测异常与多图
+Text2Vis,unanswerable,2,,不可回答任务
+Self-CN,real_query,6,,真实中文口语省略与业务术语

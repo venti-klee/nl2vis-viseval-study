@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this experimental package, please cite this repository and Microsoft VisEval."
+title: "NL2VIS Direct-LLM VisEval Study"
+type: software
+version: 0.1.0
+date-released: 2026-07-30
+repository-code: "https://github.com/venti-klee/nl2vis-viseval-study"
+keywords:
+  - NL2VIS
+  - Vega-Lite
+  - VisEval
+  - large language models
+  - visualization evaluation
+references:
+  - type: software
+    title: "Microsoft VisEval"
+    repository-code: "https://github.com/microsoft/VisEval"
+

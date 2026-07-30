@@ -1,0 +1,55 @@
+{
+  "dataset": "VisEval",
+  "official_repository": "https://github.com/microsoft/VisEval",
+  "source_commit": "e31f904bce65b029d2b5fa0edb3be786a73a5452",
+  "official_visualization_objects": 1150,
+  "official_nl_vis_pairs": 2524,
+  "used_databases": 146,
+  "db_tables_metadata_keys": 166,
+  "referenced_unique_tables": 427,
+  "all_csv_files": 875,
+  "chart_counts": {
+    "Bar": 1607,
+    "Grouping Line": 25,
+    "Grouping Scatter": 58,
+    "Line": 123,
+    "Pie": 561,
+    "Scatter": 80,
+    "Stacked Bar": 70
+  },
+  "hardness_counts": {
+    "Easy": 622,
+    "Extra Hard": 237,
+    "Hard": 535,
+    "Medium": 1130
+  },
+  "table_type_counts": {
+    "multiple": 936,
+    "single": 1588
+  },
+  "nl_queries_per_visualization_object": {
+    "1": 409,
+    "2": 376,
+    "3": 192,
+    "4": 104,
+    "5": 48,
+    "6": 17,
+    "7": 3,
+    "8": 1
+  },
+  "official_irrelevant_tables_included": false,
+  "sample_rows_per_table": 10,
+  "query_meta_mismatches": [
+    {
+      "object_id": "2088@x_name@ASC",
+      "nl_query_count": 1,
+      "query_meta_count": 2,
+      "resolution": "retain every NL query and use query_meta at the same index; ignore surplus metadata"
+    }
+  ],
+  "preparation_notes": [
+    "All 2,524 NL queries are retained; no deduplication by visualization object.",
+    "Relevant tables follow the official Dataset.__get_tables token-matching rule.",
+    "Blind input excludes SQL, VQL, expected series, chart type, and answer metadata."
+  ]
+}

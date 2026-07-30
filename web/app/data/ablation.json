@@ -1,0 +1,4111 @@
+{
+  "experiment": {
+    "title": "仅表信息 vs 完整数据 vs 表信息总结+完整数据",
+    "model": "deepseek-v4-flash",
+    "temperature": 0,
+    "pairs": 15,
+    "calls": 45,
+    "excluded": 5,
+    "humanReviewStatus": "pending"
+  },
+  "summary": {
+    "schema_only": {
+      "calls": 15,
+      "apiSuccess": 15,
+      "parsePass": 15,
+      "schemaPass": 11,
+      "compilePass": 11,
+      "renderPass": 11,
+      "strictPass": 10,
+      "refused": 4,
+      "tokens": 35185
+    },
+    "full_data": {
+      "calls": 15,
+      "apiSuccess": 15,
+      "parsePass": 14,
+      "schemaPass": 9,
+      "compilePass": 11,
+      "renderPass": 10,
+      "strictPass": 9,
+      "refused": 3,
+      "tokens": 98218
+    },
+    "summary_full_data": {
+      "calls": 15,
+      "apiSuccess": 15,
+      "parsePass": 13,
+      "schemaPass": 10,
+      "compilePass": 11,
+      "renderPass": 10,
+      "strictPass": 9,
+      "refused": 2,
+      "tokens": 113217
+    }
+  },
+  "pairs": [
+    {
+      "id": "viseval-64",
+      "dataset": "VisEval",
+      "stratum": "single_table",
+      "language": "en",
+      "query": "Show the apartment type codes and the corresponding number of apartments sorted by the number of apartments in ascending order in a bar chart.",
+      "model": "deepseek-v4-flash",
+      "schemaOnly": {
+        "condition": "schema_only",
+        "label": "仅提供表信息",
+        "runId": "dfd31691-ff52-4775-adc3-9381f7b03ab6",
+        "responseId": "aaf238ba-c626-44cd-9159-e03a8f6740b4",
+        "responseModel": "deepseek-v4-flash",
+        "systemFingerprint": "fp_8b330d02d0_prod0820_fp8_kvcache_20260402",
+        "finishReason": "stop",
+        "status": "succeeded",
+        "parsePass": true,
+        "parseError": null,
+        "answerable": true,
+        "reasonUnanswerable": "",
+        "spec": {
+          "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+          "data": {
+            "name": "source"
+          },
+          "mark": "bar",
+          "transform": [
+            {
+              "aggregate": [
+                {
+                  "op": "count",
+                  "as": "count"
+                }
+              ],
+              "groupby": [
+                "apt_type_code"
+              ]
+            }
+          ],
+          "encoding": {
+            "x": {
+              "field": "apt_type_code",
+              "type": "nominal"
+            },
+            "y": {
+              "field": "count",
+              "type": "quantitative",
+              "sort": {
+                "order": "ascending"
+              }
+            }
+          }
+        },
+        "analysisPlan": {
+          "task": "分组聚合计数并排序的条形图",
+          "tables": [
+            "Apartments"
+          ],
+          "columns": [
+            "apt_type_code"
+          ],
+          "filters": [],
+          "group_by": [
+            "apt_type_code"
+          ],
+          "aggregations": [
+            {
+              "field": "*",
+              "op": "count",
+              "as": "count"
+            }
+          ],
+          "derived_fields": [],
+          "sort": [
+            {
+              "field": "count",
+              "order": "ascending"
+            }
+          ],
+          "chart_type": "bar",
+          "encodings": {
+            "x": "apt_type_code (nominal)",
+            "y": "count (quantitative, sorted ascending)",
+            "color": null,
+            "size": null,
+            "facet": null
+          },
+          "assumptions": [
+            "每个行代表一个公寓，计数即公寓数量"
+          ]
+        },
+        "promptChars": 2158,
+        "fullDataRows": 0,
+        "fullDataBytes": 0,
+        "latency": 11.88,
+        "tokens": 1712,
+        "schemaPass": true,
+        "schemaError": null,
+        "compilePass": true,
+        "renderPass": true,
+        "nonemptyRender": true,
+        "renderError": null,
+        "chartPath": "/charts/ablation/schema_only/viseval-64.svg",
+        "automatedStatus": "strict_pass"
+      },
+      "fullData": {
+        "condition": "full_data",
+        "label": "完整数据上传",
+        "runId": "2e54e9c6-6afb-4d44-9410-801a76bd0881",
+        "responseId": "a5a92811-5ae9-48ca-9ecb-4ff71fd085b4",
+        "responseModel": "deepseek-v4-flash",
+        "systemFingerprint": "fp_8b330d02d0_prod0820_fp8_kvcache_20260402",
+        "finishReason": "stop",
+        "status": "succeeded",
+        "parsePass": true,
+        "parseError": null,
+        "answerable": true,
+        "reasonUnanswerable": "",
+        "spec": {
+          "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+          "data": {
+            "name": "source"
+          },
+          "mark": "bar",
+          "transform": [
+            {
+              "groupby": [
+                "apt_type_code"
+              ],
+              "aggregate": [
+                {
+                  "op": "count",
+                  "as": "count"
+                }
+              ]
+            }
+          ],
+          "encoding": {
+            "x": {
+              "field": "apt_type_code",
+              "type": "nominal",
+              "sort": {
+                "field": "count",
+                "order": "ascending"
+              }
+            },
+            "y": {
+              "field": "count",
+              "type": "quantitative"
+            }
+          }
+        },
+        "analysisPlan": {
+          "task": "计数与排序",
+          "tables": [
+            "Apartments"
+          ],
+          "columns": [
+            "apt_type_code",
+            "count"
+          ],
+          "filters": [],
+          "group_by": [
+            "apt_type_code"
+          ],
+          "aggregations": [
+            {
+              "op": "count",
+              "as": "count"
+            }
+          ],
+          "derived_fields": [
+            "count"
+          ],
+          "sort": [
+            {
+              "field": "count",
+              "order": "ascending"
+            }
+          ],
+          "chart_type": "bar",
+          "encodings": {
+            "x": "apt_type_code (nominal, sorted by count ascending)",
+            "y": "count (quantitative)",
+            "color": null,
+            "size": null,
+            "facet": null
+          },
+          "assumptions": [
+            "公寓类型代码由 apt_type_code 字段表示，公寓数量通过对 apt_id 计数得到，排序按计数升序。"
+          ]
+        },
+        "promptChars": 5568,
+        "fullDataRows": 15,
+        "fullDataBytes": 520,
+        "latency": 18.29,
+        "tokens": 3362,
+        "schemaPass": true,
+        "schemaError": null,
+        "compilePass": true,
+        "renderPass": true,
+        "nonemptyRender": true,
+        "renderError": null,
+        "chartPath": "/charts/ablation/full_data/viseval-64.svg",
+        "automatedStatus": "strict_pass"
+      },
+      "summaryFullData": {
+        "condition": "summary_full_data",
+        "label": "表信息总结 + 完整数据",
+        "runId": "000aa78c-be4e-4a44-876e-c14b76850088",
+        "responseId": "ebf6b0d9-578e-4701-ad0f-45366d534238",
+        "responseModel": "deepseek-v4-flash",
+        "systemFingerprint": "fp_8b330d02d0_prod0820_fp8_kvcache_20260402",
+        "finishReason": "stop",
+        "status": "succeeded",
+        "parsePass": true,
+        "parseError": null,
+        "answerable": true,
+        "reasonUnanswerable": "",
+        "spec": {
+          "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+          "data": {
+            "name": "source"
+          },
+          "mark": "bar",
+          "transform": [
+            {
+              "groupby": [
+                "apt_type_code"
+              ],
+              "aggregate": [
+                {
+                  "op": "count",
+                  "field": "apt_id",
+                  "as": "number_of_apartments"
+                }
+              ]
+            }
+          ],
+          "encoding": {
+            "x": {
+              "field": "apt_type_code",
+              "type": "nominal",
+              "sort": "y"
+            },
+            "y": {
+              "field": "number_of_apartments",
+              "type": "quantitative"
+            }
+          }
+        },
+        "analysisPlan": {
+          "task": "聚合条形图",
+          "tables": [
+            "Apartments"
+          ],
+          "columns": [
+            "apt_type_code",
+            "apt_id"
+          ],
+          "filters": [],
+          "group_by": [
+            "apt_type_code"
+          ],
+          "aggregations": [
+            "count(apt_id) as number_of_apartments"
+          ],
+          "derived_fields": [],
+          "sort": [
+            "number_of_apartments ascending"
+          ],
+          "chart_type": "bar",
+          "encodings": {
+            "x": "apt_type_code",
+            "y": "number_of_apartments",
+            "color": "",
+            "size": "",
+            "facet": ""
+          },
+          "assumptions": []
+        },
+        "promptChars": 8909,
+        "fullDataRows": 15,
+        "fullDataBytes": 520,
+        "latency": 17.3,
+        "tokens": 4298,
+        "schemaPass": true,
+        "schemaError": null,
+        "compilePass": true,
+        "renderPass": true,
+        "nonemptyRender": true,
+        "renderError": null,
+        "chartPath": "/charts/ablation/summary_full_data/viseval-64.svg",
+        "automatedStatus": "strict_pass"
+      },
+      "changedAnswerability": false,
+      "changedAutomatedStatus": false,
+      "humanReview": ""
+    },
+    {
+      "id": "viseval-387",
+      "dataset": "VisEval",
+      "stratum": "single_table",
+      "language": "en",
+      "query": "Draw a scatter chart about the correlation between  Height and  Weight , and colored by attribute Sex.",
+      "model": "deepseek-v4-flash",
+      "schemaOnly": {
+        "condition": "schema_only",
+        "label": "仅提供表信息",
+        "runId": "7ec0f278-f8e4-4788-9117-897b45ed8c5b",
+        "responseId": "d253a76c-52cd-42ca-8633-e89630d8f9a9",
+        "responseModel": "deepseek-v4-flash",
+        "systemFingerprint": "fp_8b330d02d0_prod0820_fp8_kvcache_20260402",
+        "finishReason": "stop",
+        "status": "succeeded",
+        "parsePass": true,
+        "parseError": null,
+        "answerable": true,
+        "reasonUnanswerable": "",
+        "spec": {
+          "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+          "data": {
+            "name": "source"
+          },
+          "mark": "point",
+          "transform": [],
+          "encoding": {
+            "x": {
+              "field": "Height",
+              "type": "quantitative"
+            },
+            "y": {
+              "field": "Weight",
+              "type": "quantitative"
+            },
+            "color": {
+              "field": "Sex",
+              "type": "nominal"
+            }
+          }
+        },
+        "analysisPlan": {
+          "task": "绘制散点图展示Height和Weight的相关性，按Sex着色",
+          "tables": [
+            "people"
+          ],
+          "columns": [
+            "Height",
+            "Weight",
+            "Sex"
+          ],
+          "filters": [],
+          "group_by": [],
+          "aggregations": [],
+          "derived_fields": [],
+          "sort": [],
+          "chart_type": "scatter",
+          "encodings": {
+            "x": "Height",
+            "y": "Weight",
+            "color": "Sex",
+            "size": null,
+            "facet": null
+          },
+          "assumptions": [
+            "散点图中每个点代表一个人，无过滤条件"
+          ]
+        },
+        "promptChars": 2004,
+        "fullDataRows": 0,
+        "fullDataBytes": 0,
+        "latency": 6.52,
+        "tokens": 1159,
+        "schemaPass": true,
+        "schemaError": null,
+        "compilePass": true,
+        "renderPass": true,
+        "nonemptyRender": true,
+        "renderError": null,
+        "chartPath": "/charts/ablation/schema_only/viseval-387.svg",
+        "automatedStatus": "strict_pass"
+      },
+      "fullData": {
+        "condition": "full_data",
+        "label": "完整数据上传",
+        "runId": "7d16cdc8-f673-4ca5-a996-02027aa8d23b",
+        "responseId": "351609de-8429-4035-aff0-13425b685169",
+        "responseModel": "deepseek-v4-flash",
+        "systemFingerprint": "fp_8b330d02d0_prod0820_fp8_kvcache_20260402",
+        "finishReason": "stop",
+        "status": "succeeded",
+        "parsePass": true,
+        "parseError": null,
+        "answerable": true,
+        "reasonUnanswerable": "",
+        "spec": {
+          "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+          "data": {
+            "name": "source"
+          },
+          "mark": "point",
+          "transform": [],
+          "encoding": {
+            "x": {
+              "field": "Height",
+              "type": "quantitative"
+            },
+            "y": {
+              "field": "Weight",
+              "type": "quantitative"
+            },
+            "color": {
+              "field": "Sex",
+              "type": "nominal"
+            }
+          }
+        },
+        "analysisPlan": {
+          "task": "绘制散点图展示身高与体重的相关性，并按性别着色",
+          "tables": [
+            "people"
+          ],
+          "columns": [
+            "Height",
+            "Weight",
+            "Sex"
+          ],
+          "filters": [],
+          "group_by": [],
+          "aggregations": [],
+          "derived_fields": [],
+          "sort": [],
+          "chart_type": "scatter",
+          "encodings": {
+            "x": "Height",
+            "y": "Weight",
+            "color": "Sex",
+            "size": null,
+            "facet": null
+          },
+          "assumptions": []
+        },
+        "promptChars": 3731,
+        "fullDataRows": 9,
+        "fullDataBytes": 445,
+        "latency": 5.13,
+        "tokens": 1786,
+        "schemaPass": true,
+        "schemaError": null,
+        "compilePass": true,
+        "renderPass": true,
+        "nonemptyRender": true,
+        "renderError": null,
+        "chartPath": "/charts/ablation/full_data/viseval-387.svg",
+        "automatedStatus": "strict_pass"
+      },
+      "summaryFullData": {
+        "condition": "summary_full_data",
+        "label": "表信息总结 + 完整数据",
+        "runId": "9138bc5a-8367-4e91-aaf7-1cb614365c06",
+        "responseId": "fc8422d1-9b3a-475f-905c-230225f57e14",
+        "responseModel": "deepseek-v4-flash",
+        "systemFingerprint": "fp_8b330d02d0_prod0820_fp8_kvcache_20260402",
+        "finishReason": "stop",
+        "status": "succeeded",
+        "parsePass": true,
+        "parseError": null,
+        "answerable": true,
+        "reasonUnanswerable": "",
+        "spec": {
+          "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+          "data": {
+            "name": "source"
+          },
+          "mark": "point",
+          "transform": [],
+          "encoding": {
+            "x": {
+              "field": "Height",
+              "type": "quantitative"
+            },
+            "y": {
+              "field": "Weight",
+              "type": "quantitative"
+            },
+            "color": {
+              "field": "Sex",
+              "type": "nominal"
+            }
+          }
+        },
+        "analysisPlan": {
+          "task": "绘制散点图，展示Height与Weight的相关性，并按Sex着色",
+          "tables": [
+            "people"
+          ],
+          "columns": [
+            "Height",
+            "Weight",
+            "Sex"
+          ],
+          "filters": [],
+          "group_by": [],
+          "aggregations": [],
+          "derived_fields": [],
+          "sort": [],
+          "chart_type": "scatter",
+          "encodings": {
+            "x": "Height",
+            "y": "Weight",
+            "color": "Sex",
+            "size": null,
+            "facet": null
+          },
+          "assumptions": [
+            "用户希望直接使用原始数据点绘制散点图，无需聚合或过滤。"
+          ]
+        },
+        "promptChars": 7090,
+        "fullDataRows": 9,
+        "fullDataBytes": 445,
+        "latency": 5.3,
+        "tokens": 2654,
+        "schemaPass": true,
+        "schemaError": null,
+        "compilePass": true,
+        "renderPass": true,
+        "nonemptyRender": true,
+        "renderError": null,
+        "chartPath": "/charts/ablation/summary_full_data/viseval-387.svg",
+        "automatedStatus": "strict_pass"
+      },
+      "changedAnswerability": false,
+      "changedAutomatedStatus": false,
+      "humanReview": ""
+    },
+    {
+      "id": "viseval-4008",
+      "dataset": "VisEval",
+      "stratum": "single_table",
+      "language": "en",
+      "query": "Display the trend of average horsepower changes over the years for cars with 4 or 6 cylinders using a grouped line chart, colored by Cylinders. Show the trend from 1975 to 1979.",
+      "model": "deepseek-v4-flash",
+      "schemaOnly": {
+        "condition": "schema_only",
+        "label": "仅提供表信息",
+        "runId": "75e7da2d-2d0d-43ff-947a-7aee46bc7fc3",
+        "responseId": "f3b16c98-a33a-46d7-95c1-f58833bfbcc2",
+        "responseModel": "deepseek-v4-flash",
+        "systemFingerprint": "fp_8b330d02d0_prod0820_fp8_kvcache_20260402",
+        "finishReason": "stop",
+        "status": "succeeded",
+        "parsePass": true,
+        "parseError": null,
+        "answerable": true,
+        "reasonUnanswerable": "",
+        "spec": {
+          "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+          "data": {
+            "name": "source"
+          },
+          "mark": "line",
+          "transform": [
+            {
+              "filter": "datum.Cylinders === 4 || datum.Cylinders === 6"
+            },
+            {
+              "filter": "datum.Year >= 1975 && datum.Year <= 1979"
+            },
+            {
+              "aggregate": [
+                {
+                  "op": "mean",
+                  "field": "Horsepower",
+                  "as": "avg_hp"
+                }
+              ],
+              "groupby": [
+                "Year",
+                "Cylinders"
+              ]
+            }
+          ],
+          "encoding": {
+            "x": {
+              "field": "Year",
+              "type": "quantitative",
+              "title": "Year"
+            },
+            "y": {
+              "field": "avg_hp",
+              "type": "quantitative",
+              "title": "Average Horsepower"
+            },
+            "color": {
+              "field": "Cylinders",
+              "type": "nominal",
+              "title": "Cylinders"
+            }
+          }
+        },
+        "analysisPlan": {
+          "task": "显示趋势折线图",
+          "tables": [
+            "cars_data"
+          ],
+          "columns": [
+            "Year",
+            "Horsepower",
+            "Cylinders"
+          ],
+          "filters": [
+            "Cylinders == 4 or Cylinders == 6",
+            "Year between 1975 and 1979"
+          ],
+          "group_by": [
+            "Year",
+            "Cylinders"
+          ],
+          "aggregations": [
+            {
+              "op": "mean",
+              "field": "Horsepower",
+              "as": "avg_hp"
+            }
+          ],
+          "derived_fields": [],
+          "sort": [
+            "x ascending"
+          ],
+          "chart_type": "line",
+          "encodings": {
+            "x": {
+              "field": "Year",
+              "type": "quantitative"
+            },
+            "y": {
+              "field": "avg_hp",
+              "type": "quantitative"
+            },
+            "color": {
+              "field": "Cylinders",
+              "type": "nominal"
+            },
+            "size": null,
+            "facet": null
+          },
+          "assumptions": [
+            "Cylinders 字段包含整数值 4 和 6",
+            "Year 字段值为整数年份，可直接用于过滤范围"
+          ]
+        },
+        "promptChars": 2244,
+        "fullDataRows": 0,
+        "fullDataBytes": 0,
+        "latency": 14.53,
+        "tokens": 1961,
+        "schemaPass": true,
+        "schemaError": null,
+        "compilePass": true,
+        "renderPass": true,
+        "nonemptyRender": true,
+        "renderError": null,
+        "chartPath": "/charts/ablation/schema_only/viseval-4008.svg",
+        "automatedStatus": "strict_pass"
+      },
+      "fullData": {
+        "condition": "full_data",
+        "label": "完整数据上传",
+        "runId": "ae3fa61f-40f6-4ec0-9236-af644034c58f",
+        "responseId": "862a4feb-60b5-451f-a0be-42e2725a04f0",
+        "responseModel": "deepseek-v4-flash",
+        "systemFingerprint": "fp_8b330d02d0_prod0820_fp8_kvcache_20260402",
+        "finishReason": "stop",
+        "status": "succeeded",
+        "parsePass": true,
+        "parseError": null,
+        "answerable": true,
+        "reasonUnanswerable": "",
+        "spec": {
+          "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+          "data": {
+            "name": "source"
+          },
+          "mark": {
+            "type": "line",
+            "point": true
+          },
+          "transform": [
+            {
+              "filter": {
+                "field": "Cylinders",
+                "oneOf": [
+                  4,
+                  6
+                ]
+              }
+            },
+            {
+              "filter": {
+                "field": "Year",
+                "gte": 1975,
+                "lte": 1979
+              }
+            },
+            {
+              "aggregate": [
+                {
+                  "op": "mean",
+                  "field": "Horsepower",
+                  "as": "avg_horsepower"
+                }
+              ],
+              "groupby": [
+                "Year",
+                "Cylinders"
+              ]
+            }
+          ],
+          "encoding": {
+            "x": {
+              "field": "Year",
+              "type": "quantitative",
+              "title": "Year"
+            },
+            "y": {
+              "field": "avg_horsepower",
+              "type": "quantitative",
+              "title": "Average Horsepower"
+            },
+            "color": {
+              "field": "Cylinders",
+              "type": "nominal",
+              "title": "Cylinders"
+            }
+          }
+        },
+        "analysisPlan": {
+          "task": "展示按缸数分组的平均马力随年份变化的趋势，使用分组折线图",
+          "tables": [
+            "cars_data"
+          ],
+          "columns": [
+            "Year",
+            "Cylinders",
+            "Horsepower"
+          ],
+          "filters": [
+            "Cylinders 为 4 或 6",
+            "Year 在 1975 到 1979 之间（包含）"
+          ],
+          "group_by": [
+            "Year",
+            "Cylinders"
+          ],
+          "aggregations": [
+            "计算 Horsepower 的平均值（mean）"
+          ],
+          "derived_fields": [],
+          "sort": [],
+          "chart_type": "line chart（分组折线图）",
+          "encodings": {
+            "x": "Year（定量）",
+            "y": "平均马力（定量）",
+            "color": "Cylinders（名义）",
+            "size": "",
+            "facet": ""
+          },
+          "assumptions": [
+            "Year 字段可直接作为数值处理",
+            "Horsepower 中的空值在计算均值时被自动忽略"
+          ]
+        },
+        "promptChars": 91444,
+        "fullDataRows": 406,
+        "fullDataBytes": 14129,
+        "latency": 17.99,
+        "tokens": 32805,
+        "schemaPass": false,
+        "schemaError": ": {'$schema': 'https://vega.github.io/schema/vega-lite/v6.json', 'data': {'name': 'source'}, 'mark': {'type': 'line', 'point': True}, 'transform': [{'filter': {'field': 'Cylinders', 'oneOf': [4, 6]}}, {'filter': {'field': 'Year', 'gte': 1975, 'lte': 1979}}, {'aggregate': [{'op': 'mean', 'field': 'Horsepower', 'as': 'avg_horsepower'}], 'groupby': ['Year', 'Cylinders']}], 'encoding': {'x': {'field': 'Year', 'type': 'quantitative', 'title': 'Year'}, 'y': {'field': 'avg_horsepower', 'type': 'quantitative', 'title': 'Average Horsepower'}, 'color': {'field': 'Cylinders', 'type': 'nominal', 'title': 'Cylinders'}}} is not valid under any of the given schemas",
+        "compilePass": true,
+        "renderPass": true,
+        "nonemptyRender": true,
+        "renderError": null,
+        "chartPath": "/charts/ablation/full_data/viseval-4008.svg",
+        "automatedStatus": "failed"
+      },
+      "summaryFullData": {
+        "condition": "summary_full_data",
+        "label": "表信息总结 + 完整数据",
+        "runId": "489aa6f7-5650-4f89-8538-aaee16f07c51",
+        "responseId": "4284c529-e443-49c2-b82e-f2266960598c",
+        "responseModel": "deepseek-v4-flash",
+        "systemFingerprint": "fp_8b330d02d0_prod0820_fp8_kvcache_20260402",
+        "finishReason": "stop",
+        "status": "succeeded",
+        "parsePass": true,
+        "parseError": null,
+        "answerable": true,
+        "reasonUnanswerable": "",
+        "spec": {
+          "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+          "data": {
+            "name": "source"
+          },
+          "mark": {
+            "type": "line",
+            "point": true
+          },
+          "transform": [
+            {
+              "filter": {
+                "and": [
+                  {
+                    "field": "Cylinders",
+                    "oneOf": [
+                      4,
+                      6
+                    ]
+                  },
+                  {
+                    "field": "Year",
+                    "range": [
+                      1975,
+                      1979
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "aggregate": [
+                {
+                  "op": "mean",
+                  "field": "Horsepower",
+                  "as": "avg_hp"
+                }
+              ],
+              "groupby": [
+                "Year",
+                "Cylinders"
+              ]
+            }
+          ],
+          "encoding": {
+            "x": {
+              "field": "Year",
+              "type": "quantitative",
+              "axis": {
+                "title": "Year"
+              }
+            },
+            "y": {
+              "field": "avg_hp",
+              "type": "quantitative",
+              "axis": {
+                "title": "Average Horsepower"
+              }
+            },
+            "color": {
+              "field": "Cylinders",
+              "type": "nominal",
+              "legend": {
+                "title": "Cylinders"
+              }
+            }
+          }
+        },
+        "analysisPlan": {
+          "task": "显示4缸和6缸汽车平均马力在1975-1979年间的变化趋势，使用分组折线图，按气缸数着色",
+          "tables": [
+            "cars_data"
+          ],
+          "columns": [
+            "Cylinders",
+            "Horsepower",
+            "Year"
+          ],
+          "filters": [
+            "Cylinders == 4 or Cylinders == 6",
+            "Year >= 1975 and Year <= 1979"
+          ],
+          "group_by": [
+            "Year",
+            "Cylinders"
+          ],
+          "aggregations": [
+            "mean(Horsepower) as avg_hp"
+          ],
+          "derived_fields": [],
+          "sort": [
+            "Year ascending"
+          ],
+          "chart_type": "line",
+          "encodings": {
+            "x": "Year (quantitative)",
+            "y": "Mean of Horsepower (quantitative)",
+            "color": "Cylinders (nominal)",
+            "size": null,
+            "facet": null
+          },
+          "assumptions": [
+            "Cylinders 4 和 6 被视为分类变量",
+            "年份范围精确为 1975 至 1979（包含）"
+          ]
+        },
+        "promptChars": 94811,
+        "fullDataRows": 406,
+        "fullDataBytes": 14129,
+        "latency": 12.95,
+        "tokens": 33534,
+        "schemaPass": true,
+        "schemaError": null,
+        "compilePass": true,
+        "renderPass": true,
+        "nonemptyRender": true,
+        "renderError": null,
+        "chartPath": "/charts/ablation/summary_full_data/viseval-4008.svg",
+        "automatedStatus": "strict_pass"
+      },
+      "changedAnswerability": false,
+      "changedAutomatedStatus": true,
+      "humanReview": ""
+    },
+    {
+      "id": "viseval-146",
+      "dataset": "VisEval",
+      "stratum": "multi_table",
+      "language": "en",
+      "query": "A stacked bar chart showing the number of faults for different fault short name and skills required to fix them. The x-axis is falut short name and group by skill description.",
+      "model": "deepseek-v4-flash",
+      "schemaOnly": {
+        "condition": "schema_only",
+        "label": "仅提供表信息",
+        "runId": "8a2dbd0c-716b-4da5-b080-748d428f68c3",
+        "responseId": "1bcdd63f-43e7-413d-89a4-c6306fabc8bc",
+        "responseModel": "deepseek-v4-flash",
+        "systemFingerprint": "fp_8b330d02d0_prod0820_fp8_kvcache_20260402",
+        "finishReason": "stop",
+        "status": "succeeded",
+        "parsePass": true,
+        "parseError": null,
+        "answerable": true,
+        "reasonUnanswerable": "",
+        "spec": {
+          "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+          "data": {
+            "name": "source"
+          },
+          "mark": {
+            "type": "bar",
+            "tooltip": true
+          },
+          "encoding": {
+            "x": {
+              "field": "fault_short_name",
+              "type": "nominal",
+              "title": "Fault Short Name"
+            },
+            "y": {
+              "aggregate": "count",
+              "type": "quantitative",
+              "title": "Number of Faults"
+            },
+            "color": {
+              "field": "skill_description",
+              "type": "nominal",
+              "title": "Skill Description"
+            }
+          }
+        },
+        "analysisPlan": {
+          "task": "堆叠条形图：展示不同故障简称的故障数量，并按所需技能描述分组堆叠",
+          "tables": [
+            "Part_Faults",
+            "Skills_Required_To_Fix",
+            "Skills"
+          ],
+          "columns": [
+            "fault_short_name",
+            "skill_description"
+          ],
+          "filters": [],
+          "group_by": [
+            "fault_short_name",
+            "skill_description"
+          ],
+          "aggregations": [
+            {
+              "count": "*",
+              "as": "Number of Faults"
+            }
+          ],
+          "derived_fields": [],
+          "sort": [],
+          "chart_type": "stacked bar chart",
+          "encodings": {
+            "x": "fault_short_name (nominal)",
+            "y": "count(*) (quantitative)",
+            "color": "skill_description (nominal)",
+            "size": null,
+            "facet": null
+          },
+          "assumptions": [
+            "假设数据源 source 已通过 part_fault_id 和 skill_id 连接了 Part_Faults、Skills_Required_To_Fix 和 Skills 三张表，因此 fault_short_name 和 skill_description 字段可直接使用。",
+            "每个故障只对应一个技能（Skills_Required_To_Fix 与 Part_Faults 行数相同），若存在一对多关系则只取第一个技能，但当前假设无此情况。"
+          ]
+        },
+        "promptChars": 2595,
+        "fullDataRows": 0,
+        "fullDataBytes": 0,
+        "latency": 39.18,
+        "tokens": 4057,
+        "schemaPass": true,
+        "schemaError": null,
+        "compilePass": true,
+        "renderPass": true,
+        "nonemptyRender": true,
+        "renderError": null,
+        "chartPath": "/charts/ablation/schema_only/viseval-146.svg",
+        "automatedStatus": "strict_pass"
+      },
+      "fullData": {
+        "condition": "full_data",
+        "label": "完整数据上传",
+        "runId": "926075ac-5a0e-4849-9dfa-c9bb9d557b7a",
+        "responseId": "b5d3bee8-078e-4fac-904d-b6a68b61d559",
+        "responseModel": "deepseek-v4-flash",
+        "systemFingerprint": "fp_8b330d02d0_prod0820_fp8_kvcache_20260402",
+        "finishReason": "stop",
+        "status": "succeeded",
+        "parsePass": true,
+        "parseError": null,
+        "answerable": false,
+        "reasonUnanswerable": "需要连接 Part_Faults、Skills_Required_To_Fix 和 Skills 三张表才能获得故障短名与技能描述的关联，进而进行计数。但 Vega-Lite 规范的数据入口只能使用单一命名数据源（source），无法引用其他数据表进行 lookup 或 join 操作，因此无法在单数据源限制下无损完成此多表任务。",
+        "spec": null,
+        "analysisPlan": {
+          "task": "堆叠条形图",
+          "tables": [
+            "Part_Faults",
+            "Skills_Required_To_Fix",
+            "Skills"
+          ],
+          "columns": [
+            "fault_short_name",
+            "skill_description"
+          ],
+          "filters": [],
+          "group_by": [
+            "fault_short_name",
+            "skill_description"
+          ],
+          "aggregations": [
+            "count()"
+          ],
+          "derived_fields": [],
+          "sort": [],
+          "chart_type": "stacked bar",
+          "encodings": {
+            "x": "fault_short_name",
+            "y": "count",
+            "color": "skill_description",
+            "size": null,
+            "facet": null
+          },
+          "assumptions": [
+            "每个故障实例可能对应多个技能，计数按故障-技能关联行计算"
+          ]
+        },
+        "promptChars": 6875,
+        "fullDataRows": 33,
+        "fullDataBytes": 658,
+        "latency": 22.15,
+        "tokens": 3751,
+        "schemaPass": null,
+        "schemaError": null,
+        "compilePass": null,
+        "renderPass": null,
+        "nonemptyRender": null,
+        "renderError": null,
+        "chartPath": null,
+        "automatedStatus": "refused"
+      },
+      "summaryFullData": {
+        "condition": "summary_full_data",
+        "label": "表信息总结 + 完整数据",
+        "runId": "9d44841f-0c63-4164-8b55-61adb31e478f",
+        "responseId": "a1171aa2-7bf8-43fa-9890-bec01c1cc746",
+        "responseModel": "deepseek-v4-flash",
+        "systemFingerprint": "fp_8b330d02d0_prod0820_fp8_kvcache_20260402",
+        "finishReason": "stop",
+        "status": "succeeded",
+        "parsePass": false,
+        "parseError": "Expecting ',' delimiter: line 3 column 167 (char 191)",
+        "answerable": null,
+        "reasonUnanswerable": null,
+        "spec": null,
+        "analysisPlan": null,
+        "promptChars": 11625,
+        "fullDataRows": 33,
+        "fullDataBytes": 658,
+        "latency": 19.19,
+        "tokens": 4806,
+        "schemaPass": null,
+        "schemaError": null,
+        "compilePass": null,
+        "renderPass": null,
+        "nonemptyRender": null,
+        "renderError": null,
+        "chartPath": null,
+        "automatedStatus": "failed"
+      },
+      "changedAnswerability": true,
+      "changedAutomatedStatus": true,
+      "humanReview": ""
+    },
+    {
+      "id": "viseval-4019",
+      "dataset": "VisEval",
+      "stratum": "multi_table",
+      "language": "en",
+      "query": "How many orders are there for each product? Show the number of deliveries in different status by stacked bar chart.",
+      "model": "deepseek-v4-flash",
+      "schemaOnly": {
+        "condition": "schema_only",
+        "label": "仅提供表信息",
+        "runId": "dc73a402-b584-4519-89d0-36461a9bf31a",
+        "responseId": "ea4eb1ac-f156-4189-95e5-75c3639e6e9f",
+        "responseModel": "deepseek-v4-flash",
+        "systemFingerprint": "fp_8b330d02d0_prod0820_fp8_kvcache_20260402",
+        "finishReason": "stop",
+        "status": "succeeded",
+        "parsePass": true,
+        "parseError": null,
+        "answerable": false,
+        "reasonUnanswerable": "需要关联 Products、Actual_Order_Products 和 Actual_Orders 三个表来计算每个产品在不同订单状态下的订单数量，但 Vega-Lite 规范仅允许一个名为 source 的数据入口，无法同时加载多个表进行关联或通过 datasets 定义其他数据集（评测器只绑定 source），因此无法无损完成多表连接任务。",
+        "spec": null,
+        "analysisPlan": {
+          "task": "堆叠条形图：每个产品的订单数，按订单状态分组",
+          "tables": [
+            "Products",
+            "Actual_Order_Products",
+            "Actual_Orders"
+          ],
+          "columns": [
+            "product_name",
+            "order_status_code",
+            "actual_order_id"
+          ],
+          "filters": [],
+          "group_by": [
+            "product_name",
+            "order_status_code"
+          ],
+          "aggregations": [
+            "计数 actual_order_id (或COUNT(*))"
+          ],
+          "derived_fields": [],
+          "sort": [],
+          "chart_type": "堆叠条形图 (stacked bar)",
+          "encodings": {
+            "x": "product_name (nominal)",
+            "y": "count of orders (quantitative)",
+            "color": "order_status_code (nominal)",
+            "size": "",
+            "facet": ""
+          },
+          "assumptions": [
+            "假设 'deliveries in different status' 对应 Actual_Orders 的 order_status_code",
+            "假设每个 product_id 与 actual_order_id 组合唯一（即单行表示一个订单中的一个产品）"
+          ]
+        },
+        "promptChars": 2560,
+        "fullDataRows": 0,
+        "fullDataBytes": 0,
+        "latency": 35.73,
+        "tokens": 3789,
+        "schemaPass": null,
+        "schemaError": null,
+        "compilePass": null,
+        "renderPass": null,
+        "nonemptyRender": null,
+        "renderError": null,
+        "chartPath": null,
+        "automatedStatus": "refused"
+      },
+      "fullData": {
+        "condition": "full_data",
+        "label": "完整数据上传",
+        "runId": "c489aad8-2380-4874-b81e-2f1fe7a2c013",
+        "responseId": "06084126-5525-4e88-b5e8-8d0273445111",
+        "responseModel": "deepseek-v4-flash",
+        "systemFingerprint": "fp_8b330d02d0_prod0820_fp8_kvcache_20260402",
+        "finishReason": "stop",
+        "status": "succeeded",
+        "parsePass": false,
+        "parseError": "Expecting ',' delimiter: line 3 column 189 (char 213)",
+        "answerable": null,
+        "reasonUnanswerable": null,
+        "spec": null,
+        "analysisPlan": null,
+        "promptChars": 7317,
+        "fullDataRows": 36,
+        "fullDataBytes": 930,
+        "latency": 25.07,
+        "tokens": 4019,
+        "schemaPass": null,
+        "schemaError": null,
+        "compilePass": null,
+        "renderPass": null,
+        "nonemptyRender": null,
+        "renderError": null,
+        "chartPath": null,
+        "automatedStatus": "failed"
+      },
+      "summaryFullData": {
+        "condition": "summary_full_data",
+        "label": "表信息总结 + 完整数据",
+        "runId": "7a89b93e-b70e-4868-968f-0db22eecfcbc",
+        "responseId": "71978975-6b79-49a4-aad2-86345d34820c",
+        "responseModel": "deepseek-v4-flash",
+        "systemFingerprint": "fp_8b330d02d0_prod0820_fp8_kvcache_20260402",
+        "finishReason": "stop",
+        "status": "succeeded",
+        "parsePass": false,
+        "parseError": "Expecting ',' delimiter: line 3 column 133 (char 157)",
+        "answerable": null,
+        "reasonUnanswerable": null,
+        "spec": null,
+        "analysisPlan": null,
+        "promptChars": 12492,
+        "fullDataRows": 36,
+        "fullDataBytes": 930,
+        "latency": 15.26,
+        "tokens": 4882,
+        "schemaPass": null,
+        "schemaError": null,
+        "compilePass": null,
+        "renderPass": null,
+        "nonemptyRender": null,
+        "renderError": null,
+        "chartPath": null,
+        "automatedStatus": "failed"
+      },
+      "changedAnswerability": true,
+      "changedAutomatedStatus": true,
+      "humanReview": ""
+    },
+    {
+      "id": "robust-1556-original",
+      "dataset": "Robustness-Pairs",
+      "stratum": "paired_robustness",
+      "language": "en",
+      "query": "For all employees who have the letters D or S in their first name, visualize a line chart about the change of  salary over  hire_date .",
+      "model": "deepseek-v4-flash",
+      "schemaOnly": {
+        "condition": "schema_only",
+        "label": "仅提供表信息",
+        "runId": "2726a1da-8774-4509-afa5-ee157fcf7e2a",
+        "responseId": "02c1a479-3805-4680-b573-81bf26363b0c",
+        "responseModel": "deepseek-v4-flash",
+        "systemFingerprint": "fp_8b330d02d0_prod0820_fp8_kvcache_20260402",
+        "finishReason": "stop",
+        "status": "succeeded",
+        "parsePass": true,
+        "parseError": null,
+        "answerable": true,
+        "reasonUnanswerable": "",
+        "spec": {
+          "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+          "data": {
+            "name": "source"
+          },
+          "mark": "line",
+          "transform": [
+            {
+              "filter": "regexp(datum.FIRST_NAME, '[DS]', 'i')"
+            },
+            {
+              "aggregate": [
+                {
+                  "field": "SALARY",
+                  "op": "mean",
+                  "as": "avg_salary"
+                }
+              ],
+              "groupby": [
+                "HIRE_DATE"
+              ]
+            }
+          ],
+          "encoding": {
+            "x": {
+              "field": "HIRE_DATE",
+              "type": "temporal",
+              "sort": {
+                "field": "HIRE_DATE",
+                "order": "ascending"
+              }
+            },
+            "y": {
+              "field": "avg_salary",
+              "type": "quantitative"
+            }
+          }
+        },
+        "analysisPlan": {
+          "task": "绘制折线图：展示名字含 D 或 S 的员工平均工资随入职时间的变化趋势",
+          "tables": [
+            "employees"
+          ],
+          "columns": [
+            "FIRST_NAME",
+            "HIRE_DATE",
+            "SALARY"
+          ],
+          "filters": [
+            "FIRST_NAME 包含字母 D 或 S（忽略大小写）"
+          ],
+          "group_by": [
+            "HIRE_DATE"
+          ],
+          "aggregations": [
+            "SALARY 平均值（avg_salary）"
+          ],
+          "derived_fields": [],
+          "sort": [
+            "HIRE_DATE 升序"
+          ],
+          "chart_type": "line",
+          "encodings": {
+            "x": "HIRE_DATE (temporal)",
+            "y": "avg_salary (quantitative)",
+            "color": "",
+            "size": "",
+            "facet": ""
+          },
+          "assumptions": [
+            "假设用户希望看到平均工资随时间的变化（因为每个员工只有一个工资值，折线图需聚合）",
+            "假设字母大小写不敏感，使用忽略大小写的正则匹配 D 或 S"
+          ]
+        },
+        "promptChars": 2432,
+        "fullDataRows": 0,
+        "fullDataBytes": 0,
+        "latency": 25.68,
+        "tokens": 2811,
+        "schemaPass": true,
+        "schemaError": null,
+        "compilePass": true,
+        "renderPass": true,
+        "nonemptyRender": false,
+        "renderError": "Rendered SVG contains no graphical data marks",
+        "chartPath": "/charts/ablation/schema_only/robust-1556-original.svg",
+        "automatedStatus": "failed"
+      },
+      "fullData": {
+        "condition": "full_data",
+        "label": "完整数据上传",
+        "runId": "27bd53c3-9186-435f-8670-16337aa2dd0d",
+        "responseId": "c8f99d9b-749f-4626-b143-e9b7d881a9cd",
+        "responseModel": "deepseek-v4-flash",
+        "systemFingerprint": "fp_8b330d02d0_prod0820_fp8_kvcache_20260402",
+        "finishReason": "stop",
+        "status": "succeeded",
+        "parsePass": true,
+        "parseError": null,
+        "answerable": true,
+        "reasonUnanswerable": "",
+        "spec": {
+          "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+          "data": {
+            "name": "source"
+          },
+          "mark": "line",
+          "transform": [
+            {
+              "filter": "indexof(datum.FIRST_NAME, 'D') >= 0 || indexof(datum.FIRST_NAME, 'S') >= 0"
+            }
+          ],
+          "encoding": {
+            "x": {
+              "field": "HIRE_DATE",
+              "type": "temporal"
+            },
+            "y": {
+              "field": "SALARY",
+              "type": "quantitative"
+            }
+          }
+        },
+        "analysisPlan": {
+          "task": "筛选出名字中包含字母 D 或 S 的员工，绘制薪资随雇佣日期变化的折线图",
+          "tables": [
+            "employees"
+          ],
+          "columns": [
+            "FIRST_NAME",
+            "HIRE_DATE",
+            "SALARY"
+          ],
+          "filters": [
+            "FIRST_NAME 中包含字母 'D' 或 'S'（区分大小写）"
+          ],
+          "group_by": [],
+          "aggregations": [],
+          "derived_fields": [],
+          "sort": [
+            "按 HIRE_DATE 升序"
+          ],
+          "chart_type": "line",
+          "encodings": {
+            "x": "HIRE_DATE (temporal)",
+            "y": "SALARY (quantitative)",
+            "color": "无",
+            "size": "无",
+            "facet": "无"
+          },
+          "assumptions": [
+            "每个员工只有一条记录，因此折线图通过连接所有筛选后的点展示整体薪资随雇佣日期的变化趋势",
+            "字母匹配时区分大小写，仅匹配大写 'D' 和 'S'（数据中 FIRST_NAME 首字母大写）"
+          ]
+        },
+        "promptChars": 41038,
+        "fullDataRows": 107,
+        "fullDataBytes": 8208,
+        "latency": 17.59,
+        "tokens": 15436,
+        "schemaPass": true,
+        "schemaError": null,
+        "compilePass": true,
+        "renderPass": true,
+        "nonemptyRender": true,
+        "renderError": null,
+        "chartPath": "/charts/ablation/full_data/robust-1556-original.svg",
+        "automatedStatus": "strict_pass"
+      },
+      "summaryFullData": {
+        "condition": "summary_full_data",
+        "label": "表信息总结 + 完整数据",
+        "runId": "acfb6a9a-11c2-47b1-a860-38f63487f7ed",
+        "responseId": "3c7d691e-28bb-4487-8dca-5b13fd134bf7",
+        "responseModel": "deepseek-v4-flash",
+        "systemFingerprint": "fp_8b330d02d0_prod0820_fp8_kvcache_20260402",
+        "finishReason": "stop",
+        "status": "succeeded",
+        "parsePass": true,
+        "parseError": null,
+        "answerable": true,
+        "reasonUnanswerable": "",
+        "spec": {
+          "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+          "data": {
+            "name": "source"
+          },
+          "mark": "line",
+          "transform": [
+            {
+              "filter": "datum.FIRST_NAME.indexOf('D') >= 0 || datum.FIRST_NAME.indexOf('S') >= 0"
+            }
+          ],
+          "encoding": {
+            "x": {
+              "field": "HIRE_DATE",
+              "type": "temporal"
+            },
+            "y": {
+              "field": "SALARY",
+              "type": "quantitative"
+            }
+          }
+        },
+        "analysisPlan": {
+          "task": "为名字中包含字母 D 或 S 的员工绘制折线图，展示工资随雇佣日期的变化",
+          "tables": [
+            "employees"
+          ],
+          "columns": [
+            "FIRST_NAME",
+            "HIRE_DATE",
+            "SALARY"
+          ],
+          "filters": [
+            "FIRST_NAME 包含 'D' 或 'S' (不区分大小写)"
+          ],
+          "group_by": [],
+          "aggregations": [],
+          "derived_fields": [],
+          "sort": [
+            "按 HIRE_DATE 排序"
+          ],
+          "chart_type": "line",
+          "encodings": {
+            "x": "HIRE_DATE (temporal)",
+            "y": "SALARY (quantitative)",
+            "color": "无",
+            "size": "无",
+            "facet": "无"
+          },
+          "assumptions": [
+            "每个员工只有一条记录，因此折线图展示所有符合条件的员工工资随入职日期的整体变化趋势",
+            "字母 D 或 S 的判断基于不区分大小写的子串匹配"
+          ]
+        },
+        "promptChars": 47413,
+        "fullDataRows": 107,
+        "fullDataBytes": 8208,
+        "latency": 17.57,
+        "tokens": 17135,
+        "schemaPass": true,
+        "schemaError": null,
+        "compilePass": true,
+        "renderPass": false,
+        "nonemptyRender": null,
+        "renderError": "Error: Illegal callee type: MemberExpression",
+        "chartPath": null,
+        "automatedStatus": "failed"
+      },
+      "changedAnswerability": false,
+      "changedAutomatedStatus": true,
+      "humanReview": ""
+    },
+    {
+      "id": "robust-1556-variant",
+      "dataset": "Robustness-Pairs",
+      "stratum": "paired_robustness",
+      "language": "en",
+      "query": "For employees whose given name contains D or S, show how annual pay changes over employment start date in a line chart.",
+      "model": "deepseek-v4-flash",
+      "schemaOnly": {
+        "condition": "schema_only",
+        "label": "仅提供表信息",
+        "runId": "2c3cc916-5dd3-41df-85b6-12bf3f687bc4",
+        "responseId": "ee5237db-676b-4c50-9be3-5abd6acd4c71",
+        "responseModel": "deepseek-v4-flash",
+        "systemFingerprint": "fp_8b330d02d0_prod0820_fp8_kvcache_20260402",
+        "finishReason": "stop",
+        "status": "succeeded",
+        "parsePass": true,
+        "parseError": null,
+        "answerable": true,
+        "reasonUnanswerable": "",
+        "spec": {
+          "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+          "data": {
+            "name": "source"
+          },
+          "mark": "line",
+          "transform": [
+            {
+              "filter": "indexof(datum.given_name, 'D') >= 0 || indexof(datum.given_name, 'S') >= 0"
+            },
+            {
+              "aggregate": [
+                {
+                  "op": "mean",
+                  "field": "annual_pay",
+                  "as": "avg_annual_pay"
+                }
+              ],
+              "groupby": [
+                "employment_start_date"
+              ]
+            }
+          ],
+          "encoding": {
+            "x": {
+              "field": "employment_start_date",
+              "type": "temporal",
+              "title": "Employment Start Date"
+            },
+            "y": {
+              "field": "avg_annual_pay",
+              "type": "quantitative",
+              "title": "Average Annual Pay"
+            }
+          }
+        },
+        "analysisPlan": {
+          "task": "折线图展示 annual_pay 随 employment_start_date 的变化",
+          "tables": [
+            "employees"
+          ],
+          "columns": [
+            "given_name",
+            "employment_start_date",
+            "annual_pay"
+          ],
+          "filters": [
+            "given_name 包含字符 D 或 S"
+          ],
+          "group_by": [
+            "employment_start_date"
+          ],
+          "aggregations": [
+            "annual_pay 的平均值"
+          ],
+          "derived_fields": [
+            "avg_annual_pay = mean(annual_pay)"
+          ],
+          "sort": [
+            "employment_start_date 升序"
+          ],
+          "chart_type": "line",
+          "encodings": {
+            "x": "employment_start_date",
+            "y": "avg_annual_pay",
+            "color": "",
+            "size": "",
+            "facet": ""
+          },
+          "assumptions": [
+            "每个 employment_start_date 可能有多个员工，故使用平均 annual_pay 来展示趋势",
+            "折线图默认按 x 轴时间顺序连接"
+          ]
+        },
+        "promptChars": 2432,
+        "fullDataRows": 0,
+        "fullDataBytes": 0,
+        "latency": 13.09,
+        "tokens": 2084,
+        "schemaPass": true,
+        "schemaError": null,
+        "compilePass": true,
+        "renderPass": true,
+        "nonemptyRender": true,
+        "renderError": null,
+        "chartPath": "/charts/ablation/schema_only/robust-1556-variant.svg",
+        "automatedStatus": "strict_pass"
+      },
+      "fullData": {
+        "condition": "full_data",
+        "label": "完整数据上传",
+        "runId": "dd81c2a2-8fac-4ca5-91f2-ccb9346a814e",
+        "responseId": "abb9b9b4-d3df-4419-865b-569f9e441709",
+        "responseModel": "deepseek-v4-flash",
+        "systemFingerprint": "fp_8b330d02d0_prod0820_fp8_kvcache_20260402",
+        "finishReason": "stop",
+        "status": "succeeded",
+        "parsePass": true,
+        "parseError": null,
+        "answerable": true,
+        "reasonUnanswerable": "",
+        "spec": {
+          "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+          "data": {
+            "name": "source"
+          },
+          "mark": "line",
+          "transform": [
+            {
+              "filter": "indexof(datum.given_name, 'D') >= 0 || indexof(datum.given_name, 'S') >= 0"
+            }
+          ],
+          "encoding": {
+            "x": {
+              "field": "employment_start_date",
+              "type": "temporal",
+              "sort": {
+                "field": "employment_start_date",
+                "order": "ascending"
+              }
+            },
+            "y": {
+              "field": "annual_pay",
+              "type": "quantitative"
+            }
+          }
+        },
+        "analysisPlan": {
+          "task": "折线图展示符合条件员工的年薪随入职日期变化",
+          "tables": [
+            "employees"
+          ],
+          "columns": [
+            "given_name",
+            "employment_start_date",
+            "annual_pay"
+          ],
+          "filters": [
+            "given_name 包含大写字母 D 或 S"
+          ],
+          "group_by": [],
+          "aggregations": [],
+          "derived_fields": [],
+          "sort": [
+            "employment_start_date 升序"
+          ],
+          "chart_type": "line",
+          "encodings": {
+            "x": "employment_start_date (temporal)",
+            "y": "annual_pay (quantitative)",
+            "color": "无",
+            "size": "无",
+            "facet": "无"
+          },
+          "assumptions": [
+            "筛选时区分大小写，仅检查大写 'D' 和 'S'",
+            "折线图直接连接所有筛选后的数据点（按日期排序），每个点代表一个员工"
+          ]
+        },
+        "promptChars": 42750,
+        "fullDataRows": 107,
+        "fullDataBytes": 8224,
+        "latency": 17.13,
+        "tokens": 15207,
+        "schemaPass": true,
+        "schemaError": null,
+        "compilePass": true,
+        "renderPass": true,
+        "nonemptyRender": true,
+        "renderError": null,
+        "chartPath": "/charts/ablation/full_data/robust-1556-variant.svg",
+        "automatedStatus": "strict_pass"
+      },
+      "summaryFullData": {
+        "condition": "summary_full_data",
+        "label": "表信息总结 + 完整数据",
+        "runId": "31808ee5-5eaf-4ac0-961d-baa2278d85b2",
+        "responseId": "650b5227-9a9e-4e15-b23c-616f6d9a69b8",
+        "responseModel": "deepseek-v4-flash",
+        "systemFingerprint": "fp_8b330d02d0_prod0820_fp8_kvcache_20260402",
+        "finishReason": "stop",
+        "status": "succeeded",
+        "parsePass": true,
+        "parseError": null,
+        "answerable": true,
+        "reasonUnanswerable": "",
+        "spec": {
+          "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+          "data": {
+            "name": "source"
+          },
+          "mark": "line",
+          "transform": [
+            {
+              "filter": "indexof(datum.given_name, 'D') >= 0 || indexof(datum.given_name, 'S') >= 0"
+            }
+          ],
+          "encoding": {
+            "x": {
+              "field": "employment_start_date",
+              "type": "temporal"
+            },
+            "y": {
+              "field": "annual_pay",
+              "type": "quantitative"
+            }
+          }
+        },
+        "analysisPlan": {
+          "task": "绘制折线图展示给定名包含D或S的员工的年度薪酬随雇佣开始日期的变化",
+          "tables": [
+            "employees"
+          ],
+          "columns": [
+            "given_name",
+            "employment_start_date",
+            "annual_pay"
+          ],
+          "filters": [
+            "given_name 包含字符 'D' 或 'S' (大小写敏感)"
+          ],
+          "group_by": [],
+          "aggregations": [],
+          "derived_fields": [],
+          "sort": [
+            "employment_start_date 升序 (Vega-Lite 自动处理)"
+          ],
+          "chart_type": "line",
+          "encodings": {
+            "x": "employment_start_date (temporal)",
+            "y": "annual_pay (quantitative)",
+            "color": "",
+            "size": "",
+            "facet": ""
+          },
+          "assumptions": [
+            "查询中的 'contains D or S' 解释为给定名字符串中包含大写字母 D 或 S（因为样本值均为首字母大写）",
+            "由于数据中每个日期恰好对应一个员工，折线图可直接连接各点，无需聚合"
+          ]
+        },
+        "promptChars": 49153,
+        "fullDataRows": 107,
+        "fullDataBytes": 8224,
+        "latency": 12.98,
+        "tokens": 16688,
+        "schemaPass": true,
+        "schemaError": null,
+        "compilePass": true,
+        "renderPass": true,
+        "nonemptyRender": true,
+        "renderError": null,
+        "chartPath": "/charts/ablation/summary_full_data/robust-1556-variant.svg",
+        "automatedStatus": "strict_pass"
+      },
+      "changedAnswerability": false,
+      "changedAutomatedStatus": false,
+      "humanReview": ""
+    },
+    {
+      "id": "nvbench2-test-0",
+      "dataset": "nvBench-2.0",
+      "stratum": "ambiguity",
+      "language": "en",
+      "query": "Create a box plot for full payment status.",
+      "model": "deepseek-v4-flash",
+      "schemaOnly": {
+        "condition": "schema_only",
+        "label": "仅提供表信息",
+        "runId": "24480bf5-71a6-4dfb-83aa-4db59109d287",
+        "responseId": "da0913fc-2c79-4afb-8538-118c0ea59969",
+        "responseModel": "deepseek-v4-flash",
+        "systemFingerprint": "fp_8b330d02d0_prod0820_fp8_kvcache_20260402",
+        "finishReason": "stop",
+        "status": "succeeded",
+        "parsePass": true,
+        "parseError": null,
+        "answerable": true,
+        "reasonUnanswerable": "",
+        "spec": {
+          "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+          "data": {
+            "name": "source"
+          },
+          "mark": "boxplot",
+          "transform": [],
+          "encoding": {
+            "x": {
+              "field": "amount_paid_in_full_yn",
+              "type": "nominal",
+              "title": "Full Payment Status"
+            },
+            "y": {
+              "field": "amount_paid",
+              "type": "quantitative",
+              "title": "Amount Paid"
+            }
+          }
+        },
+        "analysisPlan": {
+          "task": "绘制箱线图展示全额付款状态下的金额分布",
+          "tables": [
+            "Payments"
+          ],
+          "columns": [
+            "amount_paid_in_full_yn",
+            "amount_paid"
+          ],
+          "filters": [],
+          "group_by": [
+            "amount_paid_in_full_yn"
+          ],
+          "aggregations": [],
+          "derived_fields": [],
+          "sort": [],
+          "chart_type": "boxplot",
+          "encodings": {
+            "x": "amount_paid_in_full_yn (nominal)",
+            "y": "amount_paid (quantitative)",
+            "color": "",
+            "size": "",
+            "facet": ""
+          },
+          "assumptions": [
+            "用户所指的“full payment status”对应于字段 amount_paid_in_full_yn（是否全额付款的标志）",
+            "箱线图的 y 轴使用 amount_paid（实际支付金额）以展示不同全额付款状态下的支付金额分布"
+          ]
+        },
+        "promptChars": 2151,
+        "fullDataRows": 0,
+        "fullDataBytes": 0,
+        "latency": 11.82,
+        "tokens": 1778,
+        "schemaPass": true,
+        "schemaError": null,
+        "compilePass": true,
+        "renderPass": true,
+        "nonemptyRender": true,
+        "renderError": null,
+        "chartPath": "/charts/ablation/schema_only/nvbench2-test-0.svg",
+        "automatedStatus": "strict_pass"
+      },
+      "fullData": {
+        "condition": "full_data",
+        "label": "完整数据上传",
+        "runId": "178203f5-89c8-404f-a272-28ebb3edd8df",
+        "responseId": "f17073bc-73d4-4b2e-b93e-9d7210dd9c04",
+        "responseModel": "deepseek-v4-flash",
+        "systemFingerprint": "fp_8b330d02d0_prod0820_fp8_kvcache_20260402",
+        "finishReason": "stop",
+        "status": "succeeded",
+        "parsePass": true,
+        "parseError": null,
+        "answerable": true,
+        "reasonUnanswerable": "",
+        "spec": {
+          "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+          "data": {
+            "name": "source"
+          },
+          "mark": "boxplot",
+          "transform": [],
+          "encoding": {
+            "x": {
+              "field": "amount_paid_in_full_yn",
+              "type": "nominal"
+            },
+            "y": {
+              "field": "amount_paid",
+              "type": "quantitative"
+            }
+          }
+        },
+        "analysisPlan": {
+          "task": "箱线图：按全额付款状态分组展示金额分布",
+          "tables": [
+            "Payments"
+          ],
+          "columns": [
+            "amount_paid_in_full_yn",
+            "amount_paid"
+          ],
+          "filters": [],
+          "group_by": [
+            "amount_paid_in_full_yn"
+          ],
+          "aggregations": [],
+          "derived_fields": [],
+          "sort": [],
+          "chart_type": "boxplot",
+          "encodings": {
+            "x": "amount_paid_in_full_yn (nominal)",
+            "y": "amount_paid (quantitative)",
+            "color": "",
+            "size": "",
+            "facet": ""
+          },
+          "assumptions": [
+            "将 amount_paid_in_full_yn 视为分组变量（0=未全额支付，1=全额支付）",
+            "选择 amount_paid 作为数值变量反映支付金额分布"
+          ]
+        },
+        "promptChars": 6529,
+        "fullDataRows": 15,
+        "fullDataBytes": 884,
+        "latency": 9.98,
+        "tokens": 3064,
+        "schemaPass": true,
+        "schemaError": null,
+        "compilePass": true,
+        "renderPass": true,
+        "nonemptyRender": true,
+        "renderError": null,
+        "chartPath": "/charts/ablation/full_data/nvbench2-test-0.svg",
+        "automatedStatus": "strict_pass"
+      },
+      "summaryFullData": {
+        "condition": "summary_full_data",
+        "label": "表信息总结 + 完整数据",
+        "runId": "4c9a271a-362d-46a3-89c0-e0b469d20733",
+        "responseId": "0fca751d-2732-419c-9e03-4c90a6b87491",
+        "responseModel": "deepseek-v4-flash",
+        "systemFingerprint": "fp_8b330d02d0_prod0820_fp8_kvcache_20260402",
+        "finishReason": "stop",
+        "status": "succeeded",
+        "parsePass": true,
+        "parseError": null,
+        "answerable": true,
+        "reasonUnanswerable": "",
+        "spec": {
+          "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+          "data": {
+            "name": "source"
+          },
+          "mark": "boxplot",
+          "transform": [
+            {
+              "calculate": "datum.amount_paid_in_full_yn == 1 ? 'Full' : 'Not Full'",
+              "as": "full_payment_status"
+            }
+          ],
+          "encoding": {
+            "x": {
+              "field": "full_payment_status",
+              "type": "nominal",
+              "title": "Full Payment Status"
+            },
+            "y": {
+              "field": "amount_paid",
+              "type": "quantitative",
+              "title": "Amount Paid"
+            }
+          }
+        },
+        "analysisPlan": {
+          "task": "箱线图展示不同全额支付状态下的支付金额分布",
+          "tables": [
+            "Payments"
+          ],
+          "columns": [
+            "amount_paid_in_full_yn",
+            "amount_paid"
+          ],
+          "filters": [],
+          "group_by": [
+            "amount_paid_in_full_yn"
+          ],
+          "aggregations": [],
+          "derived_fields": [],
+          "sort": [],
+          "chart_type": "boxplot",
+          "encodings": {
+            "x": "amount_paid_in_full_yn (nominal, 转换为类别)",
+            "y": "amount_paid (quantitative)",
+            "color": "",
+            "size": "",
+            "facet": ""
+          },
+          "assumptions": [
+            "假设用户想比较全额支付(1)和未全额支付(0)两种状态下支付金额(amount_paid)的分布",
+            "amount_paid_in_full_yn 被作为分类变量使用，尽管数据中为数值0/1"
+          ]
+        },
+        "promptChars": 10254,
+        "fullDataRows": 15,
+        "fullDataBytes": 884,
+        "latency": 8.33,
+        "tokens": 3948,
+        "schemaPass": true,
+        "schemaError": null,
+        "compilePass": true,
+        "renderPass": true,
+        "nonemptyRender": true,
+        "renderError": null,
+        "chartPath": "/charts/ablation/summary_full_data/nvbench2-test-0.svg",
+        "automatedStatus": "strict_pass"
+      },
+      "changedAnswerability": false,
+      "changedAutomatedStatus": false,
+      "humanReview": ""
+    },
+    {
+      "id": "nvbench2-test-590",
+      "dataset": "nvBench-2.0",
+      "stratum": "ambiguity",
+      "language": "en",
+      "query": "Visualize the number of attendees by event identifier and location.",
+      "model": "deepseek-v4-flash",
+      "schemaOnly": {
+        "condition": "schema_only",
+        "label": "仅提供表信息",
+        "runId": "ec459ec2-bd93-4bd3-859a-d4549abea76f",
+        "responseId": "74e7e21e-465e-48e7-83e8-bad7e024a8e1",
+        "responseModel": "deepseek-v4-flash",
+        "systemFingerprint": "fp_8b330d02d0_prod0820_fp8_kvcache_20260402",
+        "finishReason": "stop",
+        "status": "succeeded",
+        "parsePass": true,
+        "parseError": null,
+        "answerable": true,
+        "reasonUnanswerable": "",
+        "spec": {
+          "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+          "data": {
+            "name": "source"
+          },
+          "mark": "bar",
+          "transform": [],
+          "encoding": {
+            "x": {
+              "field": "event_id",
+              "type": "nominal",
+              "title": "Event ID"
+            },
+            "y": {
+              "field": "event_attendance",
+              "type": "quantitative",
+              "title": "Number of Attendees"
+            },
+            "color": {
+              "field": "venue",
+              "type": "nominal",
+              "title": "Location"
+            }
+          }
+        },
+        "analysisPlan": {
+          "task": "可视化每个事件的出席人数，并按地点区分",
+          "tables": [
+            "event"
+          ],
+          "columns": [
+            "event_id",
+            "event_attendance",
+            "venue"
+          ],
+          "filters": [],
+          "group_by": [],
+          "aggregations": [],
+          "derived_fields": [],
+          "sort": [],
+          "chart_type": "bar",
+          "encodings": {
+            "x": "event_id (nominal)",
+            "y": "event_attendance (quantitative)",
+            "color": "venue (nominal)",
+            "size": "空",
+            "facet": "空"
+          },
+          "assumptions": [
+            "假设'venue'字段对应查询中的'location'",
+            "每个event_id对应一个venue，无需聚合"
+          ]
+        },
+        "promptChars": 1897,
+        "fullDataRows": 0,
+        "fullDataBytes": 0,
+        "latency": 10.38,
+        "tokens": 1594,
+        "schemaPass": true,
+        "schemaError": null,
+        "compilePass": true,
+        "renderPass": true,
+        "nonemptyRender": true,
+        "renderError": null,
+        "chartPath": "/charts/ablation/schema_only/nvbench2-test-590.svg",
+        "automatedStatus": "strict_pass"
+      },
+      "fullData": {
+        "condition": "full_data",
+        "label": "完整数据上传",
+        "runId": "fd4a8d8c-db03-4af0-9e39-1d9fc37df7fc",
+        "responseId": "3102f15d-c17b-45c9-a4ce-d78d8ba423c3",
+        "responseModel": "deepseek-v4-flash",
+        "systemFingerprint": "fp_8b330d02d0_prod0820_fp8_kvcache_20260402",
+        "finishReason": "stop",
+        "status": "succeeded",
+        "parsePass": true,
+        "parseError": null,
+        "answerable": true,
+        "reasonUnanswerable": "",
+        "spec": {
+          "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+          "data": {
+            "name": "source"
+          },
+          "mark": "bar",
+          "transform": [],
+          "encoding": {
+            "x": {
+              "field": "event_id",
+              "type": "nominal",
+              "title": "Event ID"
+            },
+            "y": {
+              "field": "event_attendance",
+              "type": "quantitative",
+              "title": "Number of Attendees"
+            },
+            "color": {
+              "field": "venue",
+              "type": "nominal",
+              "title": "Location"
+            }
+          }
+        },
+        "analysisPlan": {
+          "task": "可视化按事件标识和位置统计的参会人数",
+          "tables": [
+            "event"
+          ],
+          "columns": [
+            "event_id",
+            "venue",
+            "event_attendance"
+          ],
+          "filters": [],
+          "group_by": [
+            "event_id",
+            "venue"
+          ],
+          "aggregations": [],
+          "derived_fields": [],
+          "sort": [],
+          "chart_type": "bar",
+          "encodings": {
+            "x": "event_id (nominal)",
+            "y": "event_attendance (quantitative)",
+            "color": "venue (nominal)",
+            "size": "",
+            "facet": ""
+          },
+          "assumptions": [
+            "假设 'location' 对应数据表中的 'venue' 字段",
+            "假设每个事件只有一条记录，因此直接使用 event_attendance 值无需聚合"
+          ]
+        },
+        "promptChars": 2781,
+        "fullDataRows": 5,
+        "fullDataBytes": 266,
+        "latency": 12.03,
+        "tokens": 2005,
+        "schemaPass": true,
+        "schemaError": null,
+        "compilePass": true,
+        "renderPass": true,
+        "nonemptyRender": true,
+        "renderError": null,
+        "chartPath": "/charts/ablation/full_data/nvbench2-test-590.svg",
+        "automatedStatus": "strict_pass"
+      },
+      "summaryFullData": {
+        "condition": "summary_full_data",
+        "label": "表信息总结 + 完整数据",
+        "runId": "2e80603c-6f4f-48b1-b362-7ec6c6897d0d",
+        "responseId": "f898a398-9833-4272-9180-0c10ec9f1600",
+        "responseModel": "deepseek-v4-flash",
+        "systemFingerprint": "fp_8b330d02d0_prod0820_fp8_kvcache_20260402",
+        "finishReason": "stop",
+        "status": "succeeded",
+        "parsePass": true,
+        "parseError": null,
+        "answerable": true,
+        "reasonUnanswerable": "",
+        "spec": {
+          "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+          "data": {
+            "name": "source"
+          },
+          "mark": "bar",
+          "transform": [],
+          "encoding": {
+            "x": {
+              "field": "event_id",
+              "type": "nominal",
+              "title": "Event ID"
+            },
+            "y": {
+              "field": "event_attendance",
+              "type": "quantitative",
+              "title": "Attendees"
+            },
+            "color": {
+              "field": "venue",
+              "type": "nominal",
+              "title": "Location"
+            }
+          }
+        },
+        "analysisPlan": {
+          "task": "可视化每个事件的出席人数，按事件标识和地点着色",
+          "tables": [
+            "event"
+          ],
+          "columns": [
+            "event_id",
+            "venue",
+            "event_attendance"
+          ],
+          "filters": [],
+          "group_by": [],
+          "aggregations": [],
+          "derived_fields": [],
+          "sort": [],
+          "chart_type": "bar",
+          "encodings": {
+            "x": "event_id (nominal)",
+            "y": "event_attendance (quantitative)",
+            "color": "venue (nominal)",
+            "size": "",
+            "facet": ""
+          },
+          "assumptions": [
+            "假定 'event identifier' 对应 event_id 字段，'location' 对应 venue 字段，'number of attendees' 对应 event_attendance 字段。",
+            "每个事件只有一行数据，因此直接使用 event_attendance 值无需聚合。"
+          ]
+        },
+        "promptChars": 5771,
+        "fullDataRows": 5,
+        "fullDataBytes": 266,
+        "latency": 9.44,
+        "tokens": 2526,
+        "schemaPass": true,
+        "schemaError": null,
+        "compilePass": true,
+        "renderPass": true,
+        "nonemptyRender": true,
+        "renderError": null,
+        "chartPath": "/charts/ablation/summary_full_data/nvbench2-test-590.svg",
+        "automatedStatus": "strict_pass"
+      },
+      "changedAnswerability": false,
+      "changedAutomatedStatus": false,
+      "humanReview": ""
+    },
+    {
+      "id": "text2vis-70",
+      "dataset": "Text2Vis",
+      "stratum": "complex",
+      "language": "en",
+      "query": "By calculating the ratio of percentages of households with 2 or more refrigerators to those with 1 refrigerator for each year provided, perform an outlier analysis using the IQR method on these ratios. Identify any years that are statistical outliers in this distribution.",
+      "model": "deepseek-v4-flash",
+      "schemaOnly": {
+        "condition": "schema_only",
+        "label": "仅提供表信息",
+        "runId": "83c8641c-4b25-4fbd-92a3-8a8b42441438",
+        "responseId": "0c7410de-1165-492c-9258-416bdfec9f46",
+        "responseModel": "deepseek-v4-flash",
+        "systemFingerprint": "fp_8b330d02d0_prod0820_fp8_kvcache_20260402",
+        "finishReason": "stop",
+        "status": "succeeded",
+        "parsePass": true,
+        "parseError": null,
+        "answerable": false,
+        "reasonUnanswerable": "表中的 '1 refrigerator' 和 '2 or more refrigerators' 列被定义为 nominal（名义）类型，无法直接进行数值运算来计算比率。请求中需要计算这些百分比值的比率，但数据本身未提供数值字段，且无法确定这些列是否包含可解析的数值。因此，无法执行比率计算和后续的 IQR 异常值分析。",
+        "spec": null,
+        "analysisPlan": {
+          "task": "异常值分析（基于比率的 IQR 方法）",
+          "tables": [
+            "multi_col_20736"
+          ],
+          "columns": [
+            "Characteristic",
+            " 1 refrigerator",
+            " 2 or more refrigerators"
+          ],
+          "filters": [],
+          "group_by": [
+            "Characteristic"
+          ],
+          "aggregations": [],
+          "derived_fields": [
+            "ratio = (百分比值_2或以上) / (百分比值_1个)"
+          ],
+          "sort": [],
+          "chart_type": "无（不可回答）",
+          "encodings": {
+            "x": "Characteristic",
+            "y": "ratio",
+            "color": "",
+            "size": "",
+            "facet": ""
+          },
+          "assumptions": [
+            "假设 Characteristic 表示年份",
+            "假设列中的数据应为数值百分比，但当前类型定义为 nominal，无法确认"
+          ]
+        },
+        "promptChars": 2077,
+        "fullDataRows": 0,
+        "fullDataBytes": 0,
+        "latency": 12.67,
+        "tokens": 1673,
+        "schemaPass": null,
+        "schemaError": null,
+        "compilePass": null,
+        "renderPass": null,
+        "nonemptyRender": null,
+        "renderError": null,
+        "chartPath": null,
+        "automatedStatus": "refused"
+      },
+      "fullData": {
+        "condition": "full_data",
+        "label": "完整数据上传",
+        "runId": "6956ca7d-57a5-4a78-8dd4-898acd20da0e",
+        "responseId": "657e213d-2a99-444b-88c4-261f01390564",
+        "responseModel": "deepseek-v4-flash",
+        "systemFingerprint": "fp_8b330d02d0_prod0820_fp8_kvcache_20260402",
+        "finishReason": "stop",
+        "status": "succeeded",
+        "parsePass": true,
+        "parseError": null,
+        "answerable": true,
+        "reasonUnanswerable": "",
+        "spec": {
+          "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+          "data": {
+            "name": "source"
+          },
+          "mark": "bar",
+          "transform": [
+            {
+              "calculate": "parseFloat(datum[' 2 or more refrigerators'].replace(/[\\s%]/g,'')) / parseFloat(datum[' 1 refrigerator'].replace(/[\\s%]/g,''))",
+              "as": "ratio"
+            },
+            {
+              "calculate": "parseInt(datum.Characteristic)",
+              "as": "year_num"
+            },
+            {
+              "joinaggregate": [
+                {
+                  "op": "quantile",
+                  "field": "ratio",
+                  "param": 0.25,
+                  "as": "q1"
+                },
+                {
+                  "op": "quantile",
+                  "field": "ratio",
+                  "param": 0.75,
+                  "as": "q3"
+                }
+              ]
+            },
+            {
+              "calculate": "datum.q3 - datum.q1",
+              "as": "iqr"
+            },
+            {
+              "calculate": "datum.q1 - 1.5 * datum.iqr",
+              "as": "lower_bound"
+            },
+            {
+              "calculate": "datum.q3 + 1.5 * datum.iqr",
+              "as": "upper_bound"
+            },
+            {
+              "calculate": "datum.ratio < datum.lower_bound || datum.ratio > datum.upper_bound ? 'Outlier' : 'Normal'",
+              "as": "outlier_status"
+            }
+          ],
+          "encoding": {
+            "x": {
+              "field": "Characteristic",
+              "type": "ordinal",
+              "sort": {
+                "field": "year_num",
+                "op": "max"
+              },
+              "title": "Year"
+            },
+            "y": {
+              "field": "ratio",
+              "type": "quantitative",
+              "title": "Ratio (2+ / 1 refrigerator)"
+            },
+            "color": {
+              "field": "outlier_status",
+              "type": "nominal",
+              "scale": {
+                "domain": [
+                  "Normal",
+                  "Outlier"
+                ],
+                "range": [
+                  "#4c78a8",
+                  "#e45756"
+                ]
+              },
+              "title": "Outlier Status"
+            }
+          }
+        },
+        "analysisPlan": {
+          "task": "Outlier analysis using IQR method on ratio of percentages",
+          "tables": [
+            "multi_col_20736"
+          ],
+          "columns": [
+            "Characteristic",
+            " 1 refrigerator",
+            " 2 or more refrigerators"
+          ],
+          "filters": [],
+          "group_by": [],
+          "aggregations": [
+            "Q1 of ratio (quantile 0.25)",
+            "Q3 of ratio (quantile 0.75)",
+            "IQR = Q3 - Q1",
+            "Lower bound = Q1 - 1.5*IQR",
+            "Upper bound = Q3 + 1.5*IQR"
+          ],
+          "derived_fields": [
+            "ratio = parseFloat(2+%) / parseFloat(1%)",
+            "year_num = parseInt(Characteristic)",
+            "q1, q3 from joinaggregate",
+            "iqr, lower_bound, upper_bound",
+            "outlier_status = ratio < lower_bound or ratio > upper_bound ? 'Outlier' : 'Normal'"
+          ],
+          "sort": [
+            "year_num ascending"
+          ],
+          "chart_type": "bar chart",
+          "encodings": {
+            "x": "Characteristic (ordinal, sorted by year_num)",
+            "y": "ratio (quantitative)",
+            "color": "outlier_status (nominal)",
+            "size": null,
+            "facet": null
+          },
+          "assumptions": [
+            "百分比字符串中的空格和百分号被移除后转换为数值",
+            "年份字符串如 '2000**' 和 '1998**' 中的星号被忽略，仅取数字部分用于排序",
+            "IQR异常值检测使用1.5倍IQR作为阈值",
+            "所有行均用于计算全局Q1和Q3"
+          ]
+        },
+        "promptChars": 3515,
+        "fullDataRows": 8,
+        "fullDataBytes": 298,
+        "latency": 41.45,
+        "tokens": 4758,
+        "schemaPass": false,
+        "schemaError": ": {'$schema': 'https://vega.github.io/schema/vega-lite/v6.json', 'data': {'name': 'source'}, 'mark': 'bar', 'transform': [{'calculate': \"parseFloat(datum[' 2 or more refrigerators'].replace(/[\\\\s%]/g,'')) / parseFloat(datum[' 1 refrigerator'].replace(/[\\\\s%]/g,''))\", 'as': 'ratio'}, {'calculate': 'parseInt(datum.Characteristic)', 'as': 'year_num'}, {'joinaggregate': [{'op': 'quantile', 'field': 'ratio', 'param': 0.25, 'as': 'q1'}, {'op': 'quantile', 'field': 'ratio', 'param': 0.75, 'as': 'q3'}]}, {'calculate': 'datum.q3 - datum.q1', 'as': 'iqr'}, {'calculate': 'datum.q1 - 1.5 * datum.iqr', 'as': 'lower_bound'}, {'calculate': 'datum.q3 + 1.5 * datum.iqr', 'as': 'upper_bound'}, {'calculate': \"datum.ratio < datum.lower_bound || datum.ratio > datum.upper_bound ? 'Outlier' : 'Normal'\", 'as': 'outlier_status'}], 'encoding': {'x': {'field': 'Characteristic', 'type': 'ordinal', 'sort': {'field': 'year_num', 'op': 'max'}, 'title': 'Year'}, 'y': {'field': 'ratio', 'type': 'quantitative', 'title': 'Ratio (2+ / 1 refrigerator)'}, 'color': {'field': 'outlier_status', 'type': 'nominal', 'scale': {'domain': ['Normal', 'Outlier'], 'range': ['#4c78a8', '#e45756']}, 'title': 'Outlier Status'}}} is not valid under any of the given schemas",
+        "compilePass": true,
+        "renderPass": false,
+        "nonemptyRender": null,
+        "renderError": "Error: Illegal callee type: MemberExpression",
+        "chartPath": null,
+        "automatedStatus": "failed"
+      },
+      "summaryFullData": {
+        "condition": "summary_full_data",
+        "label": "表信息总结 + 完整数据",
+        "runId": "302e740e-2cb4-4873-ba25-6d9de1d82ef0",
+        "responseId": "2d0b1b76-397f-4417-969f-347f89041c1b",
+        "responseModel": "deepseek-v4-flash",
+        "systemFingerprint": "fp_8b330d02d0_prod0820_fp8_kvcache_20260402",
+        "finishReason": "stop",
+        "status": "succeeded",
+        "parsePass": true,
+        "parseError": null,
+        "answerable": true,
+        "reasonUnanswerable": "",
+        "spec": {
+          "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+          "data": {
+            "name": "source"
+          },
+          "mark": {
+            "type": "point",
+            "tooltip": true
+          },
+          "transform": [
+            {
+              "calculate": "parseFloat(datum[' 2 or more refrigerators']) / parseFloat(datum[' 1 refrigerator'])",
+              "as": "ratio"
+            },
+            {
+              "joinaggregate": [
+                {
+                  "op": "q1",
+                  "field": "ratio",
+                  "as": "q1"
+                },
+                {
+                  "op": "q3",
+                  "field": "ratio",
+                  "as": "q3"
+                }
+              ],
+              "groupby": []
+            },
+            {
+              "calculate": "datum.q3 - datum.q1",
+              "as": "iqr"
+            },
+            {
+              "calculate": "datum.q1 - 1.5 * datum.iqr",
+              "as": "lowerBound"
+            },
+            {
+              "calculate": "datum.q3 + 1.5 * datum.iqr",
+              "as": "upperBound"
+            },
+            {
+              "calculate": "datum.ratio < datum.lowerBound || datum.ratio > datum.upperBound",
+              "as": "isOutlier"
+            }
+          ],
+          "encoding": {
+            "x": {
+              "field": "Characteristic",
+              "type": "nominal",
+              "sort": {
+                "field": "Characteristic",
+                "order": "ascending"
+              },
+              "title": "年份"
+            },
+            "y": {
+              "field": "ratio",
+              "type": "quantitative",
+              "title": "比值 (2+冰箱 / 1冰箱)"
+            },
+            "color": {
+              "condition": {
+                "test": "datum.isOutlier",
+                "value": "red"
+              },
+              "value": "blue",
+              "legend": {
+                "title": "是否异常"
+              }
+            }
+          }
+        },
+        "analysisPlan": {
+          "task": "对每年“2个及以上冰箱”与“1个冰箱”的百分比比值进行IQR异常值分析，并识别异常年份",
+          "tables": [
+            "multi_col_20736"
+          ],
+          "columns": [
+            "Characteristic",
+            " 1 refrigerator",
+            " 2 or more refrigerators"
+          ],
+          "filters": [],
+          "group_by": [],
+          "aggregations": [
+            "全局Q1（比值）",
+            "全局Q3（比值）"
+          ],
+          "derived_fields": [
+            "ratio = parseFloat(' 2 or more refrigerators') / parseFloat(' 1 refrigerator')",
+            "iqr = q3 - q1",
+            "lowerBound = q1 - 1.5 * iqr",
+            "upperBound = q3 + 1.5 * iqr",
+            "isOutlier = ratio < lowerBound or ratio > upperBound"
+          ],
+          "sort": [
+            "x轴按Characteristic升序排序"
+          ],
+          "chart_type": "散点图",
+          "encodings": {
+            "x": "Characteristic (nominal)",
+            "y": "ratio (定量)",
+            "color": "isOutlier (nominal, 条件: 红色=异常, 蓝色=正常)",
+            "size": "空",
+            "facet": "空"
+          },
+          "assumptions": [
+            "百分比字符串可直接用parseFloat提取数值（忽略前导空格和百分号）",
+            "异常值定义为低于Q1-1.5*IQR或高于Q3+1.5*IQR",
+            "年份字段（含星号）按词汇升序排列可近似时间顺序"
+          ]
+        },
+        "promptChars": 6098,
+        "fullDataRows": 8,
+        "fullDataBytes": 298,
+        "latency": 45.2,
+        "tokens": 5861,
+        "schemaPass": false,
+        "schemaError": ": {'$schema': 'https://vega.github.io/schema/vega-lite/v6.json', 'data': {'name': 'source'}, 'mark': {'type': 'point', 'tooltip': True}, 'transform': [{'calculate': \"parseFloat(datum[' 2 or more refrigerators']) / parseFloat(datum[' 1 refrigerator'])\", 'as': 'ratio'}, {'joinaggregate': [{'op': 'q1', 'field': 'ratio', 'as': 'q1'}, {'op': 'q3', 'field': 'ratio', 'as': 'q3'}], 'groupby': []}, {'calculate': 'datum.q3 - datum.q1', 'as': 'iqr'}, {'calculate': 'datum.q1 - 1.5 * datum.iqr', 'as': 'lowerBound'}, {'calculate': 'datum.q3 + 1.5 * datum.iqr', 'as': 'upperBound'}, {'calculate': 'datum.ratio < datum.lowerBound || datum.ratio > datum.upperBound', 'as': 'isOutlier'}], 'encoding': {'x': {'field': 'Characteristic', 'type': 'nominal', 'sort': {'field': 'Characteristic', 'order': 'ascending'}, 'title': '年份'}, 'y': {'field': 'ratio', 'type': 'quantitative', 'title': '比值 (2+冰箱 / 1冰箱)'}, 'color': {'condition': {'test': 'datum.isOutlier', 'value': 'red'}, 'value': 'blue', 'legend': {'title': '是否异常'}}}} is not valid under any of the given schemas",
+        "compilePass": true,
+        "renderPass": true,
+        "nonemptyRender": true,
+        "renderError": null,
+        "chartPath": "/charts/ablation/summary_full_data/text2vis-70.svg",
+        "automatedStatus": "failed"
+      },
+      "changedAnswerability": true,
+      "changedAutomatedStatus": true,
+      "humanReview": ""
+    },
+    {
+      "id": "text2vis-161",
+      "dataset": "Text2Vis",
+      "stratum": "complex",
+      "language": "en",
+      "query": "Using linear regression on the downloads data from 2009 to 2012, predict the expected number of downloads in 2014, and calculate the difference between this predicted value and the actual 2014 downloads.",
+      "model": "deepseek-v4-flash",
+      "schemaOnly": {
+        "condition": "schema_only",
+        "label": "仅提供表信息",
+        "runId": "8335e48d-4767-4aea-a104-f4f31754f24c",
+        "responseId": "64aa1272-12db-4e16-89d5-86a9a8db7888",
+        "responseModel": "deepseek-v4-flash",
+        "systemFingerprint": "fp_8b330d02d0_prod0820_fp8_kvcache_20260402",
+        "finishReason": "stop",
+        "status": "succeeded",
+        "parsePass": true,
+        "parseError": null,
+        "answerable": false,
+        "reasonUnanswerable": "Vega-Lite 规范本身不支持线性回归拟合、预测未来值或计算预测值与实际值的差值。这些操作需要统计计算或编程语言（如 Python、R）才能完成。此外，数据表中仅有 5 行数据，且未明确包含 2009-2012 年和 2014 年的记录，无法确认所需年份的数据是否存在。",
+        "spec": null,
+        "analysisPlan": {
+          "task": "线性回归预测与差值计算",
+          "tables": [
+            "two_col_101037"
+          ],
+          "columns": [
+            "Characteristic",
+            "Downloads in millions"
+          ],
+          "filters": [],
+          "group_by": [],
+          "aggregations": [],
+          "derived_fields": [],
+          "sort": [],
+          "chart_type": "无（因不可回答）",
+          "encodings": {
+            "x": "",
+            "y": "",
+            "color": "",
+            "size": "",
+            "facet": ""
+          },
+          "assumptions": [
+            "假设数据表中包含 2009、2010、2011、2012 和 2014 年的数据行，但实际数据未提供。"
+          ]
+        },
+        "promptChars": 1847,
+        "fullDataRows": 0,
+        "fullDataBytes": 0,
+        "latency": 7.76,
+        "tokens": 1230,
+        "schemaPass": null,
+        "schemaError": null,
+        "compilePass": null,
+        "renderPass": null,
+        "nonemptyRender": null,
+        "renderError": null,
+        "chartPath": null,
+        "automatedStatus": "refused"
+      },
+      "fullData": {
+        "condition": "full_data",
+        "label": "完整数据上传",
+        "runId": "3c31e61c-b050-46aa-90fa-f039038cc228",
+        "responseId": "accc2140-ff43-4581-8900-293d644c7726",
+        "responseModel": "deepseek-v4-flash",
+        "systemFingerprint": "fp_8b330d02d0_prod0820_fp8_kvcache_20260402",
+        "finishReason": "stop",
+        "status": "succeeded",
+        "parsePass": true,
+        "parseError": null,
+        "answerable": false,
+        "reasonUnanswerable": "Vega-Lite 仅支持可视化规范和基本的数据变换（如过滤、聚合、排序），无法执行线性回归预测或计算预测值与实际值的差值。用户请求要求进行统计建模和数值计算，这超出了 Vega-Lite 的能力范围。",
+        "spec": null,
+        "analysisPlan": {
+          "task": "线性回归预测与差值计算",
+          "tables": [
+            "two_col_101037"
+          ],
+          "columns": [
+            "Characteristic",
+            " Downloads in millions"
+          ],
+          "filters": [
+            "年份范围为 2009 至 2014（但 2014 实际值已存在）"
+          ],
+          "group_by": [],
+          "aggregations": [],
+          "derived_fields": [
+            "预测的 2014 下载量（需线性回归计算）",
+            "预测值与实际值的差值"
+          ],
+          "sort": [],
+          "chart_type": "无（无法在 Vega-Lite 中实现）",
+          "encodings": {},
+          "assumptions": []
+        },
+        "promptChars": 2329,
+        "fullDataRows": 5,
+        "fullDataBytes": 96,
+        "latency": 4.9,
+        "tokens": 1154,
+        "schemaPass": null,
+        "schemaError": null,
+        "compilePass": null,
+        "renderPass": null,
+        "nonemptyRender": null,
+        "renderError": null,
+        "chartPath": null,
+        "automatedStatus": "refused"
+      },
+      "summaryFullData": {
+        "condition": "summary_full_data",
+        "label": "表信息总结 + 完整数据",
+        "runId": "5544c1b6-d1a3-4fcc-bf0f-d4b77e9f1633",
+        "responseId": "7d13b40f-fb56-43bb-8f86-68fabf02cc22",
+        "responseModel": "deepseek-v4-flash",
+        "systemFingerprint": "fp_8b330d02d0_prod0820_fp8_kvcache_20260402",
+        "finishReason": "stop",
+        "status": "succeeded",
+        "parsePass": true,
+        "parseError": null,
+        "answerable": false,
+        "reasonUnanswerable": "Vega-Lite lacks built-in operators for executing linear regression, computing a predicted value for a specific x (2014), and then subtracting from an actual value. While Vega-Lite's regression transform can generate regression line points, it cannot output a single predicted value for a given point or perform arithmetic on regression coefficients within the same specification. The requested prediction and difference calculation require custom computation beyond Vega-Lite's declarative transform capabilities.",
+        "spec": null,
+        "analysisPlan": {
+          "task": "线性回归预测及差值计算",
+          "tables": [
+            "two_col_101037"
+          ],
+          "columns": [
+            "Characteristic",
+            " Downloads in millions"
+          ],
+          "filters": [
+            "年份在2009至2012之间"
+          ],
+          "group_by": [],
+          "aggregations": [],
+          "derived_fields": [],
+          "sort": [],
+          "chart_type": "",
+          "encodings": {},
+          "assumptions": [
+            "Characteristic列中'2014*'视为实际2014年下载量（3400百万）",
+            "线性回归基于2009-2012年的数据点(89,386,962,1700)训练"
+          ]
+        },
+        "promptChars": 3338,
+        "fullDataRows": 5,
+        "fullDataBytes": 96,
+        "latency": 12.58,
+        "tokens": 2062,
+        "schemaPass": null,
+        "schemaError": null,
+        "compilePass": null,
+        "renderPass": null,
+        "nonemptyRender": null,
+        "renderError": null,
+        "chartPath": null,
+        "automatedStatus": "refused"
+      },
+      "changedAnswerability": false,
+      "changedAutomatedStatus": false,
+      "humanReview": ""
+    },
+    {
+      "id": "text2vis-199",
+      "dataset": "Text2Vis",
+      "stratum": "complex",
+      "language": "en",
+      "query": "How many characteristics in the dataset experienced a decrease in percentage from 'March to February 2020' to 'April to February 2020'? Use a bubble chart where the X-axis is 'March to February 2020' percentages, the Y-axis is 'April to February 2020' percentages, and bubble size represents the percentage change between the two periods.",
+      "model": "deepseek-v4-flash",
+      "schemaOnly": {
+        "condition": "schema_only",
+        "label": "仅提供表信息",
+        "runId": "00f7cb4a-ea01-4cb7-99b2-6e9761e425bb",
+        "responseId": "70c74a0e-6125-4a00-951b-7eb190261f03",
+        "responseModel": "deepseek-v4-flash",
+        "systemFingerprint": "fp_8b330d02d0_prod0820_fp8_kvcache_20260402",
+        "finishReason": "stop",
+        "status": "succeeded",
+        "parsePass": true,
+        "parseError": null,
+        "answerable": true,
+        "reasonUnanswerable": "",
+        "spec": {
+          "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+          "data": {
+            "name": "source"
+          },
+          "vconcat": [
+            {
+              "mark": "circle",
+              "transform": [
+                {
+                  "calculate": "toNumber(datum[' March to February 2020'])",
+                  "as": "MarchNum"
+                },
+                {
+                  "calculate": "toNumber(datum[' April to February 2020'])",
+                  "as": "AprilNum"
+                },
+                {
+                  "calculate": "abs(datum.MarchNum - datum.AprilNum)",
+                  "as": "change"
+                },
+                {
+                  "calculate": "datum.MarchNum > datum.AprilNum",
+                  "as": "isDecrease"
+                }
+              ],
+              "encoding": {
+                "x": {
+                  "field": "MarchNum",
+                  "type": "quantitative",
+                  "title": "March to February 2020 (%)"
+                },
+                "y": {
+                  "field": "AprilNum",
+                  "type": "quantitative",
+                  "title": "April to February 2020 (%)"
+                },
+                "size": {
+                  "field": "change",
+                  "type": "quantitative",
+                  "title": "Absolute Change"
+                },
+                "color": {
+                  "field": "isDecrease",
+                  "type": "nominal",
+                  "title": "Decrease?",
+                  "scale": {
+                    "domain": [
+                      true,
+                      false
+                    ],
+                    "range": [
+                      "red",
+                      "blue"
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "mark": {
+                "type": "text",
+                "fontSize": 16,
+                "fontWeight": "bold"
+              },
+              "transform": [
+                {
+                  "calculate": "toNumber(datum[' March to February 2020'])",
+                  "as": "MarchNum"
+                },
+                {
+                  "calculate": "toNumber(datum[' April to February 2020'])",
+                  "as": "AprilNum"
+                },
+                {
+                  "filter": "datum.MarchNum > datum.AprilNum"
+                },
+                {
+                  "aggregate": [
+                    {
+                      "op": "count",
+                      "as": "count"
+                    }
+                  ]
+                }
+              ],
+              "encoding": {
+                "text": {
+                  "field": "count",
+                  "type": "quantitative"
+                }
+              }
+            }
+          ]
+        },
+        "analysisPlan": {
+          "task": "统计计数和气泡图",
+          "tables": [
+            "multi_col_81010"
+          ],
+          "columns": [
+            "Characteristic",
+            " March to February 2020",
+            " April to February 2020"
+          ],
+          "filters": [],
+          "group_by": [],
+          "aggregations": [
+            "count(下降记录)"
+          ],
+          "derived_fields": [
+            "MarchNum = toNumber(datum[' March to February 2020'])",
+            "AprilNum = toNumber(datum[' April to February 2020'])",
+            "change = abs(MarchNum - AprilNum)",
+            "isDecrease = MarchNum > AprilNum"
+          ],
+          "sort": [],
+          "chart_type": "气泡图（circle）和文本标记",
+          "encodings": {
+            "x": "MarchNum (定量)",
+            "y": "AprilNum (定量)",
+            "color": "isDecrease (名义)",
+            "size": "change (定量)",
+            "facet": ""
+          },
+          "assumptions": [
+            "假设' March to February 2020'和' April to February 2020'列存储的是数值（可能为百分比数值），使用toNumber转换。",
+            "气泡大小表示两个时期之间的绝对变化值（|April - March|）。",
+            "计数通过过滤下降记录（March > April）并聚合count得到，以文本形式显示在第二个视图中。"
+          ]
+        },
+        "promptChars": 2128,
+        "fullDataRows": 0,
+        "fullDataBytes": 0,
+        "latency": 61.12,
+        "tokens": 6078,
+        "schemaPass": true,
+        "schemaError": null,
+        "compilePass": true,
+        "renderPass": true,
+        "nonemptyRender": true,
+        "renderError": null,
+        "chartPath": "/charts/ablation/schema_only/text2vis-199.svg",
+        "automatedStatus": "strict_pass"
+      },
+      "fullData": {
+        "condition": "full_data",
+        "label": "完整数据上传",
+        "runId": "fc69c314-5017-4207-98f0-c4bdd30bcbe7",
+        "responseId": "851efd6e-486d-4f93-862b-3570e7875931",
+        "responseModel": "deepseek-v4-flash",
+        "systemFingerprint": "fp_8b330d02d0_prod0820_fp8_kvcache_20260402",
+        "finishReason": "stop",
+        "status": "succeeded",
+        "parsePass": true,
+        "parseError": null,
+        "answerable": true,
+        "reasonUnanswerable": "",
+        "spec": {
+          "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+          "data": {
+            "name": "source"
+          },
+          "mark": {
+            "type": "circle",
+            "opacity": 0.7
+          },
+          "transform": [
+            {
+              "calculate": "parseFloat(replace(datum[' March to February 2020'], '%', ''))",
+              "as": "old_val"
+            },
+            {
+              "calculate": "parseFloat(replace(datum[' April to February 2020'], '%', ''))",
+              "as": "new_val"
+            },
+            {
+              "calculate": "datum.new_val - datum.old_val",
+              "as": "diff"
+            },
+            {
+              "calculate": "abs(datum.diff)",
+              "as": "abs_change"
+            },
+            {
+              "filter": "isValid(datum.old_val) && isValid(datum.new_val) && datum.diff < 0"
+            }
+          ],
+          "encoding": {
+            "x": {
+              "field": "old_val",
+              "type": "quantitative",
+              "title": "March to February 2020 (%)"
+            },
+            "y": {
+              "field": "new_val",
+              "type": "quantitative",
+              "title": "April to February 2020 (%)"
+            },
+            "size": {
+              "field": "abs_change",
+              "type": "quantitative",
+              "title": "|Percentage change|",
+              "scale": {
+                "type": "linear"
+              }
+            },
+            "tooltip": [
+              {
+                "field": "Characteristic",
+                "type": "nominal",
+                "title": "Characteristic"
+              },
+              {
+                "field": "old_val",
+                "type": "quantitative",
+                "title": "March to Feb 2020 (%)"
+              },
+              {
+                "field": "new_val",
+                "type": "quantitative",
+                "title": "April to Feb 2020 (%)"
+              },
+              {
+                "field": "abs_change",
+                "type": "quantitative",
+                "title": "|Change| (%)"
+              }
+            ]
+          }
+        },
+        "analysisPlan": {
+          "task": "筛选出百分比下降的特征，并用气泡图展示两个时期的百分比及变化幅度",
+          "tables": [
+            "multi_col_81010"
+          ],
+          "columns": [
+            "Characteristic",
+            " March to February 2020",
+            " April to February 2020"
+          ],
+          "filters": [
+            "百分比值可解析（排除数据错乱行）",
+            "新值小于旧值（下降）"
+          ],
+          "group_by": [],
+          "aggregations": [],
+          "derived_fields": [
+            "old_val = parseFloat(replace(datum[' March to February 2020'], '%', ''))",
+            "new_val = parseFloat(replace(datum[' April to February 2020'], '%', ''))",
+            "diff = new_val - old_val",
+            "abs_change = abs(diff)"
+          ],
+          "sort": [],
+          "chart_type": "bubble chart (circle)",
+          "encodings": {
+            "x": "old_val (quantitative, 轴标题 'March to February 2020')",
+            "y": "new_val (quantitative, 轴标题 'April to February 2020')",
+            "color": "",
+            "size": "abs_change (量化, 标注为 '|Percentage change|')",
+            "facet": ""
+          },
+          "assumptions": [
+            "百分比变化定义为新值减旧值的绝对值；气泡大小表示该绝对值",
+            "数据中 'Financial support (eg. charity' 行因列值错位（' funding)' 非数字）被自动过滤，不纳入统计",
+            "仅显示百分比下降的特征点，因此点数即为下降的特征数"
+          ]
+        },
+        "promptChars": 4950,
+        "fullDataRows": 17,
+        "fullDataBytes": 572,
+        "latency": 39.89,
+        "tokens": 4598,
+        "schemaPass": true,
+        "schemaError": null,
+        "compilePass": true,
+        "renderPass": true,
+        "nonemptyRender": true,
+        "renderError": null,
+        "chartPath": "/charts/ablation/full_data/text2vis-199.svg",
+        "automatedStatus": "strict_pass"
+      },
+      "summaryFullData": {
+        "condition": "summary_full_data",
+        "label": "表信息总结 + 完整数据",
+        "runId": "cfaa9cbf-1e78-45ac-9db2-347a87133c2e",
+        "responseId": "1281cd33-e008-42c5-8d82-b80d68ef552a",
+        "responseModel": "deepseek-v4-flash",
+        "systemFingerprint": "fp_8b330d02d0_prod0820_fp8_kvcache_20260402",
+        "finishReason": "stop",
+        "status": "succeeded",
+        "parsePass": true,
+        "parseError": null,
+        "answerable": true,
+        "reasonUnanswerable": "",
+        "spec": {
+          "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+          "data": {
+            "name": "source"
+          },
+          "mark": "circle",
+          "transform": [
+            {
+              "calculate": "toNumber(replace(replace(datum[' March to February 2020'], ' ', ''), '%', ''))",
+              "as": "march_num"
+            },
+            {
+              "calculate": "toNumber(replace(replace(datum[' April to February 2020'], ' ', ''), '%', ''))",
+              "as": "april_num"
+            },
+            {
+              "calculate": "datum.april_num - datum.march_num",
+              "as": "diff"
+            },
+            {
+              "calculate": "abs(datum.diff)",
+              "as": "abs_diff"
+            },
+            {
+              "filter": "datum.diff < 0 && isFinite(datum.march_num) && isFinite(datum.april_num)"
+            }
+          ],
+          "encoding": {
+            "x": {
+              "field": "march_num",
+              "type": "quantitative",
+              "title": "March to February 2020 (%)"
+            },
+            "y": {
+              "field": "april_num",
+              "type": "quantitative",
+              "title": "April to February 2020 (%)"
+            },
+            "size": {
+              "field": "abs_diff",
+              "type": "quantitative",
+              "title": "Absolute Change (percentage points)"
+            }
+          }
+        },
+        "analysisPlan": {
+          "task": "统计在指定期间百分比下降的特征数量，并绘制气泡图",
+          "tables": [
+            "multi_col_81010"
+          ],
+          "columns": [
+            "Characteristic",
+            " March to February 2020",
+            " April to February 2020"
+          ],
+          "filters": [
+            "解析后的数值有效",
+            "变化量小于0 (下降)"
+          ],
+          "group_by": [],
+          "aggregations": [],
+          "derived_fields": [
+            "march_num: 去除空格和%后转为数值",
+            "april_num: 去除空格和%后转为数值",
+            "diff = april_num - march_num",
+            "abs_diff = abs(diff)"
+          ],
+          "sort": [],
+          "chart_type": "bubble chart (circle with size)",
+          "encodings": {
+            "x": "march_num",
+            "y": "april_num",
+            "color": "",
+            "size": "abs_diff",
+            "facet": ""
+          },
+          "assumptions": [
+            "百分比数值前有空格和%符号，通过去除空格和%后转为数字",
+            "脏数据行（如' funding)'）因解析失败被过滤",
+            "百分比变化定义为April值减去March值，气泡大小取绝对值",
+            "只显示下降的特征（diff<0）以对应问题中的'decrease'"
+          ]
+        },
+        "promptChars": 7753,
+        "fullDataRows": 17,
+        "fullDataBytes": 572,
+        "latency": 33.52,
+        "tokens": 5125,
+        "schemaPass": true,
+        "schemaError": null,
+        "compilePass": true,
+        "renderPass": true,
+        "nonemptyRender": true,
+        "renderError": null,
+        "chartPath": "/charts/ablation/summary_full_data/text2vis-199.svg",
+        "automatedStatus": "strict_pass"
+      },
+      "changedAnswerability": false,
+      "changedAutomatedStatus": false,
+      "humanReview": ""
+    },
+    {
+      "id": "text2vis-60",
+      "dataset": "Text2Vis",
+      "stratum": "unanswerable",
+      "language": "en",
+      "query": "Based on the provided data, calculate the average annual growth rate of the number of people living with HIV in each country from 1980 to 1990, and identify which country had the highest growth rate during this period.",
+      "model": "deepseek-v4-flash",
+      "schemaOnly": {
+        "condition": "schema_only",
+        "label": "仅提供表信息",
+        "runId": "a3536bc4-090a-4f24-80e4-ebad37ebd095",
+        "responseId": "75b3f229-508b-4820-9cfa-baed133e70cb",
+        "responseModel": "deepseek-v4-flash",
+        "systemFingerprint": "fp_8b330d02d0_prod0820_fp8_kvcache_20260402",
+        "finishReason": "stop",
+        "status": "succeeded",
+        "parsePass": true,
+        "parseError": null,
+        "answerable": false,
+        "reasonUnanswerable": "数据表中仅包含1990年的数据（列名“ 1990”），缺少1980年的HIV感染者数量，无法计算1980至1990年间的平均年增长率。",
+        "spec": null,
+        "analysisPlan": {
+          "task": "计算每个国家1980-1990年HIV感染者平均年增长率并找出最高增长率国家",
+          "tables": [
+            "06579925003333"
+          ],
+          "columns": [
+            "Country",
+            " Number of people living with HIV",
+            " 1990"
+          ],
+          "filters": [],
+          "group_by": [
+            "Country"
+          ],
+          "aggregations": [
+            "平均年增长率（需1980和1990年数据）"
+          ],
+          "derived_fields": [
+            "增长率 = ((1990年值 / 1980年值)^(1/10) - 1)"
+          ],
+          "sort": [
+            "降序排列增长率"
+          ],
+          "chart_type": "柱状图（若可回答）",
+          "encodings": {
+            "x": "Country",
+            "y": "平均年增长率",
+            "color": null,
+            "size": null,
+            "facet": null
+          },
+          "assumptions": [
+            "假设1980年数据缺失导致无法计算"
+          ]
+        },
+        "promptChars": 1933,
+        "fullDataRows": 0,
+        "fullDataBytes": 0,
+        "latency": 8.45,
+        "tokens": 1299,
+        "schemaPass": null,
+        "schemaError": null,
+        "compilePass": null,
+        "renderPass": null,
+        "nonemptyRender": null,
+        "renderError": null,
+        "chartPath": null,
+        "automatedStatus": "refused"
+      },
+      "fullData": {
+        "condition": "full_data",
+        "label": "完整数据上传",
+        "runId": "29ee0793-b258-46ad-a166-41256a914813",
+        "responseId": "c481e941-fc35-451c-ac23-0e2e07ec6b52",
+        "responseModel": "deepseek-v4-flash",
+        "systemFingerprint": "fp_8b330d02d0_prod0820_fp8_kvcache_20260402",
+        "finishReason": "stop",
+        "status": "succeeded",
+        "parsePass": true,
+        "parseError": null,
+        "answerable": false,
+        "reasonUnanswerable": "缺少计算平均年增长率所需的基础数据：需要每个国家在1980年和1990年两个时间点的HIV感染人数，但数据表中仅提供了1990年的数据（且该列名为“ 1990”，实际值为空），没有1980年或任何其他年份的数据，无法计算增长率。",
+        "spec": null,
+        "analysisPlan": {
+          "task": "计算每个国家1980-1990年HIV感染人数的平均年增长率并找出最高增长率的国家",
+          "tables": [
+            "06579925003333"
+          ],
+          "columns": [
+            "Country",
+            " Number of people living with HIV",
+            " 1990"
+          ],
+          "filters": [],
+          "group_by": [
+            "Country"
+          ],
+          "aggregations": [],
+          "derived_fields": [
+            "需要从1980年和1990年数据计算平均年增长率"
+          ],
+          "sort": [],
+          "chart_type": "bar",
+          "encodings": {},
+          "assumptions": [
+            "假设数据表应当包含1980年和1990年的HIV感染人数，但仅有一列数字且列名“ 1990”为空，无法使用"
+          ]
+        },
+        "promptChars": 2319,
+        "fullDataRows": 3,
+        "fullDataBytes": 100,
+        "latency": 5.45,
+        "tokens": 1174,
+        "schemaPass": null,
+        "schemaError": null,
+        "compilePass": null,
+        "renderPass": null,
+        "nonemptyRender": null,
+        "renderError": null,
+        "chartPath": null,
+        "automatedStatus": "refused"
+      },
+      "summaryFullData": {
+        "condition": "summary_full_data",
+        "label": "表信息总结 + 完整数据",
+        "runId": "ba163428-f140-4690-a8c7-f0664fa00b20",
+        "responseId": "b15edb9a-4b4d-4494-8a5a-aa2c545bc25a",
+        "responseModel": "deepseek-v4-flash",
+        "systemFingerprint": "fp_8b330d02d0_prod0820_fp8_kvcache_20260402",
+        "finishReason": "stop",
+        "status": "succeeded",
+        "parsePass": true,
+        "parseError": null,
+        "answerable": false,
+        "reasonUnanswerable": "数据表中没有提供1980年和1990年各年份的HIV感染者数量。只有一列' Number of people living with HIV'（样本值为单个数值，无年份标记），以及全为空值的列' 1990'。无法计算1980年至1990年的年平均增长率，也无法识别每个国家该时段内的增长趋势。",
+        "spec": null,
+        "analysisPlan": {
+          "task": "计算每个国家1980-1990年HIV感染者数量平均年增长率，并找出最高增长率国家",
+          "tables": [
+            "06579925003333"
+          ],
+          "columns": [
+            "Country",
+            " Number of people living with HIV"
+          ],
+          "filters": [],
+          "group_by": [
+            "Country"
+          ],
+          "aggregations": [
+            "需要两个年份的数值才能计算增长率"
+          ],
+          "derived_fields": [
+            "平均年增长率 = (1990年值/1980年值)^(1/10) - 1"
+          ],
+          "sort": [],
+          "chart_type": "bar",
+          "encodings": {
+            "x": "Country",
+            "y": "增长率",
+            "color": null,
+            "size": null,
+            "facet": null
+          },
+          "assumptions": [
+            "假设原始数据中' Number of people living with HIV'列是1980年的数据，但无年份标识，且1990年列全为空，无法获得1990年数据。"
+          ]
+        },
+        "promptChars": 3659,
+        "fullDataRows": 3,
+        "fullDataBytes": 100,
+        "latency": 6.09,
+        "tokens": 1677,
+        "schemaPass": null,
+        "schemaError": null,
+        "compilePass": null,
+        "renderPass": null,
+        "nonemptyRender": null,
+        "renderError": null,
+        "chartPath": null,
+        "automatedStatus": "refused"
+      },
+      "changedAnswerability": false,
+      "changedAutomatedStatus": false,
+      "humanReview": ""
+    },
+    {
+      "id": "self-cn-02",
+      "dataset": "Self-CN",
+      "stratum": "real_query",
+      "language": "zh",
+      "query": "各品类客单价对比一下，用柱状图。",
+      "model": "deepseek-v4-flash",
+      "schemaOnly": {
+        "condition": "schema_only",
+        "label": "仅提供表信息",
+        "runId": "ebb449a3-a0f7-4031-8edb-e386673dd0ee",
+        "responseId": "ebf208f2-48bc-40e1-9af1-86cdfa565923",
+        "responseModel": "deepseek-v4-flash",
+        "systemFingerprint": "fp_8b330d02d0_prod0820_fp8_kvcache_20260402",
+        "finishReason": "stop",
+        "status": "succeeded",
+        "parsePass": true,
+        "parseError": null,
+        "answerable": true,
+        "reasonUnanswerable": "",
+        "spec": {
+          "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+          "data": {
+            "name": "source"
+          },
+          "mark": "bar",
+          "transform": [
+            {
+              "aggregate": [
+                {
+                  "op": "mean",
+                  "field": "revenue",
+                  "as": "avg_revenue"
+                }
+              ],
+              "groupby": [
+                "category"
+              ]
+            }
+          ],
+          "encoding": {
+            "y": {
+              "field": "avg_revenue",
+              "type": "quantitative",
+              "title": "平均客单价"
+            },
+            "x": {
+              "field": "category",
+              "type": "nominal",
+              "title": "品类",
+              "sort": null
+            }
+          }
+        },
+        "analysisPlan": {
+          "task": "对比各品类的客单价",
+          "tables": [
+            "cn_sales"
+          ],
+          "columns": [
+            "category",
+            "revenue"
+          ],
+          "filters": [],
+          "group_by": [
+            "category"
+          ],
+          "aggregations": [
+            "平均 revenue（客单价）"
+          ],
+          "derived_fields": [],
+          "sort": [],
+          "chart_type": "bar",
+          "encodings": {
+            "x": "category",
+            "y": "平均 revenue",
+            "color": null,
+            "size": null,
+            "facet": null
+          },
+          "assumptions": [
+            "客单价定义为每个订单的平均收入，即按品类分组后对 revenue 求均值；假设每个订单仅对应一个品类，或 revenue 已按品类分摊。"
+          ]
+        },
+        "promptChars": 2136,
+        "fullDataRows": 0,
+        "fullDataBytes": 0,
+        "latency": 9.56,
+        "tokens": 1635,
+        "schemaPass": true,
+        "schemaError": null,
+        "compilePass": true,
+        "renderPass": true,
+        "nonemptyRender": true,
+        "renderError": null,
+        "chartPath": "/charts/ablation/schema_only/self-cn-02.svg",
+        "automatedStatus": "strict_pass"
+      },
+      "fullData": {
+        "condition": "full_data",
+        "label": "完整数据上传",
+        "runId": "2295b0ae-e1b1-45e0-8161-48668dbd14a8",
+        "responseId": "242685d5-09bc-436b-9f3f-79ae8519a024",
+        "responseModel": "deepseek-v4-flash",
+        "systemFingerprint": "fp_8b330d02d0_prod0820_fp8_kvcache_20260402",
+        "finishReason": "stop",
+        "status": "succeeded",
+        "parsePass": true,
+        "parseError": null,
+        "answerable": true,
+        "reasonUnanswerable": "",
+        "spec": {
+          "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+          "data": {
+            "name": "source"
+          },
+          "mark": "bar",
+          "transform": [
+            {
+              "aggregate": [
+                {
+                  "op": "sum",
+                  "field": "revenue",
+                  "as": "total_revenue"
+                },
+                {
+                  "op": "distinct",
+                  "field": "customer_id",
+                  "as": "num_customers"
+                }
+              ],
+              "groupby": [
+                "category"
+              ]
+            },
+            {
+              "calculate": "datum.total_revenue / datum.num_customers",
+              "as": "avg_revenue_per_customer"
+            }
+          ],
+          "encoding": {
+            "x": {
+              "field": "category",
+              "type": "nominal",
+              "title": "品类"
+            },
+            "y": {
+              "field": "avg_revenue_per_customer",
+              "type": "quantitative",
+              "title": "客单价"
+            }
+          }
+        },
+        "analysisPlan": {
+          "task": "客单价对比（柱状图）",
+          "tables": [
+            "cn_sales"
+          ],
+          "columns": [
+            "category",
+            "revenue",
+            "customer_id"
+          ],
+          "filters": [],
+          "group_by": [
+            "category"
+          ],
+          "aggregations": [
+            "sum(revenue) as total_revenue",
+            "distinct(customer_id) as num_customers"
+          ],
+          "derived_fields": [
+            "total_revenue / num_customers as avg_revenue_per_customer"
+          ],
+          "sort": [],
+          "chart_type": "bar",
+          "encodings": {
+            "x": "category (nominal)",
+            "y": "avg_revenue_per_customer (quantitative)",
+            "color": null,
+            "size": null,
+            "facet": null
+          },
+          "assumptions": [
+            "假设客单价定义为每个品类的总收入除以该品类的独立客户数。",
+            "未指定排序，按品类名自然顺序显示。"
+          ]
+        },
+        "promptChars": 4688,
+        "fullDataRows": 10,
+        "fullDataBytes": 601,
+        "latency": 14.13,
+        "tokens": 2992,
+        "schemaPass": true,
+        "schemaError": null,
+        "compilePass": true,
+        "renderPass": true,
+        "nonemptyRender": true,
+        "renderError": null,
+        "chartPath": "/charts/ablation/full_data/self-cn-02.svg",
+        "automatedStatus": "strict_pass"
+      },
+      "summaryFullData": {
+        "condition": "summary_full_data",
+        "label": "表信息总结 + 完整数据",
+        "runId": "0d40dcc3-b036-4e5b-8426-37a7cd61673f",
+        "responseId": "cf9a6b39-e0e9-4879-9ffe-f58227a96990",
+        "responseModel": "deepseek-v4-flash",
+        "systemFingerprint": "fp_8b330d02d0_prod0820_fp8_kvcache_20260402",
+        "finishReason": "stop",
+        "status": "succeeded",
+        "parsePass": true,
+        "parseError": null,
+        "answerable": true,
+        "reasonUnanswerable": "",
+        "spec": {
+          "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+          "data": {
+            "name": "source"
+          },
+          "mark": "bar",
+          "transform": [
+            {
+              "groupby": [
+                "category"
+              ],
+              "aggregate": [
+                {
+                  "op": "sum",
+                  "field": "revenue",
+                  "as": "total_revenue"
+                },
+                {
+                  "op": "distinct",
+                  "field": "order_id",
+                  "as": "order_count"
+                }
+              ]
+            },
+            {
+              "calculate": "datum.total_revenue / datum.order_count",
+              "as": "avg_order_value"
+            }
+          ],
+          "encoding": {
+            "x": {
+              "field": "category",
+              "type": "nominal",
+              "title": "品类"
+            },
+            "y": {
+              "field": "avg_order_value",
+              "type": "quantitative",
+              "title": "客单价"
+            }
+          }
+        },
+        "analysisPlan": {
+          "task": "计算各品类的客单价（每个品类总销售额除以该品类涉及的订单数），并用柱状图对比",
+          "tables": [
+            "cn_sales"
+          ],
+          "columns": [
+            "category",
+            "revenue",
+            "order_id"
+          ],
+          "filters": [],
+          "group_by": [
+            "category"
+          ],
+          "aggregations": [
+            "sum(revenue) as total_revenue",
+            "distinct(order_id) as order_count"
+          ],
+          "derived_fields": [
+            "avg_order_value = total_revenue / order_count"
+          ],
+          "sort": [],
+          "chart_type": "bar",
+          "encodings": {
+            "x": "category (nominal)",
+            "y": "avg_order_value (quantitative)",
+            "color": "",
+            "size": "",
+            "facet": ""
+          },
+          "assumptions": [
+            "客单价定义为每个品类下总销售额除以该品类涉及的不同订单数（即每订单平均消费该品类的金额）",
+            "数据中每个订单同一品类只有一行，因此直接聚合即可"
+          ]
+        },
+        "promptChars": 9180,
+        "fullDataRows": 10,
+        "fullDataBytes": 601,
+        "latency": 25.98,
+        "tokens": 4755,
+        "schemaPass": true,
+        "schemaError": null,
+        "compilePass": true,
+        "renderPass": true,
+        "nonemptyRender": true,
+        "renderError": null,
+        "chartPath": "/charts/ablation/summary_full_data/self-cn-02.svg",
+        "automatedStatus": "strict_pass"
+      },
+      "changedAnswerability": false,
+      "changedAutomatedStatus": false,
+      "humanReview": ""
+    },
+    {
+      "id": "self-cn-04",
+      "dataset": "Self-CN",
+      "stratum": "real_query",
+      "language": "zh",
+      "query": "哪个渠道投放效果最好？给我画个图。",
+      "model": "deepseek-v4-flash",
+      "schemaOnly": {
+        "condition": "schema_only",
+        "label": "仅提供表信息",
+        "runId": "e87dba37-0ede-48e1-874b-56e4eccbf6d1",
+        "responseId": "a477a37d-d271-4296-8fea-ac1309ddd81f",
+        "responseModel": "deepseek-v4-flash",
+        "systemFingerprint": "fp_8b330d02d0_prod0820_fp8_kvcache_20260402",
+        "finishReason": "stop",
+        "status": "succeeded",
+        "parsePass": true,
+        "parseError": null,
+        "answerable": true,
+        "reasonUnanswerable": "",
+        "spec": {
+          "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+          "data": {
+            "name": "source"
+          },
+          "mark": "bar",
+          "transform": [
+            {
+              "aggregate": [
+                {
+                  "op": "sum",
+                  "field": "spend",
+                  "as": "total_spend"
+                },
+                {
+                  "op": "sum",
+                  "field": "revenue",
+                  "as": "total_revenue"
+                }
+              ],
+              "groupby": [
+                "channel"
+              ]
+            },
+            {
+              "calculate": "datum.total_revenue / datum.total_spend",
+              "as": "ROI"
+            }
+          ],
+          "encoding": {
+            "x": {
+              "field": "channel",
+              "type": "nominal",
+              "sort": {
+                "field": "ROI",
+                "order": "descending"
+              }
+            },
+            "y": {
+              "field": "ROI",
+              "type": "quantitative",
+              "title": "ROI (收入/花费)"
+            }
+          }
+        },
+        "analysisPlan": {
+          "task": "比较不同渠道的投放效果，以投入产出比(ROI)为指标",
+          "tables": [
+            "cn_campaigns"
+          ],
+          "columns": [
+            "channel",
+            "spend",
+            "revenue"
+          ],
+          "filters": [],
+          "group_by": [
+            "channel"
+          ],
+          "aggregations": [
+            "sum(spend) as total_spend",
+            "sum(revenue) as total_revenue"
+          ],
+          "derived_fields": [
+            "ROI = total_revenue / total_spend"
+          ],
+          "sort": [
+            "按ROI降序"
+          ],
+          "chart_type": "条形图",
+          "encodings": {
+            "x": "channel (nominal, 按ROI降序排列)",
+            "y": "ROI (quantitative)",
+            "color": "",
+            "size": "",
+            "facet": ""
+          },
+          "assumptions": [
+            "效果定义为投入产出比(ROI)，即总收入除以总花费",
+            "数据中无零花费（否则ROI无穷大，但本数据集假设无此情况）"
+          ]
+        },
+        "promptChars": 2010,
+        "fullDataRows": 0,
+        "fullDataBytes": 0,
+        "latency": 16.64,
+        "tokens": 2325,
+        "schemaPass": true,
+        "schemaError": null,
+        "compilePass": true,
+        "renderPass": true,
+        "nonemptyRender": true,
+        "renderError": null,
+        "chartPath": "/charts/ablation/schema_only/self-cn-04.svg",
+        "automatedStatus": "strict_pass"
+      },
+      "fullData": {
+        "condition": "full_data",
+        "label": "完整数据上传",
+        "runId": "ac949161-5c16-4c0f-9a74-bfcc8d11f7ff",
+        "responseId": "a8279bea-c6e1-4979-96b9-32fe8bd3d5e6",
+        "responseModel": "deepseek-v4-flash",
+        "systemFingerprint": "fp_8b330d02d0_prod0820_fp8_kvcache_20260402",
+        "finishReason": "stop",
+        "status": "succeeded",
+        "parsePass": true,
+        "parseError": null,
+        "answerable": true,
+        "reasonUnanswerable": "",
+        "spec": {
+          "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+          "data": {
+            "name": "source"
+          },
+          "mark": "bar",
+          "transform": [
+            {
+              "calculate": "datum.revenue - datum.spend",
+              "as": "net_profit"
+            }
+          ],
+          "encoding": {
+            "x": {
+              "field": "channel",
+              "type": "nominal",
+              "title": "投放渠道"
+            },
+            "y": {
+              "field": "net_profit",
+              "type": "quantitative",
+              "aggregate": "sum",
+              "title": "总净收益"
+            },
+            "color": {
+              "field": "channel",
+              "type": "nominal",
+              "legend": null
+            },
+            "order": {
+              "aggregate": "sum",
+              "field": "net_profit",
+              "type": "quantitative",
+              "sort": "descending"
+            }
+          },
+          "config": {}
+        },
+        "analysisPlan": {
+          "task": "比较各渠道的投放效果，选择效果最好的渠道并可视化",
+          "tables": [
+            "cn_campaigns"
+          ],
+          "columns": [
+            "channel",
+            "spend",
+            "revenue"
+          ],
+          "filters": [],
+          "group_by": [
+            "channel"
+          ],
+          "aggregations": [
+            "SUM(net_profit)"
+          ],
+          "derived_fields": [
+            "net_profit = revenue - spend"
+          ],
+          "sort": [
+            "SUM(net_profit) 降序"
+          ],
+          "chart_type": "条形图",
+          "encodings": {
+            "x": "channel",
+            "y": "SUM(net_profit)",
+            "color": "channel",
+            "size": null,
+            "facet": null
+          },
+          "assumptions": [
+            "效果最好定义为净收益（revenue - spend）总和最高的渠道",
+            "聚合所有月份的数据，不按时间过滤",
+            "使用条形图展示各渠道的总净收益，并按净收益降序排序以便识别最佳渠道"
+          ]
+        },
+        "promptChars": 3309,
+        "fullDataRows": 6,
+        "fullDataBytes": 343,
+        "latency": 12.78,
+        "tokens": 2107,
+        "schemaPass": true,
+        "schemaError": null,
+        "compilePass": true,
+        "renderPass": true,
+        "nonemptyRender": true,
+        "renderError": null,
+        "chartPath": "/charts/ablation/full_data/self-cn-04.svg",
+        "automatedStatus": "strict_pass"
+      },
+      "summaryFullData": {
+        "condition": "summary_full_data",
+        "label": "表信息总结 + 完整数据",
+        "runId": "e9916cfd-0cfb-432c-886c-01a89b95ead9",
+        "responseId": "8c09c2bb-2fb4-4fdf-a125-b0915807cf1b",
+        "responseModel": "deepseek-v4-flash",
+        "systemFingerprint": "fp_8b330d02d0_prod0820_fp8_kvcache_20260402",
+        "finishReason": "stop",
+        "status": "succeeded",
+        "parsePass": true,
+        "parseError": null,
+        "answerable": true,
+        "reasonUnanswerable": "",
+        "spec": {
+          "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+          "data": {
+            "name": "source"
+          },
+          "mark": "bar",
+          "transform": [
+            {
+              "aggregate": [
+                {
+                  "op": "sum",
+                  "field": "spend",
+                  "as": "total_spend"
+                },
+                {
+                  "op": "sum",
+                  "field": "revenue",
+                  "as": "total_revenue"
+                }
+              ],
+              "groupby": [
+                "channel"
+              ]
+            },
+            {
+              "calculate": "datum.total_revenue / datum.total_spend",
+              "as": "ROI"
+            }
+          ],
+          "encoding": {
+            "x": {
+              "field": "channel",
+              "type": "nominal",
+              "title": "渠道"
+            },
+            "y": {
+              "field": "ROI",
+              "type": "quantitative",
+              "title": "投资回报率 (ROI)"
+            }
+          }
+        },
+        "analysisPlan": {
+          "task": "渠道效果比较",
+          "tables": [
+            "cn_campaigns"
+          ],
+          "columns": [
+            "channel",
+            "spend",
+            "revenue"
+          ],
+          "filters": [],
+          "group_by": [
+            "channel"
+          ],
+          "aggregations": [
+            "sum(spend) as total_spend",
+            "sum(revenue) as total_revenue"
+          ],
+          "derived_fields": [
+            "ROI = total_revenue / total_spend"
+          ],
+          "sort": [],
+          "chart_type": "bar",
+          "encodings": {
+            "x": "channel",
+            "y": "ROI",
+            "color": null,
+            "size": null,
+            "facet": null
+          },
+          "assumptions": [
+            "将'投放效果'定义为投资回报率（ROI），即总收入除以总花费。如果用户有其他定义（如转化率、点击率等），结果可能不同。"
+          ]
+        },
+        "promptChars": 6454,
+        "fullDataRows": 6,
+        "fullDataBytes": 343,
+        "latency": 13.13,
+        "tokens": 3266,
+        "schemaPass": true,
+        "schemaError": null,
+        "compilePass": true,
+        "renderPass": true,
+        "nonemptyRender": true,
+        "renderError": null,
+        "chartPath": "/charts/ablation/summary_full_data/self-cn-04.svg",
+        "automatedStatus": "strict_pass"
+      },
+      "changedAnswerability": false,
+      "changedAutomatedStatus": false,
+      "humanReview": ""
+    }
+  ]
+}

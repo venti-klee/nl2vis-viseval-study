@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NL2VIS Run Annotation",
+  "type": "object",
+  "required": [
+    "run_id",
+    "sample_id",
+    "model",
+    "repetition",
+    "json_pass",
+    "schema_pass",
+    "compile_pass",
+    "render_pass",
+    "semantic_pass",
+    "severity"
+  ],
+  "properties": {
+    "run_id": {"type": "string"},
+    "sample_id": {"type": "string"},
+    "model": {"type": "string"},
+    "repetition": {"type": "integer", "minimum": 1},
+    "json_pass": {"type": "boolean"},
+    "schema_pass": {"type": "boolean"},
+    "compile_pass": {"type": "boolean"},
+    "render_pass": {"type": "boolean"},
+    "semantic_pass": {"type": "boolean"},
+    "visual_pass": {"type": "boolean"},
+    "answerability_correct": {"type": "boolean"},
+    "boundary_correct": {"type": "boolean"},
+    "assumptions_complete": {"type": "boolean"},
+    "primary_error": {"type": ["string", "null"]},
+    "secondary_errors": {"type": "array", "items": {"type": "string"}},
+    "severity": {"enum": ["S0", "S1", "S2", "S3", "S4"]},
+    "silent_error": {"type": "boolean"},
+    "readability_score": {"type": ["integer", "null"], "minimum": 1, "maximum": 5},
+    "annotator": {"type": "string"},
+    "notes": {"type": "string"}
+  }
+}

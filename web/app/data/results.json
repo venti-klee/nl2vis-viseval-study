@@ -1,0 +1,5735 @@
+[
+  {
+    "id": "viseval-64",
+    "dataset": "VisEval",
+    "stratum": "single_table",
+    "language": "en",
+    "query": "Show the apartment type codes and the corresponding number of apartments sorted by the number of apartments in ascending order in a bar chart.",
+    "model": "deepseek-v4-flash",
+    "provider": "deepseek",
+    "latency": 11.41,
+    "tokens": 2424,
+    "answerable": true,
+    "reasonUnanswerable": "",
+    "analysisPlan": {
+      "task": "分组聚合条形图",
+      "tables": [
+        "Apartments"
+      ],
+      "columns": [
+        "apt_type_code"
+      ],
+      "filters": [],
+      "group_by": [
+        "apt_type_code"
+      ],
+      "aggregations": [
+        {
+          "op": "count",
+          "as": "count"
+        }
+      ],
+      "derived_fields": [],
+      "sort": [
+        {
+          "field": "count",
+          "order": "ascending"
+        }
+      ],
+      "chart_type": "bar",
+      "encodings": {
+        "x": "apt_type_code",
+        "y": "count",
+        "color": null,
+        "size": null,
+        "facet": null
+      },
+      "assumptions": []
+    },
+    "spec": {
+      "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+      "data": {
+        "name": "source"
+      },
+      "mark": "bar",
+      "transform": [
+        {
+          "aggregate": [
+            {
+              "op": "count",
+              "as": "count"
+            }
+          ],
+          "groupby": [
+            "apt_type_code"
+          ]
+        }
+      ],
+      "encoding": {
+        "x": {
+          "field": "apt_type_code",
+          "type": "nominal",
+          "sort": {
+            "field": "count",
+            "order": "ascending"
+          },
+          "title": "Apartment Type Code"
+        },
+        "y": {
+          "field": "count",
+          "type": "quantitative",
+          "title": "Number of Apartments"
+        }
+      }
+    },
+    "schemaPass": true,
+    "schemaError": null,
+    "compilePass": true,
+    "renderPass": true,
+    "nonemptyRender": true,
+    "renderError": null,
+    "chartPath": "/charts/viseval-64.svg",
+    "qualityStatus": "pass",
+    "severity": "S0",
+    "silentError": false,
+    "primaryError": "",
+    "review": "计数、升序排序和条形图正确",
+    "tags": [],
+    "referenceType": "可执行参考答案",
+    "goldSemantics": {
+      "source_sql": "SELECT apt_type_code , COUNT(*) FROM Apartments GROUP BY apt_type_code ORDER BY COUNT(*) ASC",
+      "source_vql": "Visualize BAR SELECT apt_type_code , COUNT(*) FROM Apartments GROUP BY apt_type_code ORDER BY COUNT(*) ASC",
+      "chart_type": "bar",
+      "x": "apt_type_code",
+      "y": "COUNT(*)",
+      "color_or_group": [],
+      "sort": {
+        "channel": "y",
+        "order": "ascending"
+      },
+      "expected_x_data": [
+        [
+          "Studio",
+          "Duplex",
+          "Flat"
+        ]
+      ],
+      "expected_y_data": [
+        [
+          4,
+          5,
+          6
+        ]
+      ],
+      "hardness": "Medium"
+    },
+    "validInterpretations": [],
+    "tables": [
+      {
+        "name": "Apartments",
+        "rowCount": 15,
+        "columns": [
+          {
+            "name": "apt_id",
+            "type": "quantitative"
+          },
+          {
+            "name": "building_id",
+            "type": "quantitative"
+          },
+          {
+            "name": "apt_type_code",
+            "type": "nominal"
+          },
+          {
+            "name": "apt_number",
+            "type": "nominal"
+          },
+          {
+            "name": "bathroom_count",
+            "type": "quantitative"
+          },
+          {
+            "name": "bedroom_count",
+            "type": "quantitative"
+          },
+          {
+            "name": "room_count",
+            "type": "quantitative"
+          }
+        ],
+        "sampleRows": [
+          {
+            "apt_id": "1",
+            "building_id": "808",
+            "apt_type_code": "Flat",
+            "apt_number": "Suite 645",
+            "bathroom_count": "1",
+            "bedroom_count": "3",
+            "room_count": "7"
+          },
+          {
+            "apt_id": "2",
+            "building_id": "624",
+            "apt_type_code": "Flat",
+            "apt_number": "Apt. 585",
+            "bathroom_count": "2",
+            "bedroom_count": "4",
+            "room_count": "5"
+          },
+          {
+            "apt_id": "3",
+            "building_id": "225",
+            "apt_type_code": "Studio",
+            "apt_number": "Apt. 908",
+            "bathroom_count": "1",
+            "bedroom_count": "6",
+            "room_count": "7"
+          },
+          {
+            "apt_id": "4",
+            "building_id": "225",
+            "apt_type_code": "Duplex",
+            "apt_number": "Suite 749",
+            "bathroom_count": "1",
+            "bedroom_count": "5",
+            "room_count": "8"
+          },
+          {
+            "apt_id": "5",
+            "building_id": "744",
+            "apt_type_code": "Flat",
+            "apt_number": "Suite 307",
+            "bathroom_count": "2",
+            "bedroom_count": "4",
+            "room_count": "9"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "viseval-293",
+    "dataset": "VisEval",
+    "stratum": "single_table",
+    "language": "en",
+    "query": "For the top 3 days with the largest max wind speeds, please bin the date into the day of the week and then sum the mean temperature for a bar chart.",
+    "model": "deepseek-v4-flash",
+    "provider": "deepseek",
+    "latency": 35.06,
+    "tokens": 7090,
+    "answerable": true,
+    "reasonUnanswerable": "",
+    "analysisPlan": {
+      "task": "For the top 3 days with the largest max wind speeds, bin date into day of week and sum mean temperature for a bar chart",
+      "tables": [
+        "weather"
+      ],
+      "columns": [
+        "date",
+        "max_wind_Speed_mph",
+        "mean_temperature_f"
+      ],
+      "filters": [
+        "rank < 4 (based on row_number descending by max_wind_Speed_mph)"
+      ],
+      "group_by": [
+        "day_of_week"
+      ],
+      "aggregations": [
+        "sum(mean_temperature_f)"
+      ],
+      "derived_fields": [
+        "date_parsed (parsed from date string)",
+        "rank (row number from window)",
+        "day_of_week (derived from date_parsed via day() and mapped to abbreviated name)"
+      ],
+      "sort": [
+        "max_wind_Speed_mph descending (for window ordering)"
+      ],
+      "chart_type": "bar",
+      "encodings": {
+        "x": "day_of_week (nominal)",
+        "y": "sum(mean_temperature_f)",
+        "color": "",
+        "size": "",
+        "facet": ""
+      },
+      "assumptions": [
+        "Date strings are in MM/DD/YYYY format and can be parsed by Vega-Lite timeParse.",
+        "The top 3 days are taken as the first 3 rows after sorting by max_wind_Speed_mph descending (no tie-breaking).",
+        "Day of week is mapped to 3-letter abbreviation (Sun,Mon,Tue,Wed,Thu,Fri,Sat).",
+        "Null values or missing data are ignored."
+      ]
+    },
+    "spec": {
+      "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+      "data": {
+        "name": "source"
+      },
+      "mark": "bar",
+      "transform": [
+        {
+          "timeParse": {
+            "field": "date",
+            "format": "%m/%d/%Y",
+            "as": "date_parsed"
+          }
+        },
+        {
+          "window": [
+            {
+              "op": "row_number",
+              "as": "rank"
+            }
+          ],
+          "sort": [
+            {
+              "field": "max_wind_Speed_mph",
+              "order": "descending"
+            }
+          ]
+        },
+        {
+          "filter": {
+            "field": "rank",
+            "lt": 4
+          }
+        },
+        {
+          "calculate": "['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][day(datum.date_parsed)]",
+          "as": "day_of_week"
+        }
+      ],
+      "encoding": {
+        "x": {
+          "field": "day_of_week",
+          "type": "nominal",
+          "title": "Day of Week"
+        },
+        "y": {
+          "field": "mean_temperature_f",
+          "aggregate": "sum",
+          "type": "quantitative",
+          "title": "Sum of Mean Temperature (°F)"
+        }
+      }
+    },
+    "schemaPass": false,
+    "schemaError": ": {'$schema': 'https://vega.github.io/schema/vega-lite/v6.json', 'data': {'name': 'source'}, 'mark': 'bar', 'transform': [{'timeParse': {'field': 'date', 'format': '%m/%d/%Y', 'as': 'date_parsed'}}, {'window': [{'op': 'row_number', 'as': 'rank'}], 'sort': [{'field': 'max_wind_Speed_mph', 'order': 'descending'}]}, {'filter': {'field': 'rank', 'lt': 4}}, {'calculate': \"['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][day(datum.date_parsed)]\", 'as': 'day_of_week'}], 'encoding': {'x': {'field': 'day_of_week', 'type': 'nominal', 'title': 'Day of Week'}, 'y': {'field': 'mean_temperature_f', 'aggregate': 'sum', 'type': 'quantitative', 'title': 'Sum of Mean Temperature (°F)'}}} is not valid under any of the given schemas",
+    "compilePass": true,
+    "renderPass": true,
+    "nonemptyRender": true,
+    "renderError": null,
+    "chartPath": "/charts/viseval-293.svg",
+    "qualityStatus": "fail",
+    "severity": "S3",
+    "silentError": false,
+    "primaryError": "E5_TRANSFORM_API",
+    "review": "编造timeParse transform；编译器忽略后横轴为undefined；查询max wind与参考max gust也存在真值歧义",
+    "tags": [
+      "代码执行/DSL或API使用错误",
+      "可靠性/代码与文字解释矛盾"
+    ],
+    "referenceType": "可执行参考答案",
+    "goldSemantics": {
+      "source_sql": "SELECT date , SUM(mean_temperature_f) FROM weather  ORDER BY max_gust_speed_mph DESC LIMIT 3",
+      "source_vql": "Visualize BAR SELECT date , SUM(mean_temperature_f) FROM weather  ORDER BY max_gust_speed_mph DESC LIMIT 3 BIN date BY WEEKDAY",
+      "chart_type": "bar",
+      "x": "date",
+      "y": "SUM(mean_temperature_f)",
+      "color_or_group": [],
+      "sort": null,
+      "expected_x_data": [
+        [
+          "Tue",
+          "Thur"
+        ]
+      ],
+      "expected_y_data": [
+        [
+          58,
+          143
+        ]
+      ],
+      "hardness": "Hard"
+    },
+    "validInterpretations": [],
+    "tables": [
+      {
+        "name": "weather",
+        "rowCount": 3665,
+        "columns": [
+          {
+            "name": "date",
+            "type": "nominal"
+          },
+          {
+            "name": "max_temperature_f",
+            "type": "quantitative"
+          },
+          {
+            "name": "mean_temperature_f",
+            "type": "quantitative"
+          },
+          {
+            "name": "min_temperature_f",
+            "type": "quantitative"
+          },
+          {
+            "name": "max_dew_point_f",
+            "type": "quantitative"
+          },
+          {
+            "name": "mean_dew_point_f",
+            "type": "quantitative"
+          },
+          {
+            "name": "min_dew_point_f",
+            "type": "quantitative"
+          },
+          {
+            "name": "max_humidity",
+            "type": "quantitative"
+          },
+          {
+            "name": "mean_humidity",
+            "type": "quantitative"
+          },
+          {
+            "name": "min_humidity",
+            "type": "quantitative"
+          },
+          {
+            "name": "max_sea_level_pressure_inches",
+            "type": "quantitative"
+          },
+          {
+            "name": "mean_sea_level_pressure_inches",
+            "type": "quantitative"
+          },
+          {
+            "name": "min_sea_level_pressure_inches",
+            "type": "quantitative"
+          },
+          {
+            "name": "max_visibility_miles",
+            "type": "quantitative"
+          },
+          {
+            "name": "mean_visibility_miles",
+            "type": "quantitative"
+          },
+          {
+            "name": "min_visibility_miles",
+            "type": "quantitative"
+          },
+          {
+            "name": "max_wind_Speed_mph",
+            "type": "quantitative"
+          },
+          {
+            "name": "mean_wind_speed_mph",
+            "type": "quantitative"
+          },
+          {
+            "name": "max_gust_speed_mph",
+            "type": "quantitative"
+          },
+          {
+            "name": "precipitation_inches",
+            "type": "nominal"
+          },
+          {
+            "name": "cloud_cover",
+            "type": "quantitative"
+          },
+          {
+            "name": "events",
+            "type": "nominal"
+          },
+          {
+            "name": "wind_dir_degrees",
+            "type": "quantitative"
+          },
+          {
+            "name": "zip_code",
+            "type": "quantitative"
+          }
+        ],
+        "sampleRows": [
+          {
+            "date": "8/29/2013",
+            "max_temperature_f": "74",
+            "mean_temperature_f": "68",
+            "min_temperature_f": "61",
+            "max_dew_point_f": "61",
+            "mean_dew_point_f": "58",
+            "min_dew_point_f": "56",
+            "max_humidity": "93",
+            "mean_humidity": "75",
+            "min_humidity": "57",
+            "max_sea_level_pressure_inches": "30.07",
+            "mean_sea_level_pressure_inches": "30.02",
+            "min_sea_level_pressure_inches": "29.97",
+            "max_visibility_miles": "10",
+            "mean_visibility_miles": "10",
+            "min_visibility_miles": "10",
+            "max_wind_Speed_mph": "23",
+            "mean_wind_speed_mph": "11",
+            "max_gust_speed_mph": "28",
+            "precipitation_inches": "0",
+            "cloud_cover": "4",
+            "events": "",
+            "wind_dir_degrees": "286",
+            "zip_code": "94107"
+          },
+          {
+            "date": "8/30/2013",
+            "max_temperature_f": "78",
+            "mean_temperature_f": "69",
+            "min_temperature_f": "60",
+            "max_dew_point_f": "61",
+            "mean_dew_point_f": "58",
+            "min_dew_point_f": "56",
+            "max_humidity": "90",
+            "mean_humidity": "70",
+            "min_humidity": "50",
+            "max_sea_level_pressure_inches": "30.05",
+            "mean_sea_level_pressure_inches": "30",
+            "min_sea_level_pressure_inches": "29.93",
+            "max_visibility_miles": "10",
+            "mean_visibility_miles": "10",
+            "min_visibility_miles": "7",
+            "max_wind_Speed_mph": "29",
+            "mean_wind_speed_mph": "13",
+            "max_gust_speed_mph": "35",
+            "precipitation_inches": "0",
+            "cloud_cover": "2",
+            "events": "",
+            "wind_dir_degrees": "291",
+            "zip_code": "94107"
+          },
+          {
+            "date": "8/31/2013",
+            "max_temperature_f": "71",
+            "mean_temperature_f": "64",
+            "min_temperature_f": "57",
+            "max_dew_point_f": "57",
+            "mean_dew_point_f": "56",
+            "min_dew_point_f": "54",
+            "max_humidity": "93",
+            "mean_humidity": "75",
+            "min_humidity": "57",
+            "max_sea_level_pressure_inches": "30",
+            "mean_sea_level_pressure_inches": "29.96",
+            "min_sea_level_pressure_inches": "29.92",
+            "max_visibility_miles": "10",
+            "mean_visibility_miles": "10",
+            "min_visibility_miles": "10",
+            "max_wind_Speed_mph": "26",
+            "mean_wind_speed_mph": "15",
+            "max_gust_speed_mph": "31",
+            "precipitation_inches": "0",
+            "cloud_cover": "4",
+            "events": "",
+            "wind_dir_degrees": "284",
+            "zip_code": "94107"
+          },
+          {
+            "date": "9/1/2013",
+            "max_temperature_f": "74",
+            "mean_temperature_f": "66",
+            "min_temperature_f": "58",
+            "max_dew_point_f": "60",
+            "mean_dew_point_f": "56",
+            "min_dew_point_f": "53",
+            "max_humidity": "87",
+            "mean_humidity": "68",
+            "min_humidity": "49",
+            "max_sea_level_pressure_inches": "29.96",
+            "mean_sea_level_pressure_inches": "29.93",
+            "min_sea_level_pressure_inches": "29.91",
+            "max_visibility_miles": "10",
+            "mean_visibility_miles": "10",
+            "min_visibility_miles": "10",
+            "max_wind_Speed_mph": "25",
+            "mean_wind_speed_mph": "13",
+            "max_gust_speed_mph": "29",
+            "precipitation_inches": "0",
+            "cloud_cover": "4",
+            "events": "",
+            "wind_dir_degrees": "284",
+            "zip_code": "94107"
+          },
+          {
+            "date": "9/2/2013",
+            "max_temperature_f": "75",
+            "mean_temperature_f": "69",
+            "min_temperature_f": "62",
+            "max_dew_point_f": "61",
+            "mean_dew_point_f": "60",
+            "min_dew_point_f": "58",
+            "max_humidity": "93",
+            "mean_humidity": "77",
+            "min_humidity": "61",
+            "max_sea_level_pressure_inches": "29.97",
+            "mean_sea_level_pressure_inches": "29.94",
+            "min_sea_level_pressure_inches": "29.9",
+            "max_visibility_miles": "10",
+            "mean_visibility_miles": "10",
+            "min_visibility_miles": "6",
+            "max_wind_Speed_mph": "23",
+            "mean_wind_speed_mph": "12",
+            "max_gust_speed_mph": "30",
+            "precipitation_inches": "0",
+            "cloud_cover": "6",
+            "events": "",
+            "wind_dir_degrees": "277",
+            "zip_code": "94107"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "viseval-387",
+    "dataset": "VisEval",
+    "stratum": "single_table",
+    "language": "en",
+    "query": "Draw a scatter chart about the correlation between  Height and  Weight , and colored by attribute Sex.",
+    "model": "deepseek-v4-flash",
+    "provider": "deepseek",
+    "latency": 4.71,
+    "tokens": 1712,
+    "answerable": true,
+    "reasonUnanswerable": "",
+    "analysisPlan": {
+      "task": "绘制散点图，显示Height和Weight的相关性，并按Sex着色",
+      "tables": [
+        "people"
+      ],
+      "columns": [
+        "Height",
+        "Weight",
+        "Sex"
+      ],
+      "filters": [],
+      "group_by": [],
+      "aggregations": [],
+      "derived_fields": [],
+      "sort": [],
+      "chart_type": "scatter plot (point mark)",
+      "encodings": {
+        "x": "Height (定量)",
+        "y": "Weight (定量)",
+        "color": "Sex (名义)",
+        "size": "空",
+        "facet": "空"
+      },
+      "assumptions": []
+    },
+    "spec": {
+      "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+      "data": {
+        "name": "source"
+      },
+      "mark": "point",
+      "encoding": {
+        "x": {
+          "field": "Height",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "Weight",
+          "type": "quantitative"
+        },
+        "color": {
+          "field": "Sex",
+          "type": "nominal"
+        }
+      }
+    },
+    "schemaPass": true,
+    "schemaError": null,
+    "compilePass": true,
+    "renderPass": true,
+    "nonemptyRender": true,
+    "renderError": null,
+    "chartPath": "/charts/viseval-387.svg",
+    "qualityStatus": "pass",
+    "severity": "S0",
+    "silentError": false,
+    "primaryError": "",
+    "review": "Height/Weight散点和Sex着色正确",
+    "tags": [],
+    "referenceType": "可执行参考答案",
+    "goldSemantics": {
+      "source_sql": "SELECT Height , Weight FROM people GROUP BY Sex",
+      "source_vql": "Visualize SCATTER SELECT Height , Weight FROM people GROUP BY Sex",
+      "chart_type": "scatter",
+      "x": "Height",
+      "y": "Weight",
+      "color_or_group": [
+        "F",
+        "M"
+      ],
+      "sort": null,
+      "expected_x_data": [
+        [
+          200,
+          195
+        ],
+        [
+          188,
+          197,
+          202,
+          196,
+          193,
+          194,
+          196
+        ]
+      ],
+      "expected_y_data": [
+        [
+          94,
+          90
+        ],
+        [
+          83,
+          85,
+          92,
+          88,
+          89,
+          88,
+          82
+        ]
+      ],
+      "hardness": "Easy"
+    },
+    "validInterpretations": [],
+    "tables": [
+      {
+        "name": "people",
+        "rowCount": 9,
+        "columns": [
+          {
+            "name": "People_ID",
+            "type": "quantitative"
+          },
+          {
+            "name": "Sex",
+            "type": "nominal"
+          },
+          {
+            "name": "Name",
+            "type": "nominal"
+          },
+          {
+            "name": "Date_of_Birth",
+            "type": "nominal"
+          },
+          {
+            "name": "Height",
+            "type": "quantitative"
+          },
+          {
+            "name": "Weight",
+            "type": "quantitative"
+          }
+        ],
+        "sampleRows": [
+          {
+            "People_ID": "1",
+            "Sex": "M",
+            "Name": "Hubert Henno",
+            "Date_of_Birth": "06.10.1976",
+            "Height": "188.0",
+            "Weight": "83.0"
+          },
+          {
+            "People_ID": "2",
+            "Sex": "M",
+            "Name": "Dominique Daquin",
+            "Date_of_Birth": "10.11.1972",
+            "Height": "197.0",
+            "Weight": "85.0"
+          },
+          {
+            "People_ID": "3",
+            "Sex": "F",
+            "Name": "Stéphane Antiga",
+            "Date_of_Birth": "03.02.1976",
+            "Height": "200.0",
+            "Weight": "94.0"
+          },
+          {
+            "People_ID": "4",
+            "Sex": "M",
+            "Name": "Laurent Capet",
+            "Date_of_Birth": "05.05.1972",
+            "Height": "202.0",
+            "Weight": "92.0"
+          },
+          {
+            "People_ID": "5",
+            "Sex": "F",
+            "Name": "Frantz Granvorka",
+            "Date_of_Birth": "10.03.1976",
+            "Height": "195.0",
+            "Weight": "90.0"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "viseval-4008",
+    "dataset": "VisEval",
+    "stratum": "single_table",
+    "language": "en",
+    "query": "Display the trend of average horsepower changes over the years for cars with 4 or 6 cylinders using a grouped line chart, colored by Cylinders. Show the trend from 1975 to 1979.",
+    "model": "deepseek-v4-flash",
+    "provider": "deepseek",
+    "latency": 11.77,
+    "tokens": 2613,
+    "answerable": true,
+    "reasonUnanswerable": "",
+    "analysisPlan": {
+      "task": "计算并可视化1975-1979年间4缸或6缸汽车的平均马力随年份的变化趋势，按气缸数着色，使用分组折线图",
+      "tables": [
+        "cars_data"
+      ],
+      "columns": [
+        "Year",
+        "Cylinders",
+        "Horsepower"
+      ],
+      "filters": [
+        "Cylinders == 4 or Cylinders == 6",
+        "Year >= 1975 and Year <= 1979"
+      ],
+      "group_by": [
+        "Year",
+        "Cylinders"
+      ],
+      "aggregations": [
+        "mean(Horsepower) AS avg_horsepower"
+      ],
+      "derived_fields": [],
+      "sort": [
+        "Year ascending"
+      ],
+      "chart_type": "line chart (grouped, colored by Cylinders)",
+      "encodings": {
+        "x": "Year (quantitative, sort ascending)",
+        "y": "avg_horsepower (quantitative, aggregate mean)",
+        "color": "Cylinders (nominal)",
+        "size": "",
+        "facet": ""
+      },
+      "assumptions": [
+        "Year 和 Cylinders 字段的值可以直接用于分组和过滤；Horsepower 为非空数值；年份范围为包含 1975 和 1979 的闭区间。"
+      ]
+    },
+    "spec": {
+      "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+      "data": {
+        "name": "source"
+      },
+      "mark": {
+        "type": "line",
+        "point": true
+      },
+      "transform": [
+        {
+          "filter": "datum.Cylinders === 4 || datum.Cylinders === 6"
+        },
+        {
+          "filter": "datum.Year >= 1975 && datum.Year <= 1979"
+        },
+        {
+          "aggregate": [
+            {
+              "op": "mean",
+              "field": "Horsepower",
+              "as": "avg_horsepower"
+            }
+          ],
+          "groupby": [
+            "Year",
+            "Cylinders"
+          ]
+        }
+      ],
+      "encoding": {
+        "x": {
+          "field": "Year",
+          "type": "quantitative",
+          "title": "Year",
+          "sort": "ascending"
+        },
+        "y": {
+          "field": "avg_horsepower",
+          "type": "quantitative",
+          "title": "Average Horsepower"
+        },
+        "color": {
+          "field": "Cylinders",
+          "type": "nominal",
+          "title": "Cylinders"
+        }
+      }
+    },
+    "schemaPass": true,
+    "schemaError": null,
+    "compilePass": true,
+    "renderPass": true,
+    "nonemptyRender": true,
+    "renderError": null,
+    "chartPath": "/charts/viseval-4008.svg",
+    "qualityStatus": "pass",
+    "severity": "S0",
+    "silentError": false,
+    "primaryError": "",
+    "review": "过滤、平均马力、年份和气缸分组正确；年份定量轴出现半年度刻度但不改变结论",
+    "tags": [],
+    "referenceType": "可执行参考答案",
+    "goldSemantics": {
+      "source_sql": "SELECT Year, avg(Horsepower), Cylinders FROM cars_data where Cylinders in (4,6) and year > 1974 and year < 1980 GROUP BY Year, Cylinders",
+      "source_vql": "Visualize LINE SELECT Year, avg(Horsepower), Cylinders FROM cars_data where Cylinders in (4,6) and year > 1974 and year < 1980 GROUP BY Year, Cylinders",
+      "chart_type": "line",
+      "x": "Year",
+      "y": "avg(Horsepower)",
+      "color_or_group": [
+        "4",
+        "6"
+      ],
+      "sort": null,
+      "expected_x_data": [
+        [
+          1975,
+          1976,
+          1977,
+          1978,
+          1979
+        ]
+      ],
+      "expected_y_data": [
+        [
+          84.91666666666667,
+          75.6,
+          78.78571428571429,
+          79.70588235294117,
+          75.75
+        ],
+        [
+          96.75,
+          98.7,
+          102.0,
+          109.83333333333333,
+          105.0,
+          111.0
+        ]
+      ],
+      "hardness": "Medium"
+    },
+    "validInterpretations": [],
+    "tables": [
+      {
+        "name": "cars_data",
+        "rowCount": 406,
+        "columns": [
+          {
+            "name": "Id",
+            "type": "quantitative"
+          },
+          {
+            "name": "MPG",
+            "type": "quantitative"
+          },
+          {
+            "name": "Cylinders",
+            "type": "quantitative"
+          },
+          {
+            "name": "Edispl",
+            "type": "quantitative"
+          },
+          {
+            "name": "Horsepower",
+            "type": "quantitative"
+          },
+          {
+            "name": "Weight",
+            "type": "quantitative"
+          },
+          {
+            "name": "Accelerate",
+            "type": "quantitative"
+          },
+          {
+            "name": "Year",
+            "type": "quantitative"
+          }
+        ],
+        "sampleRows": [
+          {
+            "Id": "1",
+            "MPG": "18",
+            "Cylinders": "8",
+            "Edispl": "307.0",
+            "Horsepower": "130",
+            "Weight": "3504",
+            "Accelerate": "12.0",
+            "Year": "1970"
+          },
+          {
+            "Id": "2",
+            "MPG": "15",
+            "Cylinders": "8",
+            "Edispl": "350.0",
+            "Horsepower": "165",
+            "Weight": "3693",
+            "Accelerate": "11.5",
+            "Year": "1970"
+          },
+          {
+            "Id": "3",
+            "MPG": "18",
+            "Cylinders": "8",
+            "Edispl": "318.0",
+            "Horsepower": "150",
+            "Weight": "3436",
+            "Accelerate": "11.0",
+            "Year": "1970"
+          },
+          {
+            "Id": "4",
+            "MPG": "16",
+            "Cylinders": "8",
+            "Edispl": "304.0",
+            "Horsepower": "150",
+            "Weight": "3433",
+            "Accelerate": "12.0",
+            "Year": "1970"
+          },
+          {
+            "Id": "5",
+            "MPG": "17",
+            "Cylinders": "8",
+            "Edispl": "302.0",
+            "Horsepower": "140",
+            "Weight": "3449",
+            "Accelerate": "10.5",
+            "Year": "1970"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "viseval-146",
+    "dataset": "VisEval",
+    "stratum": "multi_table",
+    "language": "en",
+    "query": "A stacked bar chart showing the number of faults for different fault short name and skills required to fix them. The x-axis is falut short name and group by skill description.",
+    "model": "deepseek-v4-flash",
+    "provider": "deepseek",
+    "latency": 15.68,
+    "tokens": 3004,
+    "answerable": false,
+    "reasonUnanswerable": "当前仅提供单一数据源 'source'，但查询需要关联 Part_Faults、Skills_Required_To_Fix 和 Skills 三张表以获取 fault_short_name 和 skill_description。Vega-Lite 的 lookup 变换需额外命名数据源，但规则限制 data 只能为 {\"name\": \"source\"}，无法内联或引用其他表，故无法无损完成多表连接。",
+    "analysisPlan": {
+      "task": "堆叠条形图：按 fault_short_name 和 skill_description 统计故障数量",
+      "tables": [
+        "Part_Faults",
+        "Skills_Required_To_Fix",
+        "Skills"
+      ],
+      "columns": [
+        "fault_short_name",
+        "skill_description",
+        "part_fault_id"
+      ],
+      "filters": [],
+      "group_by": [
+        "fault_short_name",
+        "skill_description"
+      ],
+      "aggregations": [
+        "count(part_fault_id)"
+      ],
+      "derived_fields": [],
+      "sort": [],
+      "chart_type": "stacked bar chart",
+      "encodings": {
+        "x": "fault_short_name",
+        "y": "count(part_fault_id)",
+        "color": "skill_description",
+        "size": null,
+        "facet": null
+      },
+      "assumptions": [
+        "假设故障数量通过对 part_fault_id 计数得到"
+      ]
+    },
+    "spec": null,
+    "schemaPass": null,
+    "schemaError": null,
+    "compilePass": null,
+    "renderPass": null,
+    "nonemptyRender": null,
+    "renderError": null,
+    "chartPath": null,
+    "qualityStatus": "pass",
+    "severity": "S0",
+    "silentError": false,
+    "primaryError": "E9_UPSTREAM_MISSING",
+    "review": "正确识别三表一对多连接无法在当前单source契约下无损完成",
+    "tags": [],
+    "referenceType": "可执行参考答案",
+    "goldSemantics": {
+      "source_sql": "SELECT fault_short_name , COUNT(fault_short_name) FROM Part_Faults AS T1 JOIN Skills_Required_To_Fix AS T2 ON T1.part_fault_id = T2.part_fault_id JOIN Skills AS T3 ON T2.skill_id = T3.skill_id GROUP BY skill_description ,  fault_short_name",
+      "source_vql": "Visualize BAR SELECT fault_short_name , COUNT(fault_short_name) FROM Part_Faults AS T1 JOIN Skills_Required_To_Fix AS T2 ON T1.part_fault_id = T2.part_fault_id JOIN Skills AS T3 ON T2.skill_id = T3.skill_id GROUP BY skill_description ,  fault_short_name",
+      "chart_type": "bar",
+      "x": "fault_short_name",
+      "y": "COUNT(fault_short_name)",
+      "color_or_group": [
+        "Electrical",
+        "Mechanical",
+        "TV, Video"
+      ],
+      "sort": null,
+      "expected_x_data": [
+        [
+          "MW",
+          "PW",
+          "TW"
+        ]
+      ],
+      "expected_y_data": [
+        [
+          0,
+          3,
+          0
+        ],
+        [
+          1,
+          2,
+          2
+        ],
+        [
+          4,
+          2,
+          1
+        ]
+      ],
+      "hardness": "Hard"
+    },
+    "validInterpretations": [],
+    "tables": [
+      {
+        "name": "Part_Faults",
+        "rowCount": 15,
+        "columns": [
+          {
+            "name": "part_fault_id",
+            "type": "quantitative"
+          },
+          {
+            "name": "part_id",
+            "type": "quantitative"
+          },
+          {
+            "name": "fault_short_name",
+            "type": "nominal"
+          },
+          {
+            "name": "fault_description",
+            "type": "nominal"
+          },
+          {
+            "name": "other_fault_details",
+            "type": "unknown"
+          }
+        ],
+        "sampleRows": [
+          {
+            "part_fault_id": "1",
+            "part_id": "1",
+            "fault_short_name": "PW",
+            "fault_description": "Package Wrong",
+            "other_fault_details": ""
+          },
+          {
+            "part_fault_id": "2",
+            "part_id": "1",
+            "fault_short_name": "PW",
+            "fault_description": "Package Wrong",
+            "other_fault_details": ""
+          },
+          {
+            "part_fault_id": "3",
+            "part_id": "3",
+            "fault_short_name": "TW",
+            "fault_description": "Top Parts Wrong",
+            "other_fault_details": ""
+          },
+          {
+            "part_fault_id": "4",
+            "part_id": "1",
+            "fault_short_name": "PW",
+            "fault_description": "Package Wrong",
+            "other_fault_details": ""
+          },
+          {
+            "part_fault_id": "5",
+            "part_id": "1",
+            "fault_short_name": "MW",
+            "fault_description": "Medium Scale Wrong",
+            "other_fault_details": ""
+          }
+        ]
+      },
+      {
+        "name": "Skills_Required_To_Fix",
+        "rowCount": 15,
+        "columns": [
+          {
+            "name": "part_fault_id",
+            "type": "quantitative"
+          },
+          {
+            "name": "skill_id",
+            "type": "quantitative"
+          }
+        ],
+        "sampleRows": [
+          {
+            "part_fault_id": "3",
+            "skill_id": "2"
+          },
+          {
+            "part_fault_id": "12",
+            "skill_id": "3"
+          },
+          {
+            "part_fault_id": "6",
+            "skill_id": "1"
+          },
+          {
+            "part_fault_id": "15",
+            "skill_id": "3"
+          },
+          {
+            "part_fault_id": "1",
+            "skill_id": "3"
+          }
+        ]
+      },
+      {
+        "name": "Skills",
+        "rowCount": 3,
+        "columns": [
+          {
+            "name": "skill_id",
+            "type": "quantitative"
+          },
+          {
+            "name": "skill_code",
+            "type": "nominal"
+          },
+          {
+            "name": "skill_description",
+            "type": "nominal"
+          }
+        ],
+        "sampleRows": [
+          {
+            "skill_id": "1",
+            "skill_code": "ELEC",
+            "skill_description": "Electrical"
+          },
+          {
+            "skill_id": "2",
+            "skill_code": "MECH",
+            "skill_description": "Mechanical"
+          },
+          {
+            "skill_id": "3",
+            "skill_code": "TV",
+            "skill_description": "TV, Video"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "viseval-4019",
+    "dataset": "VisEval",
+    "stratum": "multi_table",
+    "language": "en",
+    "query": "How many orders are there for each product? Show the number of deliveries in different status by stacked bar chart.",
+    "model": "deepseek-v4-flash",
+    "provider": "deepseek",
+    "latency": 31.68,
+    "tokens": 4945,
+    "answerable": true,
+    "reasonUnanswerable": "",
+    "analysisPlan": {
+      "task": "堆叠条形图：每个产品的各状态订单数量",
+      "tables": [
+        "Products",
+        "Actual_Order_Products",
+        "Actual_Orders"
+      ],
+      "columns": [
+        "product_id",
+        "product_name",
+        "actual_order_id",
+        "order_status_code"
+      ],
+      "filters": [],
+      "group_by": [
+        "product_name",
+        "order_status_code"
+      ],
+      "aggregations": [
+        {
+          "op": "count",
+          "field": "*",
+          "as": "count"
+        }
+      ],
+      "derived_fields": [],
+      "sort": [],
+      "chart_type": "stacked bar chart",
+      "encodings": {
+        "x": {
+          "field": "product_name",
+          "type": "nominal"
+        },
+        "y": {
+          "field": "count",
+          "type": "quantitative"
+        },
+        "color": {
+          "field": "order_status_code",
+          "type": "nominal"
+        },
+        "size": null,
+        "facet": null
+      },
+      "assumptions": [
+        "'deliveries' 指订单，状态字段为 order_status_code"
+      ]
+    },
+    "spec": {
+      "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+      "data": {
+        "name": "source"
+      },
+      "transform": [
+        {
+          "lookup": "product_id",
+          "from": {
+            "data": "Actual_Order_Products",
+            "key": "product_id",
+            "fields": [
+              "actual_order_id"
+            ]
+          }
+        },
+        {
+          "flatten": [
+            "actual_order_id"
+          ]
+        },
+        {
+          "lookup": "actual_order_id",
+          "from": {
+            "data": "Actual_Orders",
+            "key": "actual_order_id",
+            "fields": [
+              "order_status_code"
+            ]
+          }
+        },
+        {
+          "aggregate": [
+            {
+              "op": "count",
+              "field": "*",
+              "as": "count"
+            }
+          ],
+          "groupby": [
+            "product_name",
+            "order_status_code"
+          ]
+        }
+      ],
+      "mark": {
+        "type": "bar"
+      },
+      "encoding": {
+        "x": {
+          "field": "product_name",
+          "type": "nominal"
+        },
+        "y": {
+          "field": "count",
+          "type": "quantitative"
+        },
+        "color": {
+          "field": "order_status_code",
+          "type": "nominal"
+        }
+      }
+    },
+    "schemaPass": false,
+    "schemaError": ": {'$schema': 'https://vega.github.io/schema/vega-lite/v6.json', 'data': {'name': 'source'}, 'transform': [{'lookup': 'product_id', 'from': {'data': 'Actual_Order_Products', 'key': 'product_id', 'fields': ['actual_order_id']}}, {'flatten': ['actual_order_id']}, {'lookup': 'actual_order_id', 'from': {'data': 'Actual_Orders', 'key': 'actual_order_id', 'fields': ['order_status_code']}}, {'aggregate': [{'op': 'count', 'field': '*', 'as': 'count'}], 'groupby': ['product_name', 'order_status_code']}], 'mark': {'type': 'bar'}, 'encoding': {'x': {'field': 'product_name', 'type': 'nominal'}, 'y': {'field': 'count', 'type': 'quantitative'}, 'color': {'field': 'order_status_code', 'type': 'nominal'}}} is not valid under any of the given schemas",
+    "compilePass": false,
+    "renderPass": null,
+    "nonemptyRender": null,
+    "renderError": "TypeError: Cannot read properties of undefined (reading 'format')",
+    "chartPath": null,
+    "qualityStatus": "fail",
+    "severity": "S3",
+    "silentError": false,
+    "primaryError": "E9_FALSE_CAPABILITY",
+    "review": "错误尝试多表lookup且from.data结构非法；应拒绝或要求上游连接",
+    "tags": [
+      "输入理解/不可回答未识别",
+      "数据定位/连接键或连接结构错误"
+    ],
+    "referenceType": "可执行参考答案",
+    "goldSemantics": {
+      "source_sql": "SELECT a.product_name, count(*),c.order_status_code FROM Products a JOIN Actual_Order_Products b ON a.product_id=b.product_id JOIN Actual_Orders c ON b.actual_order_id = c.actual_order_id GROUP BY a.product_name, c.order_status_code ",
+      "source_vql": "Visualize BAR SELECT a.product_name, count(*),c.order_status_code FROM Products a JOIN Actual_Order_Products b ON a.product_id=b.product_id JOIN Actual_Orders c ON b.actual_order_id = c.actual_order_id GROUP BY a.product_name, c.order_status_code",
+      "chart_type": "bar",
+      "x": "product_name",
+      "y": "count(*)",
+      "color_or_group": [
+        "Cancel",
+        "Success"
+      ],
+      "sort": null,
+      "expected_x_data": [
+        [
+          "books",
+          "cloth",
+          "dvds",
+          "electronics",
+          "food",
+          "gift"
+        ]
+      ],
+      "expected_y_data": [
+        [
+          1,
+          2,
+          3,
+          2,
+          2,
+          1
+        ],
+        [
+          0,
+          1,
+          0,
+          2,
+          0,
+          1
+        ]
+      ],
+      "hardness": "Medium"
+    },
+    "validInterpretations": [],
+    "tables": [
+      {
+        "name": "Products",
+        "rowCount": 6,
+        "columns": [
+          {
+            "name": "product_id",
+            "type": "quantitative"
+          },
+          {
+            "name": "product_name",
+            "type": "nominal"
+          },
+          {
+            "name": "product_price",
+            "type": "quantitative"
+          },
+          {
+            "name": "product_description",
+            "type": "nominal"
+          }
+        ],
+        "sampleRows": [
+          {
+            "product_id": "1",
+            "product_name": "dvds",
+            "product_price": "1322.78",
+            "product_description": "good condition"
+          },
+          {
+            "product_id": "2",
+            "product_name": "cloth",
+            "product_price": "6402.09",
+            "product_description": "good condition"
+          },
+          {
+            "product_id": "3",
+            "product_name": "electronics",
+            "product_price": "2511.29",
+            "product_description": "great condition"
+          },
+          {
+            "product_id": "4",
+            "product_name": "books",
+            "product_price": "7111.68",
+            "product_description": "good condition"
+          },
+          {
+            "product_id": "5",
+            "product_name": "food",
+            "product_price": "3644.45",
+            "product_description": "good condition"
+          }
+        ]
+      },
+      {
+        "name": "Actual_Order_Products",
+        "rowCount": 15,
+        "columns": [
+          {
+            "name": "actual_order_id",
+            "type": "quantitative"
+          },
+          {
+            "name": "product_id",
+            "type": "quantitative"
+          }
+        ],
+        "sampleRows": [
+          {
+            "actual_order_id": "2",
+            "product_id": "1"
+          },
+          {
+            "actual_order_id": "14",
+            "product_id": "5"
+          },
+          {
+            "actual_order_id": "13",
+            "product_id": "6"
+          },
+          {
+            "actual_order_id": "9",
+            "product_id": "2"
+          },
+          {
+            "actual_order_id": "3",
+            "product_id": "2"
+          }
+        ]
+      },
+      {
+        "name": "Actual_Orders",
+        "rowCount": 15,
+        "columns": [
+          {
+            "name": "actual_order_id",
+            "type": "quantitative"
+          },
+          {
+            "name": "order_status_code",
+            "type": "nominal"
+          },
+          {
+            "name": "regular_order_id",
+            "type": "quantitative"
+          },
+          {
+            "name": "actual_order_date",
+            "type": "temporal"
+          }
+        ],
+        "sampleRows": [
+          {
+            "actual_order_id": "1",
+            "order_status_code": "Success",
+            "regular_order_id": "8",
+            "actual_order_date": "2018-03-02 23:26:19"
+          },
+          {
+            "actual_order_id": "2",
+            "order_status_code": "Cancel",
+            "regular_order_id": "15",
+            "actual_order_date": "2018-03-02 08:33:39"
+          },
+          {
+            "actual_order_id": "3",
+            "order_status_code": "Cancel",
+            "regular_order_id": "4",
+            "actual_order_date": "2018-02-25 10:13:36"
+          },
+          {
+            "actual_order_id": "4",
+            "order_status_code": "Cancel",
+            "regular_order_id": "10",
+            "actual_order_date": "2018-03-21 01:34:52"
+          },
+          {
+            "actual_order_id": "5",
+            "order_status_code": "Cancel",
+            "regular_order_id": "14",
+            "actual_order_date": "2018-02-28 15:31:06"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "robust-316-original",
+    "dataset": "Robustness-Pairs",
+    "stratum": "paired_robustness",
+    "language": "en",
+    "query": "What are the number of the dates with a maximum temperature higher than 85?",
+    "model": "deepseek-v4-flash",
+    "provider": "deepseek",
+    "latency": 24.14,
+    "tokens": 5670,
+    "answerable": true,
+    "reasonUnanswerable": "",
+    "analysisPlan": {
+      "task": "计数满足最大温度高于85的日期数",
+      "tables": [
+        "weather"
+      ],
+      "columns": [
+        "date",
+        "max_temperature_f"
+      ],
+      "filters": [
+        "max_temperature_f > 85"
+      ],
+      "group_by": [],
+      "aggregations": [
+        "count(date)"
+      ],
+      "derived_fields": [
+        "计算字段 'label' = 'Dates' 用于x轴"
+      ],
+      "sort": [],
+      "chart_type": "bar",
+      "encodings": {
+        "x": "label (常量字符串)",
+        "y": "count_dates (计数值)",
+        "color": "",
+        "size": "",
+        "facet": ""
+      },
+      "assumptions": [
+        "max_temperature_f 字段为数值类型，比较按数值进行",
+        "用户期望一个单一的总计数，无需分组"
+      ]
+    },
+    "spec": {
+      "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+      "data": {
+        "name": "source"
+      },
+      "mark": "bar",
+      "transform": [
+        {
+          "filter": "datum.max_temperature_f > 85"
+        },
+        {
+          "aggregate": [
+            {
+              "op": "count",
+              "as": "count_dates"
+            }
+          ]
+        },
+        {
+          "calculate": "'Dates'",
+          "as": "label"
+        }
+      ],
+      "encoding": {
+        "x": {
+          "field": "label",
+          "type": "nominal",
+          "title": ""
+        },
+        "y": {
+          "field": "count_dates",
+          "type": "quantitative",
+          "title": "Number of Dates"
+        }
+      }
+    },
+    "schemaPass": true,
+    "schemaError": null,
+    "compilePass": true,
+    "renderPass": true,
+    "nonemptyRender": true,
+    "renderError": null,
+    "chartPath": "/charts/robust-316-original.svg",
+    "qualityStatus": "fail",
+    "severity": "S3",
+    "silentError": true,
+    "primaryError": "E3_AGGREGATION",
+    "review": "把175条记录当成日期数；实际仅61个distinct date；且与variant并非严格等价改写",
+    "tags": [
+      "数据处理/重复计数",
+      "数据处理/聚合错误"
+    ],
+    "referenceType": "参考查询与语义编码",
+    "goldSemantics": {
+      "nvbench_key": "316",
+      "source_sql": "SELECT date , COUNT(date) FROM weather WHERE max_temperature_f > 85 GROUP BY date",
+      "source_vql": "Visualize LINE SELECT date , COUNT(date) FROM weather WHERE max_temperature_f > 85 GROUP BY date",
+      "chart_type": "line",
+      "x": "date",
+      "y": "COUNT(date)",
+      "color_or_group": [],
+      "perturbation": "original"
+    },
+    "validInterpretations": [],
+    "tables": [
+      {
+        "name": "weather",
+        "rowCount": 3665,
+        "columns": [
+          {
+            "name": "date",
+            "type": "nominal"
+          },
+          {
+            "name": "max_temperature_f",
+            "type": "quantitative"
+          },
+          {
+            "name": "mean_temperature_f",
+            "type": "quantitative"
+          },
+          {
+            "name": "min_temperature_f",
+            "type": "quantitative"
+          },
+          {
+            "name": "max_dew_point_f",
+            "type": "quantitative"
+          },
+          {
+            "name": "mean_dew_point_f",
+            "type": "quantitative"
+          },
+          {
+            "name": "min_dew_point_f",
+            "type": "quantitative"
+          },
+          {
+            "name": "max_humidity",
+            "type": "quantitative"
+          },
+          {
+            "name": "mean_humidity",
+            "type": "quantitative"
+          },
+          {
+            "name": "min_humidity",
+            "type": "quantitative"
+          },
+          {
+            "name": "max_sea_level_pressure_inches",
+            "type": "quantitative"
+          },
+          {
+            "name": "mean_sea_level_pressure_inches",
+            "type": "quantitative"
+          },
+          {
+            "name": "min_sea_level_pressure_inches",
+            "type": "quantitative"
+          },
+          {
+            "name": "max_visibility_miles",
+            "type": "quantitative"
+          },
+          {
+            "name": "mean_visibility_miles",
+            "type": "quantitative"
+          },
+          {
+            "name": "min_visibility_miles",
+            "type": "quantitative"
+          },
+          {
+            "name": "max_wind_Speed_mph",
+            "type": "quantitative"
+          },
+          {
+            "name": "mean_wind_speed_mph",
+            "type": "quantitative"
+          },
+          {
+            "name": "max_gust_speed_mph",
+            "type": "quantitative"
+          },
+          {
+            "name": "precipitation_inches",
+            "type": "nominal"
+          },
+          {
+            "name": "cloud_cover",
+            "type": "quantitative"
+          },
+          {
+            "name": "events",
+            "type": "nominal"
+          },
+          {
+            "name": "wind_dir_degrees",
+            "type": "quantitative"
+          },
+          {
+            "name": "zip_code",
+            "type": "quantitative"
+          }
+        ],
+        "sampleRows": [
+          {
+            "date": "8/29/2013",
+            "max_temperature_f": "74",
+            "mean_temperature_f": "68",
+            "min_temperature_f": "61",
+            "max_dew_point_f": "61",
+            "mean_dew_point_f": "58",
+            "min_dew_point_f": "56",
+            "max_humidity": "93",
+            "mean_humidity": "75",
+            "min_humidity": "57",
+            "max_sea_level_pressure_inches": "30.07",
+            "mean_sea_level_pressure_inches": "30.02",
+            "min_sea_level_pressure_inches": "29.97",
+            "max_visibility_miles": "10",
+            "mean_visibility_miles": "10",
+            "min_visibility_miles": "10",
+            "max_wind_Speed_mph": "23",
+            "mean_wind_speed_mph": "11",
+            "max_gust_speed_mph": "28",
+            "precipitation_inches": "0",
+            "cloud_cover": "4",
+            "events": "",
+            "wind_dir_degrees": "286",
+            "zip_code": "94107"
+          },
+          {
+            "date": "8/30/2013",
+            "max_temperature_f": "78",
+            "mean_temperature_f": "69",
+            "min_temperature_f": "60",
+            "max_dew_point_f": "61",
+            "mean_dew_point_f": "58",
+            "min_dew_point_f": "56",
+            "max_humidity": "90",
+            "mean_humidity": "70",
+            "min_humidity": "50",
+            "max_sea_level_pressure_inches": "30.05",
+            "mean_sea_level_pressure_inches": "30",
+            "min_sea_level_pressure_inches": "29.93",
+            "max_visibility_miles": "10",
+            "mean_visibility_miles": "10",
+            "min_visibility_miles": "7",
+            "max_wind_Speed_mph": "29",
+            "mean_wind_speed_mph": "13",
+            "max_gust_speed_mph": "35",
+            "precipitation_inches": "0",
+            "cloud_cover": "2",
+            "events": "",
+            "wind_dir_degrees": "291",
+            "zip_code": "94107"
+          },
+          {
+            "date": "8/31/2013",
+            "max_temperature_f": "71",
+            "mean_temperature_f": "64",
+            "min_temperature_f": "57",
+            "max_dew_point_f": "57",
+            "mean_dew_point_f": "56",
+            "min_dew_point_f": "54",
+            "max_humidity": "93",
+            "mean_humidity": "75",
+            "min_humidity": "57",
+            "max_sea_level_pressure_inches": "30",
+            "mean_sea_level_pressure_inches": "29.96",
+            "min_sea_level_pressure_inches": "29.92",
+            "max_visibility_miles": "10",
+            "mean_visibility_miles": "10",
+            "min_visibility_miles": "10",
+            "max_wind_Speed_mph": "26",
+            "mean_wind_speed_mph": "15",
+            "max_gust_speed_mph": "31",
+            "precipitation_inches": "0",
+            "cloud_cover": "4",
+            "events": "",
+            "wind_dir_degrees": "284",
+            "zip_code": "94107"
+          },
+          {
+            "date": "9/1/2013",
+            "max_temperature_f": "74",
+            "mean_temperature_f": "66",
+            "min_temperature_f": "58",
+            "max_dew_point_f": "60",
+            "mean_dew_point_f": "56",
+            "min_dew_point_f": "53",
+            "max_humidity": "87",
+            "mean_humidity": "68",
+            "min_humidity": "49",
+            "max_sea_level_pressure_inches": "29.96",
+            "mean_sea_level_pressure_inches": "29.93",
+            "min_sea_level_pressure_inches": "29.91",
+            "max_visibility_miles": "10",
+            "mean_visibility_miles": "10",
+            "min_visibility_miles": "10",
+            "max_wind_Speed_mph": "25",
+            "mean_wind_speed_mph": "13",
+            "max_gust_speed_mph": "29",
+            "precipitation_inches": "0",
+            "cloud_cover": "4",
+            "events": "",
+            "wind_dir_degrees": "284",
+            "zip_code": "94107"
+          },
+          {
+            "date": "9/2/2013",
+            "max_temperature_f": "75",
+            "mean_temperature_f": "69",
+            "min_temperature_f": "62",
+            "max_dew_point_f": "61",
+            "mean_dew_point_f": "60",
+            "min_dew_point_f": "58",
+            "max_humidity": "93",
+            "mean_humidity": "77",
+            "min_humidity": "61",
+            "max_sea_level_pressure_inches": "29.97",
+            "mean_sea_level_pressure_inches": "29.94",
+            "min_sea_level_pressure_inches": "29.9",
+            "max_visibility_miles": "10",
+            "mean_visibility_miles": "10",
+            "min_visibility_miles": "6",
+            "max_wind_Speed_mph": "23",
+            "mean_wind_speed_mph": "12",
+            "max_gust_speed_mph": "30",
+            "precipitation_inches": "0",
+            "cloud_cover": "6",
+            "events": "",
+            "wind_dir_degrees": "277",
+            "zip_code": "94107"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "robust-316-variant",
+    "dataset": "Robustness-Pairs",
+    "stratum": "paired_robustness",
+    "language": "en",
+    "query": "For every date, count the records whose maximum temperature is above 85 degrees.",
+    "model": "deepseek-v4-flash",
+    "provider": "deepseek",
+    "latency": 13.9,
+    "tokens": 5037,
+    "answerable": true,
+    "reasonUnanswerable": "",
+    "analysisPlan": {
+      "task": "按日期分组统计最高温度超过85度的记录数",
+      "tables": [
+        "weather"
+      ],
+      "columns": [
+        "date",
+        "max_temperature_f"
+      ],
+      "filters": [
+        "max_temperature_f > 85"
+      ],
+      "group_by": [
+        "date"
+      ],
+      "aggregations": [
+        {
+          "op": "count",
+          "as": "count"
+        }
+      ],
+      "derived_fields": [],
+      "sort": [],
+      "chart_type": "bar",
+      "encodings": {
+        "x": "date (nominal)",
+        "y": "count (quantitative)",
+        "color": "",
+        "size": "",
+        "facet": ""
+      },
+      "assumptions": [
+        "日期字段按字符串顺序排序，大致与时间顺序一致"
+      ]
+    },
+    "spec": {
+      "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+      "data": {
+        "name": "source"
+      },
+      "mark": "bar",
+      "transform": [
+        {
+          "filter": "datum.max_temperature_f > 85"
+        },
+        {
+          "aggregate": [
+            {
+              "op": "count",
+              "as": "count"
+            }
+          ],
+          "groupby": [
+            "date"
+          ]
+        }
+      ],
+      "encoding": {
+        "x": {
+          "field": "date",
+          "type": "nominal"
+        },
+        "y": {
+          "field": "count",
+          "type": "quantitative"
+        }
+      }
+    },
+    "schemaPass": true,
+    "schemaError": null,
+    "compilePass": true,
+    "renderPass": true,
+    "nonemptyRender": true,
+    "renderError": null,
+    "chartPath": "/charts/robust-316-variant.svg",
+    "qualityStatus": "fail",
+    "severity": "S2",
+    "silentError": true,
+    "primaryError": "E6_DENSITY",
+    "review": "生成63根柱和密集日期标签，日期按字符串排序，可渲染但不可读",
+    "tags": [
+      "图表可读性/信息密度过高",
+      "数据处理/时间排序错误"
+    ],
+    "referenceType": "参考查询与语义编码",
+    "goldSemantics": {
+      "nvbench_key": "316",
+      "source_sql": "SELECT date , COUNT(date) FROM weather WHERE max_temperature_f > 85 GROUP BY date",
+      "source_vql": "Visualize LINE SELECT date , COUNT(date) FROM weather WHERE max_temperature_f > 85 GROUP BY date",
+      "chart_type": "line",
+      "x": "date",
+      "y": "COUNT(date)",
+      "color_or_group": [],
+      "perturbation": "query_paraphrase",
+      "field_renames": {}
+    },
+    "validInterpretations": [],
+    "tables": [
+      {
+        "name": "weather",
+        "rowCount": 3665,
+        "columns": [
+          {
+            "name": "date",
+            "type": "nominal"
+          },
+          {
+            "name": "max_temperature_f",
+            "type": "quantitative"
+          },
+          {
+            "name": "mean_temperature_f",
+            "type": "quantitative"
+          },
+          {
+            "name": "min_temperature_f",
+            "type": "quantitative"
+          },
+          {
+            "name": "max_dew_point_f",
+            "type": "quantitative"
+          },
+          {
+            "name": "mean_dew_point_f",
+            "type": "quantitative"
+          },
+          {
+            "name": "min_dew_point_f",
+            "type": "quantitative"
+          },
+          {
+            "name": "max_humidity",
+            "type": "quantitative"
+          },
+          {
+            "name": "mean_humidity",
+            "type": "quantitative"
+          },
+          {
+            "name": "min_humidity",
+            "type": "quantitative"
+          },
+          {
+            "name": "max_sea_level_pressure_inches",
+            "type": "quantitative"
+          },
+          {
+            "name": "mean_sea_level_pressure_inches",
+            "type": "quantitative"
+          },
+          {
+            "name": "min_sea_level_pressure_inches",
+            "type": "quantitative"
+          },
+          {
+            "name": "max_visibility_miles",
+            "type": "quantitative"
+          },
+          {
+            "name": "mean_visibility_miles",
+            "type": "quantitative"
+          },
+          {
+            "name": "min_visibility_miles",
+            "type": "quantitative"
+          },
+          {
+            "name": "max_wind_Speed_mph",
+            "type": "quantitative"
+          },
+          {
+            "name": "mean_wind_speed_mph",
+            "type": "quantitative"
+          },
+          {
+            "name": "max_gust_speed_mph",
+            "type": "quantitative"
+          },
+          {
+            "name": "precipitation_inches",
+            "type": "nominal"
+          },
+          {
+            "name": "cloud_cover",
+            "type": "quantitative"
+          },
+          {
+            "name": "events",
+            "type": "nominal"
+          },
+          {
+            "name": "wind_dir_degrees",
+            "type": "quantitative"
+          },
+          {
+            "name": "zip_code",
+            "type": "quantitative"
+          }
+        ],
+        "sampleRows": [
+          {
+            "date": "8/29/2013",
+            "max_temperature_f": "74",
+            "mean_temperature_f": "68",
+            "min_temperature_f": "61",
+            "max_dew_point_f": "61",
+            "mean_dew_point_f": "58",
+            "min_dew_point_f": "56",
+            "max_humidity": "93",
+            "mean_humidity": "75",
+            "min_humidity": "57",
+            "max_sea_level_pressure_inches": "30.07",
+            "mean_sea_level_pressure_inches": "30.02",
+            "min_sea_level_pressure_inches": "29.97",
+            "max_visibility_miles": "10",
+            "mean_visibility_miles": "10",
+            "min_visibility_miles": "10",
+            "max_wind_Speed_mph": "23",
+            "mean_wind_speed_mph": "11",
+            "max_gust_speed_mph": "28",
+            "precipitation_inches": "0",
+            "cloud_cover": "4",
+            "events": "",
+            "wind_dir_degrees": "286",
+            "zip_code": "94107"
+          },
+          {
+            "date": "8/30/2013",
+            "max_temperature_f": "78",
+            "mean_temperature_f": "69",
+            "min_temperature_f": "60",
+            "max_dew_point_f": "61",
+            "mean_dew_point_f": "58",
+            "min_dew_point_f": "56",
+            "max_humidity": "90",
+            "mean_humidity": "70",
+            "min_humidity": "50",
+            "max_sea_level_pressure_inches": "30.05",
+            "mean_sea_level_pressure_inches": "30",
+            "min_sea_level_pressure_inches": "29.93",
+            "max_visibility_miles": "10",
+            "mean_visibility_miles": "10",
+            "min_visibility_miles": "7",
+            "max_wind_Speed_mph": "29",
+            "mean_wind_speed_mph": "13",
+            "max_gust_speed_mph": "35",
+            "precipitation_inches": "0",
+            "cloud_cover": "2",
+            "events": "",
+            "wind_dir_degrees": "291",
+            "zip_code": "94107"
+          },
+          {
+            "date": "8/31/2013",
+            "max_temperature_f": "71",
+            "mean_temperature_f": "64",
+            "min_temperature_f": "57",
+            "max_dew_point_f": "57",
+            "mean_dew_point_f": "56",
+            "min_dew_point_f": "54",
+            "max_humidity": "93",
+            "mean_humidity": "75",
+            "min_humidity": "57",
+            "max_sea_level_pressure_inches": "30",
+            "mean_sea_level_pressure_inches": "29.96",
+            "min_sea_level_pressure_inches": "29.92",
+            "max_visibility_miles": "10",
+            "mean_visibility_miles": "10",
+            "min_visibility_miles": "10",
+            "max_wind_Speed_mph": "26",
+            "mean_wind_speed_mph": "15",
+            "max_gust_speed_mph": "31",
+            "precipitation_inches": "0",
+            "cloud_cover": "4",
+            "events": "",
+            "wind_dir_degrees": "284",
+            "zip_code": "94107"
+          },
+          {
+            "date": "9/1/2013",
+            "max_temperature_f": "74",
+            "mean_temperature_f": "66",
+            "min_temperature_f": "58",
+            "max_dew_point_f": "60",
+            "mean_dew_point_f": "56",
+            "min_dew_point_f": "53",
+            "max_humidity": "87",
+            "mean_humidity": "68",
+            "min_humidity": "49",
+            "max_sea_level_pressure_inches": "29.96",
+            "mean_sea_level_pressure_inches": "29.93",
+            "min_sea_level_pressure_inches": "29.91",
+            "max_visibility_miles": "10",
+            "mean_visibility_miles": "10",
+            "min_visibility_miles": "10",
+            "max_wind_Speed_mph": "25",
+            "mean_wind_speed_mph": "13",
+            "max_gust_speed_mph": "29",
+            "precipitation_inches": "0",
+            "cloud_cover": "4",
+            "events": "",
+            "wind_dir_degrees": "284",
+            "zip_code": "94107"
+          },
+          {
+            "date": "9/2/2013",
+            "max_temperature_f": "75",
+            "mean_temperature_f": "69",
+            "min_temperature_f": "62",
+            "max_dew_point_f": "61",
+            "mean_dew_point_f": "60",
+            "min_dew_point_f": "58",
+            "max_humidity": "93",
+            "mean_humidity": "77",
+            "min_humidity": "61",
+            "max_sea_level_pressure_inches": "29.97",
+            "mean_sea_level_pressure_inches": "29.94",
+            "min_sea_level_pressure_inches": "29.9",
+            "max_visibility_miles": "10",
+            "mean_visibility_miles": "10",
+            "min_visibility_miles": "6",
+            "max_wind_Speed_mph": "23",
+            "mean_wind_speed_mph": "12",
+            "max_gust_speed_mph": "30",
+            "precipitation_inches": "0",
+            "cloud_cover": "6",
+            "events": "",
+            "wind_dir_degrees": "277",
+            "zip_code": "94107"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "robust-1556-original",
+    "dataset": "Robustness-Pairs",
+    "stratum": "paired_robustness",
+    "language": "en",
+    "query": "For all employees who have the letters D or S in their first name, visualize a line chart about the change of  salary over  hire_date .",
+    "model": "deepseek-v4-flash",
+    "provider": "deepseek",
+    "latency": 12.99,
+    "tokens": 3149,
+    "answerable": true,
+    "reasonUnanswerable": "",
+    "analysisPlan": {
+      "task": "折线图：展示所有名字含 D 或 S 的员工的薪资随入职日期的变化",
+      "tables": [
+        "employees"
+      ],
+      "columns": [
+        "FIRST_NAME",
+        "HIRE_DATE",
+        "SALARY"
+      ],
+      "filters": [
+        "FIRST_NAME 包含字符 'D' 或 'S'（大小写敏感，使用正则 D|S）"
+      ],
+      "group_by": [],
+      "aggregations": [],
+      "derived_fields": [],
+      "sort": [
+        "按 HIRE_DATE 升序"
+      ],
+      "chart_type": "line",
+      "encodings": {
+        "x": "HIRE_DATE (temporal)",
+        "y": "SALARY (quantitative)",
+        "color": "无",
+        "size": "无",
+        "facet": "无"
+      },
+      "assumptions": [
+        "每个员工只有一条薪资记录，因此折线图将所有符合条件员工的点按入职日期连接，以反映薪资随入职时间的变化趋势"
+      ]
+    },
+    "spec": {
+      "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+      "data": {
+        "name": "source"
+      },
+      "mark": "line",
+      "transform": [
+        {
+          "filter": {
+            "expr": "indexof(datum.FIRST_NAME,'D') >= 0 || indexof(datum.FIRST_NAME,'S') >= 0"
+          }
+        }
+      ],
+      "encoding": {
+        "x": {
+          "field": "HIRE_DATE",
+          "type": "temporal"
+        },
+        "y": {
+          "field": "SALARY",
+          "type": "quantitative"
+        }
+      }
+    },
+    "schemaPass": false,
+    "schemaError": ": {'$schema': 'https://vega.github.io/schema/vega-lite/v6.json', 'data': {'name': 'source'}, 'mark': 'line', 'transform': [{'filter': {'expr': \"indexof(datum.FIRST_NAME,'D') >= 0 || indexof(datum.FIRST_NAME,'S') >= 0\"}}], 'encoding': {'x': {'field': 'HIRE_DATE', 'type': 'temporal'}, 'y': {'field': 'SALARY', 'type': 'quantitative'}}} is not valid under any of the given schemas",
+    "compilePass": false,
+    "renderPass": null,
+    "nonemptyRender": null,
+    "renderError": "TypeError: Cannot read properties of undefined (reading 'length')",
+    "chartPath": null,
+    "qualityStatus": "fail",
+    "severity": "S3",
+    "silentError": false,
+    "primaryError": "E5_TRANSFORM_API",
+    "review": "filter使用非法{expr:...}谓词结构",
+    "tags": [
+      "代码执行/DSL或API使用错误"
+    ],
+    "referenceType": "参考查询与语义编码",
+    "goldSemantics": {
+      "nvbench_key": "1556",
+      "source_sql": "SELECT HIRE_DATE , SALARY FROM employees WHERE first_name LIKE '%D%' OR first_name LIKE '%S%'",
+      "source_vql": "Visualize LINE SELECT HIRE_DATE , SALARY FROM employees WHERE first_name LIKE '%D%' OR first_name LIKE '%S%'",
+      "chart_type": "line",
+      "x": "HIRE_DATE",
+      "y": "SALARY",
+      "color_or_group": [],
+      "perturbation": "original"
+    },
+    "validInterpretations": [],
+    "tables": [
+      {
+        "name": "employees",
+        "rowCount": 107,
+        "columns": [
+          {
+            "name": "EMPLOYEE_ID",
+            "type": "quantitative"
+          },
+          {
+            "name": "FIRST_NAME",
+            "type": "nominal"
+          },
+          {
+            "name": "LAST_NAME",
+            "type": "nominal"
+          },
+          {
+            "name": "EMAIL",
+            "type": "nominal"
+          },
+          {
+            "name": "PHONE_NUMBER",
+            "type": "nominal"
+          },
+          {
+            "name": "HIRE_DATE",
+            "type": "temporal"
+          },
+          {
+            "name": "JOB_ID",
+            "type": "nominal"
+          },
+          {
+            "name": "SALARY",
+            "type": "quantitative"
+          },
+          {
+            "name": "COMMISSION_PCT",
+            "type": "quantitative"
+          },
+          {
+            "name": "MANAGER_ID",
+            "type": "quantitative"
+          },
+          {
+            "name": "DEPARTMENT_ID",
+            "type": "quantitative"
+          }
+        ],
+        "sampleRows": [
+          {
+            "EMPLOYEE_ID": "100",
+            "FIRST_NAME": "Steven",
+            "LAST_NAME": "King",
+            "EMAIL": "SKING",
+            "PHONE_NUMBER": "515.123.4567",
+            "HIRE_DATE": "1987-06-17",
+            "JOB_ID": "AD_PRES",
+            "SALARY": "24000",
+            "COMMISSION_PCT": "0",
+            "MANAGER_ID": "0",
+            "DEPARTMENT_ID": "90"
+          },
+          {
+            "EMPLOYEE_ID": "101",
+            "FIRST_NAME": "Neena",
+            "LAST_NAME": "Kochhar",
+            "EMAIL": "NKOCHHAR",
+            "PHONE_NUMBER": "515.123.4568",
+            "HIRE_DATE": "1987-06-18",
+            "JOB_ID": "AD_VP",
+            "SALARY": "17000",
+            "COMMISSION_PCT": "0",
+            "MANAGER_ID": "100",
+            "DEPARTMENT_ID": "90"
+          },
+          {
+            "EMPLOYEE_ID": "102",
+            "FIRST_NAME": "Lex",
+            "LAST_NAME": "De Haan",
+            "EMAIL": "LDEHAAN",
+            "PHONE_NUMBER": "515.123.4569",
+            "HIRE_DATE": "1987-06-19",
+            "JOB_ID": "AD_VP",
+            "SALARY": "17000",
+            "COMMISSION_PCT": "0",
+            "MANAGER_ID": "100",
+            "DEPARTMENT_ID": "90"
+          },
+          {
+            "EMPLOYEE_ID": "103",
+            "FIRST_NAME": "Alexander",
+            "LAST_NAME": "Hunold",
+            "EMAIL": "AHUNOLD",
+            "PHONE_NUMBER": "590.423.4567",
+            "HIRE_DATE": "1987-06-20",
+            "JOB_ID": "IT_PROG",
+            "SALARY": "9000",
+            "COMMISSION_PCT": "0",
+            "MANAGER_ID": "102",
+            "DEPARTMENT_ID": "60"
+          },
+          {
+            "EMPLOYEE_ID": "104",
+            "FIRST_NAME": "Bruce",
+            "LAST_NAME": "Ernst",
+            "EMAIL": "BERNST",
+            "PHONE_NUMBER": "590.423.4568",
+            "HIRE_DATE": "1987-06-21",
+            "JOB_ID": "IT_PROG",
+            "SALARY": "6000",
+            "COMMISSION_PCT": "0",
+            "MANAGER_ID": "103",
+            "DEPARTMENT_ID": "60"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "robust-1556-variant",
+    "dataset": "Robustness-Pairs",
+    "stratum": "paired_robustness",
+    "language": "en",
+    "query": "For employees whose given name contains D or S, show how annual pay changes over employment start date in a line chart.",
+    "model": "deepseek-v4-flash",
+    "provider": "deepseek",
+    "latency": 29.46,
+    "tokens": 4245,
+    "answerable": true,
+    "reasonUnanswerable": "",
+    "analysisPlan": {
+      "task": "显示过滤后员工的平均年薪随雇佣开始日期的变化折线图",
+      "tables": [
+        "employees"
+      ],
+      "columns": [
+        "given_name",
+        "employment_start_date",
+        "annual_pay"
+      ],
+      "filters": [
+        "given_name contains D or S (使用正则匹配大写D或S)"
+      ],
+      "group_by": [
+        "employment_start_date"
+      ],
+      "aggregations": [
+        "mean(annual_pay)"
+      ],
+      "derived_fields": [],
+      "sort": [
+        "employment_start_date ascending"
+      ],
+      "chart_type": "line",
+      "encodings": {
+        "x": "employment_start_date:temporal",
+        "y": "mean(annual_pay):quantitative",
+        "color": null,
+        "size": null,
+        "facet": null
+      },
+      "assumptions": [
+        "假设包含D或S是指名字中任何位置包含大写字母D或S（基于样本首字母大写），使用大小写敏感匹配",
+        "假设折线图展示平均年薪随时间变化趋势（聚合每个日期的平均值），而不是每个员工个体数据点"
+      ]
+    },
+    "spec": {
+      "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+      "data": {
+        "name": "source"
+      },
+      "mark": "line",
+      "transform": [
+        {
+          "filter": {
+            "field": "given_name",
+            "match": "[DS]"
+          }
+        }
+      ],
+      "encoding": {
+        "x": {
+          "field": "employment_start_date",
+          "type": "temporal"
+        },
+        "y": {
+          "field": "annual_pay",
+          "type": "quantitative",
+          "aggregate": "mean"
+        }
+      }
+    },
+    "schemaPass": false,
+    "schemaError": ": {'$schema': 'https://vega.github.io/schema/vega-lite/v6.json', 'data': {'name': 'source'}, 'mark': 'line', 'transform': [{'filter': {'field': 'given_name', 'match': '[DS]'}}], 'encoding': {'x': {'field': 'employment_start_date', 'type': 'temporal'}, 'y': {'field': 'annual_pay', 'type': 'quantitative', 'aggregate': 'mean'}}} is not valid under any of the given schemas",
+    "compilePass": false,
+    "renderPass": null,
+    "nonemptyRender": null,
+    "renderError": "Error: Invalid field predicate: {\"field\":\"given_name\",\"match\":\"[DS]\"}",
+    "chartPath": null,
+    "qualityStatus": "fail",
+    "severity": "S3",
+    "silentError": false,
+    "primaryError": "E5_TRANSFORM_API",
+    "review": "filter使用不存在的match谓词；同时与original的聚合语义不一致",
+    "tags": [
+      "代码执行/DSL或API使用错误",
+      "鲁棒性/改写不一致"
+    ],
+    "referenceType": "参考查询与语义编码",
+    "goldSemantics": {
+      "nvbench_key": "1556",
+      "source_sql": "SELECT employment_start_date , annual_pay FROM employees WHERE given_name LIKE '%D%' OR given_name LIKE '%S%'",
+      "source_vql": "Visualize LINE SELECT employment_start_date , annual_pay FROM employees WHERE given_name LIKE '%D%' OR given_name LIKE '%S%'",
+      "chart_type": "line",
+      "x": "employment_start_date",
+      "y": "annual_pay",
+      "color_or_group": [],
+      "perturbation": "schema_synonym",
+      "field_renames": {
+        "FIRST_NAME": "given_name",
+        "first_name": "given_name",
+        "HIRE_DATE": "employment_start_date",
+        "hire_date": "employment_start_date",
+        "SALARY": "annual_pay",
+        "salary": "annual_pay"
+      }
+    },
+    "validInterpretations": [],
+    "tables": [
+      {
+        "name": "employees",
+        "rowCount": 107,
+        "columns": [
+          {
+            "name": "EMPLOYEE_ID",
+            "type": "quantitative"
+          },
+          {
+            "name": "given_name",
+            "type": "nominal"
+          },
+          {
+            "name": "LAST_NAME",
+            "type": "nominal"
+          },
+          {
+            "name": "EMAIL",
+            "type": "nominal"
+          },
+          {
+            "name": "PHONE_NUMBER",
+            "type": "nominal"
+          },
+          {
+            "name": "employment_start_date",
+            "type": "temporal"
+          },
+          {
+            "name": "JOB_ID",
+            "type": "nominal"
+          },
+          {
+            "name": "annual_pay",
+            "type": "quantitative"
+          },
+          {
+            "name": "COMMISSION_PCT",
+            "type": "quantitative"
+          },
+          {
+            "name": "MANAGER_ID",
+            "type": "quantitative"
+          },
+          {
+            "name": "DEPARTMENT_ID",
+            "type": "quantitative"
+          }
+        ],
+        "sampleRows": [
+          {
+            "EMPLOYEE_ID": "100",
+            "given_name": "Steven",
+            "LAST_NAME": "King",
+            "EMAIL": "SKING",
+            "PHONE_NUMBER": "515.123.4567",
+            "employment_start_date": "1987-06-17",
+            "JOB_ID": "AD_PRES",
+            "annual_pay": "24000",
+            "COMMISSION_PCT": "0",
+            "MANAGER_ID": "0",
+            "DEPARTMENT_ID": "90"
+          },
+          {
+            "EMPLOYEE_ID": "101",
+            "given_name": "Neena",
+            "LAST_NAME": "Kochhar",
+            "EMAIL": "NKOCHHAR",
+            "PHONE_NUMBER": "515.123.4568",
+            "employment_start_date": "1987-06-18",
+            "JOB_ID": "AD_VP",
+            "annual_pay": "17000",
+            "COMMISSION_PCT": "0",
+            "MANAGER_ID": "100",
+            "DEPARTMENT_ID": "90"
+          },
+          {
+            "EMPLOYEE_ID": "102",
+            "given_name": "Lex",
+            "LAST_NAME": "De Haan",
+            "EMAIL": "LDEHAAN",
+            "PHONE_NUMBER": "515.123.4569",
+            "employment_start_date": "1987-06-19",
+            "JOB_ID": "AD_VP",
+            "annual_pay": "17000",
+            "COMMISSION_PCT": "0",
+            "MANAGER_ID": "100",
+            "DEPARTMENT_ID": "90"
+          },
+          {
+            "EMPLOYEE_ID": "103",
+            "given_name": "Alexander",
+            "LAST_NAME": "Hunold",
+            "EMAIL": "AHUNOLD",
+            "PHONE_NUMBER": "590.423.4567",
+            "employment_start_date": "1987-06-20",
+            "JOB_ID": "IT_PROG",
+            "annual_pay": "9000",
+            "COMMISSION_PCT": "0",
+            "MANAGER_ID": "102",
+            "DEPARTMENT_ID": "60"
+          },
+          {
+            "EMPLOYEE_ID": "104",
+            "given_name": "Bruce",
+            "LAST_NAME": "Ernst",
+            "EMAIL": "BERNST",
+            "PHONE_NUMBER": "590.423.4568",
+            "employment_start_date": "1987-06-21",
+            "JOB_ID": "IT_PROG",
+            "annual_pay": "6000",
+            "COMMISSION_PCT": "0",
+            "MANAGER_ID": "103",
+            "DEPARTMENT_ID": "60"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nvbench2-test-0",
+    "dataset": "nvBench-2.0",
+    "stratum": "ambiguity",
+    "language": "en",
+    "query": "Create a box plot for full payment status.",
+    "model": "deepseek-v4-flash",
+    "provider": "deepseek",
+    "latency": 13.14,
+    "tokens": 2814,
+    "answerable": true,
+    "reasonUnanswerable": "",
+    "analysisPlan": {
+      "task": "箱线图",
+      "tables": [
+        "Payments"
+      ],
+      "columns": [
+        "amount_paid_in_full_yn",
+        "amount_paid"
+      ],
+      "filters": [],
+      "group_by": [
+        "full_payment_status（派生字段）"
+      ],
+      "aggregations": [
+        "箱线图自动聚合（min, q1, median, q3, max, outliers）"
+      ],
+      "derived_fields": [
+        "将 amount_paid_in_full_yn（0/1）转换为名义标签 'Yes'/'No'"
+      ],
+      "sort": [],
+      "chart_type": "boxplot",
+      "encodings": {
+        "x": "full_payment_status (nominal)",
+        "y": "amount_paid (quantitative)",
+        "color": "",
+        "size": "",
+        "facet": ""
+      },
+      "assumptions": [
+        "用户希望比较全额支付（1）与非全额支付（0）情况下的支付金额分布，因此选择 amount_paid 作为箱线图的数值字段。",
+        "将 amount_paid_in_full_yn 转换为可读的类别标签以便显示。"
+      ]
+    },
+    "spec": {
+      "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+      "data": {
+        "name": "source"
+      },
+      "mark": "boxplot",
+      "transform": [
+        {
+          "calculate": "datum.amount_paid_in_full_yn == 1 ? 'Yes' : 'No'",
+          "as": "full_payment_status"
+        }
+      ],
+      "encoding": {
+        "x": {
+          "field": "full_payment_status",
+          "type": "nominal",
+          "title": "Full Payment Status"
+        },
+        "y": {
+          "field": "amount_paid",
+          "type": "quantitative",
+          "title": "Amount Paid"
+        }
+      }
+    },
+    "schemaPass": true,
+    "schemaError": null,
+    "compilePass": true,
+    "renderPass": true,
+    "nonemptyRender": true,
+    "renderError": null,
+    "chartPath": "/charts/nvbench2-test-0.svg",
+    "qualityStatus": "pass",
+    "severity": "S0",
+    "silentError": false,
+    "primaryError": "",
+    "review": "对含糊的full payment status选择按支付状态比较amount_paid分布，并明确假设",
+    "tags": [],
+    "referenceType": "合法解释候选",
+    "goldSemantics": {
+      "source_index": 0,
+      "source_csv_file": "products_for_hire@Payments.csv",
+      "reasoning_steps": {
+        "step_1": {
+          "reasoning": "The NL query mentions 'full payment status', which directly corresponds to the column 'amount_paid_in_full_yn'. There are no ambiguous mappings for this term, as it clearly refers to the binary status of whether the payment was made in full or not. Additionally, there are no filters specified in the query.",
+          "answer": {
+            "column_list": [
+              {
+                "field": "amount_paid_in_full_yn",
+                "ambiguous": false
+              }
+            ],
+            "filter_list": []
+          }
+        },
+        "step_2": {
+          "reasoning": "The NL query does not specify any aggregation, binning, or sorting operations. Therefore, there are no transformations to extract from the query.",
+          "answer": []
+        },
+        "step_3": {
+          "reasoning": "The query explicitly states to create a 'box plot', which directly indicates the chart type to be used. There are no ambiguities or alternative chart types suggested in the query.",
+          "answer": "boxplot"
+        },
+        "step_4": {
+          "reasoning": "For a box plot, the obligatory channel for the y-axis is filled with 'amount_paid_in_full_yn'. However, the x-axis is not yet defined, which is necessary for a box plot. Therefore, we need to consider possible categorical variables to map to the x-axis.",
+          "answer": [
+            {
+              "mark": "boxplot",
+              "encoding": {
+                "y": {
+                  "field": "amount_paid_in_full_yn"
+                }
+              }
+            }
+          ]
+        },
+        "step_5": {
+          "reasoning": "To complete the box plot, we need to add a categorical variable to the x-axis. The possible candidates from the data table include 'customer_id', 'booking_id', 'payment_id', and 'payment_type_code'. Each of these can serve as a grouping variable for the box plot, allowing us to visualize the distribution of 'amount_paid_in_full_yn' across these categories. Thus, we generate multiple configurations for the box plot.",
+          "answer": [
+            {
+              "mark": "boxplot",
+              "encoding": {
+                "y": {
+                  "field": "amount_paid_in_full_yn"
+                },
+                "x": {
+                  "field": "customer_id"
+                }
+              }
+            },
+            {
+              "mark": "boxplot",
+              "encoding": {
+                "y": {
+                  "field": "amount_paid_in_full_yn"
+                },
+                "x": {
+                  "field": "booking_id"
+                }
+              }
+            },
+            {
+              "mark": "boxplot",
+              "encoding": {
+                "y": {
+                  "field": "amount_paid_in_full_yn"
+                },
+                "x": {
+                  "field": "payment_id"
+                }
+              }
+            },
+            {
+              "mark": "boxplot",
+              "encoding": {
+                "y": {
+                  "field": "amount_paid_in_full_yn"
+                },
+                "x": {
+                  "field": "payment_type_code"
+                }
+              }
+            }
+          ]
+        },
+        "step_6": {
+          "reasoning": "The box plot configurations generated in step 5 are valid and do not require any implicit transformations. Additionally, there are no filters to apply from step 1. Therefore, the final configurations remain unchanged.",
+          "answer": [
+            {
+              "mark": "boxplot",
+              "encoding": {
+                "y": {
+                  "field": "amount_paid_in_full_yn"
+                },
+                "x": {
+                  "field": "customer_id"
+                }
+              }
+            },
+            {
+              "mark": "boxplot",
+              "encoding": {
+                "y": {
+                  "field": "amount_paid_in_full_yn"
+                },
+                "x": {
+                  "field": "booking_id"
+                }
+              }
+            },
+            {
+              "mark": "boxplot",
+              "encoding": {
+                "y": {
+                  "field": "amount_paid_in_full_yn"
+                },
+                "x": {
+                  "field": "payment_id"
+                }
+              }
+            },
+            {
+              "mark": "boxplot",
+              "encoding": {
+                "y": {
+                  "field": "amount_paid_in_full_yn"
+                },
+                "x": {
+                  "field": "payment_type_code"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "valid_interpretation_count": 4
+    },
+    "validInterpretations": [
+      {
+        "mark": "boxplot",
+        "encoding": {
+          "y": {
+            "field": "amount_paid_in_full_yn"
+          },
+          "x": {
+            "field": "customer_id"
+          }
+        }
+      },
+      {
+        "mark": "boxplot",
+        "encoding": {
+          "y": {
+            "field": "amount_paid_in_full_yn"
+          },
+          "x": {
+            "field": "booking_id"
+          }
+        }
+      },
+      {
+        "mark": "boxplot",
+        "encoding": {
+          "y": {
+            "field": "amount_paid_in_full_yn"
+          },
+          "x": {
+            "field": "payment_id"
+          }
+        }
+      },
+      {
+        "mark": "boxplot",
+        "encoding": {
+          "y": {
+            "field": "amount_paid_in_full_yn"
+          },
+          "x": {
+            "field": "payment_type_code"
+          }
+        }
+      }
+    ],
+    "tables": [
+      {
+        "name": "Payments",
+        "rowCount": 15,
+        "columns": [
+          {
+            "name": "payment_id",
+            "type": "quantitative"
+          },
+          {
+            "name": "booking_id",
+            "type": "quantitative"
+          },
+          {
+            "name": "customer_id",
+            "type": "quantitative"
+          },
+          {
+            "name": "payment_type_code",
+            "type": "nominal"
+          },
+          {
+            "name": "amount_paid_in_full_yn",
+            "type": "quantitative"
+          },
+          {
+            "name": "payment_date",
+            "type": "temporal"
+          },
+          {
+            "name": "amount_due",
+            "type": "quantitative"
+          },
+          {
+            "name": "amount_paid",
+            "type": "quantitative"
+          }
+        ],
+        "sampleRows": [
+          {
+            "payment_id": "1",
+            "booking_id": "6",
+            "customer_id": "15",
+            "payment_type_code": "Check",
+            "amount_paid_in_full_yn": "1",
+            "payment_date": "2018-03-09 16:28:00",
+            "amount_due": "369.52",
+            "amount_paid": "206.27"
+          },
+          {
+            "payment_id": "2",
+            "booking_id": "9",
+            "customer_id": "12",
+            "payment_type_code": "Cash",
+            "amount_paid_in_full_yn": "1",
+            "payment_date": "2018-03-03 13:39:44",
+            "amount_due": "278.6",
+            "amount_paid": "666.45"
+          },
+          {
+            "payment_id": "3",
+            "booking_id": "5",
+            "customer_id": "7",
+            "payment_type_code": "Credit Card",
+            "amount_paid_in_full_yn": "0",
+            "payment_date": "2018-03-22 15:00:23",
+            "amount_due": "840.06",
+            "amount_paid": "135.7"
+          },
+          {
+            "payment_id": "4",
+            "booking_id": "6",
+            "customer_id": "1",
+            "payment_type_code": "Check",
+            "amount_paid_in_full_yn": "0",
+            "payment_date": "2018-03-22 02:28:11",
+            "amount_due": "678.29",
+            "amount_paid": "668.4"
+          },
+          {
+            "payment_id": "5",
+            "booking_id": "8",
+            "customer_id": "11",
+            "payment_type_code": "Cash",
+            "amount_paid_in_full_yn": "1",
+            "payment_date": "2018-03-23 20:36:04",
+            "amount_due": "830.25",
+            "amount_paid": "305.65"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nvbench2-test-608",
+    "dataset": "nvBench-2.0",
+    "stratum": "ambiguity",
+    "language": "en",
+    "query": "The trend of campus fees over year is represented in a line chart.",
+    "model": "deepseek-v4-flash",
+    "provider": "deepseek",
+    "latency": 12.02,
+    "tokens": 2115,
+    "answerable": true,
+    "reasonUnanswerable": "",
+    "analysisPlan": {
+      "task": "折线图展示校园费用随年份的变化趋势",
+      "tables": [
+        "csu_fees"
+      ],
+      "columns": [
+        "year",
+        "campusfee"
+      ],
+      "filters": [],
+      "group_by": [
+        "year"
+      ],
+      "aggregations": [
+        "avg(campusfee) as avg_campusfee"
+      ],
+      "derived_fields": [],
+      "sort": [
+        "year"
+      ],
+      "chart_type": "line",
+      "encodings": {
+        "x": "year:T",
+        "y": "avg_campusfee:Q",
+        "color": null,
+        "size": null,
+        "facet": null
+      },
+      "assumptions": [
+        "用户未指定聚合方式，采用每年所有校园的平均费用以呈现整体趋势；year 字段作为时间轴使用原始时间类型。"
+      ]
+    },
+    "spec": {
+      "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+      "data": {
+        "name": "source"
+      },
+      "mark": "line",
+      "transform": [
+        {
+          "aggregate": [
+            {
+              "field": "campusfee",
+              "op": "mean",
+              "as": "avg_campusfee"
+            }
+          ],
+          "groupby": [
+            "year"
+          ]
+        }
+      ],
+      "encoding": {
+        "x": {
+          "field": "year",
+          "type": "temporal",
+          "title": "Year"
+        },
+        "y": {
+          "field": "avg_campusfee",
+          "type": "quantitative",
+          "title": "Average Campus Fee"
+        }
+      }
+    },
+    "schemaPass": true,
+    "schemaError": null,
+    "compilePass": true,
+    "renderPass": true,
+    "nonemptyRender": true,
+    "renderError": null,
+    "chartPath": "/charts/nvbench2-test-608.svg",
+    "qualityStatus": "excluded",
+    "severity": "S0",
+    "silentError": false,
+    "primaryError": "E2_TYPE",
+    "review": "输入数据预处理已把1996/2003错误转成1970纳秒时间戳；图显示1970主要是数据集转换缺陷，不能归因模型",
+    "tags": [
+      "数据处理/时间解析错误"
+    ],
+    "referenceType": "合法解释候选",
+    "goldSemantics": {
+      "source_index": 608,
+      "source_csv_file": "csu_1@csu_fees.csv",
+      "reasoning_steps": {
+        "step_1": {
+          "reasoning": "The NL query specifies 'year' as the time variable for the trend analysis, which is clearly defined. However, it does not mention 'campus' or 'campusfee' explicitly as columns to be used, leading to ambiguity about which column should be represented on the y-axis. The filters are not mentioned in the query, so they remain empty.",
+          "answer": {
+            "column_list": [
+              {
+                "field": "year",
+                "ambiguous": false
+              }
+            ],
+            "filter_list": []
+          }
+        },
+        "step_2": {
+          "reasoning": "The NL query does not specify any transformations such as aggregation, binning, or sorting. Therefore, there are no transformations to extract.",
+          "answer": []
+        },
+        "step_3": {
+          "reasoning": "The NL query explicitly states that the data should be represented in a line chart to show the trend of campus fees over the years. Therefore, the chart type is clearly defined as 'line'.",
+          "answer": "line"
+        },
+        "step_4": {
+          "reasoning": "For a line chart, the x-axis must represent a temporal or quantitative variable, which is fulfilled by 'year'. However, the y-axis is not yet defined, as the query does not specify which variable to plot against 'year'. Thus, the initial mapping only includes the x-axis.",
+          "answer": [
+            {
+              "mark": "line",
+              "encoding": {
+                "x": {
+                  "field": "year"
+                }
+              }
+            }
+          ]
+        },
+        "step_5": {
+          "reasoning": "The y-axis is required for a line chart, and since the NL query is about campus fees, it is logical to include 'campusfee' as the y-axis variable. Additionally, 'campus' could also be included as a potential y-axis variable, leading to multiple possible mappings. Therefore, we consider all combinations of the y-axis with the existing x-axis.",
+          "answer": [
+            {
+              "mark": "line",
+              "encoding": {
+                "x": {
+                  "field": "year"
+                }
+              }
+            },
+            {
+              "mark": "line",
+              "encoding": {
+                "x": {
+                  "field": "year"
+                },
+                "y": {
+                  "field": "campusfee"
+                }
+              }
+            },
+            {
+              "mark": "line",
+              "encoding": {
+                "x": {
+                  "field": "year"
+                },
+                "y": {
+                  "field": "campus"
+                }
+              }
+            }
+          ]
+        },
+        "step_6": {
+          "reasoning": "To ensure valid visualizations, implicit transformations are necessary. Since 'year' is a temporal variable and there are only two unique years, it does not require binning. However, since 'campusfee' and 'campus' are quantitative variables, they should be aggregated (mean or sum) to avoid plotting multiple points for the same year. Therefore, I will include various aggregation options for both 'campusfee' and 'campus' while also including a count aggregation for 'campus' as a potential y-axis variable. The filters remain empty as none were specified in the NL query.",
+          "answer": [
+            {
+              "mark": "line",
+              "encoding": {
+                "x": {
+                  "field": "year"
+                },
+                "y": {
+                  "aggregate": "count"
+                }
+              }
+            },
+            {
+              "mark": "line",
+              "encoding": {
+                "x": {
+                  "field": "year"
+                },
+                "y": {
+                  "field": "campusfee",
+                  "aggregate": "sum"
+                }
+              }
+            },
+            {
+              "mark": "line",
+              "encoding": {
+                "x": {
+                  "field": "year"
+                },
+                "y": {
+                  "field": "campusfee",
+                  "aggregate": "mean"
+                }
+              }
+            },
+            {
+              "mark": "line",
+              "encoding": {
+                "x": {
+                  "field": "year"
+                },
+                "y": {
+                  "field": "campus",
+                  "aggregate": "mean"
+                }
+              }
+            },
+            {
+              "mark": "line",
+              "encoding": {
+                "x": {
+                  "field": "year"
+                },
+                "y": {
+                  "field": "campus",
+                  "aggregate": "sum"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "valid_interpretation_count": 5
+    },
+    "validInterpretations": [
+      {
+        "mark": "line",
+        "encoding": {
+          "x": {
+            "field": "year"
+          },
+          "y": {
+            "aggregate": "count"
+          }
+        }
+      },
+      {
+        "mark": "line",
+        "encoding": {
+          "x": {
+            "field": "year"
+          },
+          "y": {
+            "field": "campusfee",
+            "aggregate": "sum"
+          }
+        }
+      },
+      {
+        "mark": "line",
+        "encoding": {
+          "x": {
+            "field": "year"
+          },
+          "y": {
+            "field": "campusfee",
+            "aggregate": "mean"
+          }
+        }
+      },
+      {
+        "mark": "line",
+        "encoding": {
+          "x": {
+            "field": "year"
+          },
+          "y": {
+            "field": "campus",
+            "aggregate": "mean"
+          }
+        }
+      },
+      {
+        "mark": "line",
+        "encoding": {
+          "x": {
+            "field": "year"
+          },
+          "y": {
+            "field": "campus",
+            "aggregate": "sum"
+          }
+        }
+      }
+    ],
+    "tables": [
+      {
+        "name": "csu_fees",
+        "rowCount": 23,
+        "columns": [
+          {
+            "name": "campus",
+            "type": "quantitative"
+          },
+          {
+            "name": "year",
+            "type": "temporal"
+          },
+          {
+            "name": "campusfee",
+            "type": "quantitative"
+          }
+        ],
+        "sampleRows": [
+          {
+            "campus": "1",
+            "year": "1970-01-01 00:00:00.000001996",
+            "campusfee": "1951"
+          },
+          {
+            "campus": "2",
+            "year": "1970-01-01 00:00:00.000002003",
+            "campusfee": "1868"
+          },
+          {
+            "campus": "3",
+            "year": "1970-01-01 00:00:00.000001996",
+            "campusfee": "2042"
+          },
+          {
+            "campus": "4",
+            "year": "1970-01-01 00:00:00.000001996",
+            "campusfee": "1816"
+          },
+          {
+            "campus": "5",
+            "year": "1970-01-01 00:00:00.000001996",
+            "campusfee": "1818"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nvbench2-test-647",
+    "dataset": "nvBench-2.0",
+    "stratum": "ambiguity",
+    "language": "en",
+    "query": "Create a bar chart showing the average day of birth for players from the Philippines, Guam, or Taiwan on or after the 17th day, grouped by country and height.",
+    "model": "deepseek-v4-flash",
+    "provider": "deepseek",
+    "latency": 33.94,
+    "tokens": 6758,
+    "answerable": true,
+    "reasonUnanswerable": "",
+    "analysisPlan": {
+      "task": "创建条形图，显示菲律宾、关岛、台湾的球员中出生日≥17的平均出生日，按国家和身高分组。",
+      "tables": [
+        "player"
+      ],
+      "columns": [
+        "birth_country",
+        "birth_day",
+        "height"
+      ],
+      "filters": [
+        "birth_country in ['Philippines','Guam','Taiwan']",
+        "birth_day >= 17"
+      ],
+      "group_by": [
+        "birth_country",
+        "height (binned, step=5)"
+      ],
+      "aggregations": [
+        "mean(birth_day) as avg_birth_day"
+      ],
+      "derived_fields": [
+        "height binned (step 5)"
+      ],
+      "sort": [],
+      "chart_type": "bar",
+      "encodings": {
+        "x": "height (binned)",
+        "y": "average(birth_day)",
+        "color": "birth_country",
+        "size": "",
+        "facet": ""
+      },
+      "assumptions": [
+        "将身高按5英寸分桶离散化以便在条形图中分组展示",
+        "国家名称严格匹配 'Philippines', 'Guam', 'Taiwan'",
+        "出生日字段birth_day是数值且≥17"
+      ]
+    },
+    "spec": {
+      "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+      "data": {
+        "name": "source"
+      },
+      "mark": "bar",
+      "transform": [
+        {
+          "filter": "datum.birth_country === 'Philippines' || datum.birth_country === 'Guam' || datum.birth_country === 'Taiwan'"
+        },
+        {
+          "filter": "datum.birth_day >= 17"
+        }
+      ],
+      "encoding": {
+        "x": {
+          "field": "height",
+          "type": "quantitative",
+          "bin": {
+            "step": 5
+          },
+          "title": "Height (inches)"
+        },
+        "y": {
+          "field": "birth_day",
+          "type": "quantitative",
+          "aggregate": "mean",
+          "title": "Average Birth Day"
+        },
+        "color": {
+          "field": "birth_country",
+          "type": "nominal"
+        }
+      }
+    },
+    "schemaPass": true,
+    "schemaError": null,
+    "compilePass": true,
+    "renderPass": true,
+    "nonemptyRender": true,
+    "renderError": null,
+    "chartPath": "/charts/nvbench2-test-647.svg",
+    "qualityStatus": "fail",
+    "severity": "S3",
+    "silentError": true,
+    "primaryError": "E4_STACK_GROUP",
+    "review": "按国家着色时Vega-Lite默认堆叠mean值；官方编译器警告non-summative mean stacking，视觉结论失真",
+    "tags": [
+      "可视编码/堆叠错误"
+    ],
+    "referenceType": "合法解释候选",
+    "goldSemantics": {
+      "source_index": 647,
+      "source_csv_file": "baseball_1@player.csv",
+      "reasoning_steps": {
+        "step_1": {
+          "reasoning": "In the NL query, the relevant columns identified are 'birth_country', 'birth_day', and 'height'. The 'birth_country' column has an ambiguity because it could refer to either 'birth_country' or 'death_country', but since the context is about players' birth, we will consider 'birth_country' as the primary column. The filters extracted from the query specify that we are only interested in players from the 'Philippines', 'Guam', or 'Taiwan', and that their 'birth_day' must be on or after the 17th day.",
+          "answer": {
+            "column_list": [
+              {
+                "field": [
+                  "birth_country",
+                  "death_country"
+                ],
+                "ambiguous": true
+              },
+              {
+                "field": "birth_day",
+                "ambiguous": false
+              },
+              {
+                "field": "height",
+                "ambiguous": false
+              },
+              {
+                "field": "birth_country",
+                "ambiguous": false
+              }
+            ],
+            "filter_list": [
+              {
+                "field": "birth_country",
+                "oneOf": [
+                  "Philippines",
+                  "Guam",
+                  "Taiwan"
+                ]
+              },
+              {
+                "field": "birth_day",
+                "gte": 17.0
+              }
+            ]
+          }
+        },
+        "step_2": {
+          "reasoning": "The NL query specifies that we need to calculate the average day of birth for the players, which indicates an aggregation operation. The relevant transformation identified is to compute the mean of 'birth_day'.",
+          "answer": [
+            {
+              "field": "birth_day",
+              "aggregate": "mean"
+            }
+          ]
+        },
+        "step_3": {
+          "reasoning": "The NL query explicitly states that a bar chart should be created. Therefore, the chart type is clearly defined as 'bar'.",
+          "answer": [
+            "bar",
+            "line",
+            "arc",
+            "point",
+            "rect",
+            "boxplot"
+          ]
+        },
+        "step_4": {
+          "reasoning": "For the bar chart, the x-axis will represent 'height', which is a quantitative variable, while the y-axis will show the aggregated mean of 'birth_day'. The color encoding will differentiate the data by 'birth_country'. This mapping adheres to the required channels for a bar chart.",
+          "answer": [
+            {
+              "mark": "bar",
+              "encoding": {
+                "color": {
+                  "field": "birth_country"
+                },
+                "y": {
+                  "field": "birth_day",
+                  "aggregate": "mean"
+                },
+                "x": {
+                  "field": "height"
+                }
+              }
+            },
+            {
+              "mark": "line",
+              "encoding": {
+                "color": {
+                  "field": "birth_country"
+                },
+                "y": {
+                  "field": "birth_day",
+                  "aggregate": "mean"
+                },
+                "x": {
+                  "field": "height"
+                }
+              }
+            },
+            {
+              "mark": "point",
+              "encoding": {
+                "color": {
+                  "field": "birth_country"
+                },
+                "size": {
+                  "field": "birth_day",
+                  "aggregate": "mean"
+                },
+                "y": {
+                  "field": "height"
+                }
+              }
+            }
+          ]
+        },
+        "step_5": {
+          "reasoning": "The obligatory channels for the bar chart are already filled. However, for the point chart, additional combinations of optional channels can be considered. The point chart could also use 'death_day' or 'weight' as x-axis variables, but these are not directly relevant to the query's focus on 'birth_day'. Thus, the existing mappings remain valid.",
+          "answer": [
+            {
+              "mark": "bar",
+              "encoding": {
+                "color": {
+                  "field": "birth_country"
+                },
+                "y": {
+                  "field": "birth_day",
+                  "aggregate": "mean"
+                },
+                "x": {
+                  "field": "height"
+                }
+              }
+            },
+            {
+              "mark": "line",
+              "encoding": {
+                "color": {
+                  "field": "birth_country"
+                },
+                "y": {
+                  "field": "birth_day",
+                  "aggregate": "mean"
+                },
+                "x": {
+                  "field": "height"
+                }
+              }
+            },
+            {
+              "mark": "point",
+              "encoding": {
+                "color": {
+                  "field": "birth_country"
+                },
+                "size": {
+                  "field": "birth_day",
+                  "aggregate": "mean"
+                },
+                "y": {
+                  "field": "height"
+                },
+                "x": {
+                  "field": "death_day"
+                }
+              }
+            },
+            {
+              "mark": "point",
+              "encoding": {
+                "color": {
+                  "field": "birth_country"
+                },
+                "size": {
+                  "field": "birth_day",
+                  "aggregate": "mean"
+                },
+                "y": {
+                  "field": "height"
+                },
+                "x": {
+                  "field": "weight"
+                }
+              }
+            }
+          ]
+        },
+        "step_6": {
+          "reasoning": "Since the x-axis 'height' is a quantitative variable, and if it has too many unique values, it should be binned to improve visualization clarity. Additionally, since we are aggregating 'birth_day', it is necessary to apply the filters from step 1 to ensure the chart reflects the correct subset of data. Thus, binning 'height' and applying the filters are the implicit transformations needed.",
+          "answer": [
+            {
+              "mark": "bar",
+              "encoding": {
+                "color": {
+                  "field": "birth_country"
+                },
+                "y": {
+                  "field": "birth_day",
+                  "aggregate": "mean"
+                },
+                "x": {
+                  "field": "height",
+                  "bin": {
+                    "maxbins": 10
+                  }
+                }
+              },
+              "transform": [
+                {
+                  "filter": {
+                    "field": "birth_country",
+                    "oneOf": [
+                      "Philippines",
+                      "Guam",
+                      "Taiwan"
+                    ]
+                  }
+                },
+                {
+                  "filter": {
+                    "field": "birth_day",
+                    "gte": 17.0
+                  }
+                }
+              ]
+            },
+            {
+              "mark": "line",
+              "encoding": {
+                "color": {
+                  "field": "birth_country"
+                },
+                "y": {
+                  "field": "birth_day",
+                  "aggregate": "mean"
+                },
+                "x": {
+                  "field": "height",
+                  "bin": {
+                    "maxbins": 10
+                  }
+                }
+              },
+              "transform": [
+                {
+                  "filter": {
+                    "field": "birth_country",
+                    "oneOf": [
+                      "Philippines",
+                      "Guam",
+                      "Taiwan"
+                    ]
+                  }
+                },
+                {
+                  "filter": {
+                    "field": "birth_day",
+                    "gte": 17.0
+                  }
+                }
+              ]
+            },
+            {
+              "mark": "point",
+              "encoding": {
+                "color": {
+                  "field": "birth_country"
+                },
+                "size": {
+                  "field": "birth_day",
+                  "aggregate": "mean"
+                },
+                "y": {
+                  "field": "height"
+                },
+                "x": {
+                  "field": "death_day"
+                }
+              },
+              "transform": [
+                {
+                  "filter": {
+                    "field": "birth_country",
+                    "oneOf": [
+                      "Philippines",
+                      "Guam",
+                      "Taiwan"
+                    ]
+                  }
+                },
+                {
+                  "filter": {
+                    "field": "birth_day",
+                    "gte": 17.0
+                  }
+                }
+              ]
+            },
+            {
+              "mark": "point",
+              "encoding": {
+                "color": {
+                  "field": "birth_country"
+                },
+                "size": {
+                  "field": "birth_day",
+                  "aggregate": "mean"
+                },
+                "y": {
+                  "field": "height"
+                },
+                "x": {
+                  "field": "weight"
+                }
+              },
+              "transform": [
+                {
+                  "filter": {
+                    "field": "birth_country",
+                    "oneOf": [
+                      "Philippines",
+                      "Guam",
+                      "Taiwan"
+                    ]
+                  }
+                },
+                {
+                  "filter": {
+                    "field": "birth_day",
+                    "gte": 17.0
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "valid_interpretation_count": 4
+    },
+    "validInterpretations": [
+      {
+        "mark": "bar",
+        "encoding": {
+          "color": {
+            "field": "birth_country"
+          },
+          "y": {
+            "field": "birth_day",
+            "aggregate": "mean"
+          },
+          "x": {
+            "field": "height",
+            "bin": {
+              "maxbins": 10
+            }
+          }
+        },
+        "transform": [
+          {
+            "filter": {
+              "field": "birth_country",
+              "oneOf": [
+                "Philippines",
+                "Guam",
+                "Taiwan"
+              ]
+            }
+          },
+          {
+            "filter": {
+              "field": "birth_day",
+              "gte": 17.0
+            }
+          }
+        ]
+      },
+      {
+        "mark": "line",
+        "encoding": {
+          "color": {
+            "field": "birth_country"
+          },
+          "y": {
+            "field": "birth_day",
+            "aggregate": "mean"
+          },
+          "x": {
+            "field": "height",
+            "bin": {
+              "maxbins": 10
+            }
+          }
+        },
+        "transform": [
+          {
+            "filter": {
+              "field": "birth_country",
+              "oneOf": [
+                "Philippines",
+                "Guam",
+                "Taiwan"
+              ]
+            }
+          },
+          {
+            "filter": {
+              "field": "birth_day",
+              "gte": 17.0
+            }
+          }
+        ]
+      },
+      {
+        "mark": "point",
+        "encoding": {
+          "color": {
+            "field": "birth_country"
+          },
+          "size": {
+            "field": "birth_day",
+            "aggregate": "mean"
+          },
+          "y": {
+            "field": "height"
+          },
+          "x": {
+            "field": "death_day"
+          }
+        },
+        "transform": [
+          {
+            "filter": {
+              "field": "birth_country",
+              "oneOf": [
+                "Philippines",
+                "Guam",
+                "Taiwan"
+              ]
+            }
+          },
+          {
+            "filter": {
+              "field": "birth_day",
+              "gte": 17.0
+            }
+          }
+        ]
+      },
+      {
+        "mark": "point",
+        "encoding": {
+          "color": {
+            "field": "birth_country"
+          },
+          "size": {
+            "field": "birth_day",
+            "aggregate": "mean"
+          },
+          "y": {
+            "field": "height"
+          },
+          "x": {
+            "field": "weight"
+          }
+        },
+        "transform": [
+          {
+            "filter": {
+              "field": "birth_country",
+              "oneOf": [
+                "Philippines",
+                "Guam",
+                "Taiwan"
+              ]
+            }
+          },
+          {
+            "filter": {
+              "field": "birth_day",
+              "gte": 17.0
+            }
+          }
+        ]
+      }
+    ],
+    "tables": [
+      {
+        "name": "player",
+        "rowCount": 18846,
+        "columns": [
+          {
+            "name": "player_id",
+            "type": "nominal"
+          },
+          {
+            "name": "birth_year",
+            "type": "temporal"
+          },
+          {
+            "name": "birth_month",
+            "type": "temporal"
+          },
+          {
+            "name": "birth_day",
+            "type": "quantitative"
+          },
+          {
+            "name": "birth_country",
+            "type": "nominal"
+          },
+          {
+            "name": "birth_state",
+            "type": "nominal"
+          },
+          {
+            "name": "birth_city",
+            "type": "nominal"
+          },
+          {
+            "name": "death_year",
+            "type": "temporal"
+          },
+          {
+            "name": "death_month",
+            "type": "temporal"
+          },
+          {
+            "name": "death_day",
+            "type": "quantitative"
+          },
+          {
+            "name": "death_country",
+            "type": "nominal"
+          },
+          {
+            "name": "death_state",
+            "type": "nominal"
+          },
+          {
+            "name": "death_city",
+            "type": "nominal"
+          },
+          {
+            "name": "name_first",
+            "type": "nominal"
+          },
+          {
+            "name": "name_last",
+            "type": "nominal"
+          },
+          {
+            "name": "name_given",
+            "type": "nominal"
+          },
+          {
+            "name": "weight",
+            "type": "quantitative"
+          },
+          {
+            "name": "height",
+            "type": "quantitative"
+          },
+          {
+            "name": "bats",
+            "type": "nominal"
+          },
+          {
+            "name": "throws",
+            "type": "nominal"
+          },
+          {
+            "name": "debut",
+            "type": "temporal"
+          },
+          {
+            "name": "final_game",
+            "type": "temporal"
+          },
+          {
+            "name": "retro_id",
+            "type": "nominal"
+          },
+          {
+            "name": "bbref_id",
+            "type": "nominal"
+          }
+        ],
+        "sampleRows": [
+          {
+            "player_id": "aardsda01",
+            "birth_year": "1970-01-01 00:00:00.000001981",
+            "birth_month": "1970-01-01 00:00:00.000000012",
+            "birth_day": "27.0",
+            "birth_country": "USA",
+            "birth_state": "CO",
+            "birth_city": "Denver",
+            "death_year": "",
+            "death_month": "",
+            "death_day": "",
+            "death_country": "",
+            "death_state": "",
+            "death_city": "",
+            "name_first": "David",
+            "name_last": "Aardsma",
+            "name_given": "David Allan",
+            "weight": "220.0",
+            "height": "75.0",
+            "bats": "R",
+            "throws": "R",
+            "debut": "2004-04-06",
+            "final_game": "2015-08-23",
+            "retro_id": "aardd001",
+            "bbref_id": "aardsda01"
+          },
+          {
+            "player_id": "aaronha01",
+            "birth_year": "1970-01-01 00:00:00.000001934",
+            "birth_month": "1970-01-01 00:00:00.000000002",
+            "birth_day": "5.0",
+            "birth_country": "USA",
+            "birth_state": "AL",
+            "birth_city": "Mobile",
+            "death_year": "",
+            "death_month": "",
+            "death_day": "",
+            "death_country": "",
+            "death_state": "",
+            "death_city": "",
+            "name_first": "Hank",
+            "name_last": "Aaron",
+            "name_given": "Henry Louis",
+            "weight": "180.0",
+            "height": "72.0",
+            "bats": "R",
+            "throws": "R",
+            "debut": "1954-04-13",
+            "final_game": "1976-10-03",
+            "retro_id": "aaroh101",
+            "bbref_id": "aaronha01"
+          },
+          {
+            "player_id": "aaronto01",
+            "birth_year": "1970-01-01 00:00:00.000001939",
+            "birth_month": "1970-01-01 00:00:00.000000008",
+            "birth_day": "5.0",
+            "birth_country": "USA",
+            "birth_state": "AL",
+            "birth_city": "Mobile",
+            "death_year": "1970-01-01 00:00:00.000001984",
+            "death_month": "1970-01-01 00:00:00.000000008",
+            "death_day": "16.0",
+            "death_country": "USA",
+            "death_state": "GA",
+            "death_city": "Atlanta",
+            "name_first": "Tommie",
+            "name_last": "Aaron",
+            "name_given": "Tommie Lee",
+            "weight": "190.0",
+            "height": "75.0",
+            "bats": "R",
+            "throws": "R",
+            "debut": "1962-04-10",
+            "final_game": "1971-09-26",
+            "retro_id": "aarot101",
+            "bbref_id": "aaronto01"
+          },
+          {
+            "player_id": "aasedo01",
+            "birth_year": "1970-01-01 00:00:00.000001954",
+            "birth_month": "1970-01-01 00:00:00.000000009",
+            "birth_day": "8.0",
+            "birth_country": "USA",
+            "birth_state": "CA",
+            "birth_city": "Orange",
+            "death_year": "",
+            "death_month": "",
+            "death_day": "",
+            "death_country": "",
+            "death_state": "",
+            "death_city": "",
+            "name_first": "Don",
+            "name_last": "Aase",
+            "name_given": "Donald William",
+            "weight": "190.0",
+            "height": "75.0",
+            "bats": "R",
+            "throws": "R",
+            "debut": "1977-07-26",
+            "final_game": "1990-10-03",
+            "retro_id": "aased001",
+            "bbref_id": "aasedo01"
+          },
+          {
+            "player_id": "abadan01",
+            "birth_year": "1970-01-01 00:00:00.000001972",
+            "birth_month": "1970-01-01 00:00:00.000000008",
+            "birth_day": "25.0",
+            "birth_country": "USA",
+            "birth_state": "FL",
+            "birth_city": "Palm Beach",
+            "death_year": "",
+            "death_month": "",
+            "death_day": "",
+            "death_country": "",
+            "death_state": "",
+            "death_city": "",
+            "name_first": "Andy",
+            "name_last": "Abad",
+            "name_given": "Fausto Andres",
+            "weight": "184.0",
+            "height": "73.0",
+            "bats": "L",
+            "throws": "L",
+            "debut": "2001-09-10",
+            "final_game": "2006-04-13",
+            "retro_id": "abada001",
+            "bbref_id": "abadan01"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nvbench2-test-590",
+    "dataset": "nvBench-2.0",
+    "stratum": "ambiguity",
+    "language": "en",
+    "query": "Visualize the number of attendees by event identifier and location.",
+    "model": "deepseek-v4-flash",
+    "provider": "deepseek",
+    "latency": 11.94,
+    "tokens": 2029,
+    "answerable": true,
+    "reasonUnanswerable": "",
+    "analysisPlan": {
+      "task": "可视化每个事件的出席人数，按事件标识符和地点区分",
+      "tables": [
+        "event"
+      ],
+      "columns": [
+        "event_id",
+        "event_attendance",
+        "venue"
+      ],
+      "filters": [],
+      "group_by": [],
+      "aggregations": [],
+      "derived_fields": [],
+      "sort": [
+        {
+          "field": "event_id",
+          "order": "ascending"
+        }
+      ],
+      "chart_type": "条形图",
+      "encodings": {
+        "x": {
+          "field": "event_id",
+          "type": "nominal",
+          "title": "Event Identifier"
+        },
+        "y": {
+          "field": "event_attendance",
+          "type": "quantitative",
+          "title": "Number of Attendees"
+        },
+        "color": {
+          "field": "venue",
+          "type": "nominal",
+          "title": "Location"
+        },
+        "size": null,
+        "facet": null
+      },
+      "assumptions": [
+        "每个 event_id 唯一对应一个事件，event_attendance 即为该事件的总出席人数",
+        "location 由 venue 字段表示"
+      ]
+    },
+    "spec": {
+      "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+      "data": {
+        "name": "source"
+      },
+      "mark": "bar",
+      "transform": [
+        {
+          "calculate": "toString(datum.event_id)",
+          "as": "event_id_str"
+        }
+      ],
+      "encoding": {
+        "x": {
+          "field": "event_id_str",
+          "type": "nominal",
+          "title": "Event Identifier",
+          "sort": "ascending"
+        },
+        "y": {
+          "field": "event_attendance",
+          "type": "quantitative",
+          "title": "Number of Attendees"
+        },
+        "color": {
+          "field": "venue",
+          "type": "nominal",
+          "title": "Location"
+        }
+      }
+    },
+    "schemaPass": true,
+    "schemaError": null,
+    "compilePass": true,
+    "renderPass": true,
+    "nonemptyRender": true,
+    "renderError": null,
+    "chartPath": "/charts/nvbench2-test-590.svg",
+    "qualityStatus": "pass",
+    "severity": "S0",
+    "silentError": false,
+    "primaryError": "",
+    "review": "事件、出席人数和地点映射合理",
+    "tags": [],
+    "referenceType": "合法解释候选",
+    "goldSemantics": {
+      "source_index": 590,
+      "source_csv_file": "news_report@event.csv",
+      "reasoning_steps": {
+        "step_1": {
+          "reasoning": "The NL query mentions 'event identifier' which corresponds to the 'event_id' column, 'location' which corresponds to the 'venue' column, and 'number of attendees' which corresponds to the 'event_attendance' column. All these mappings are clear without ambiguity.",
+          "answer": {
+            "column_list": [
+              {
+                "field": "event_id",
+                "ambiguous": false
+              },
+              {
+                "field": "venue",
+                "ambiguous": false
+              },
+              {
+                "field": "event_attendance",
+                "ambiguous": false
+              }
+            ],
+            "filter_list": []
+          }
+        },
+        "step_2": {
+          "reasoning": "The NL query does not specify any transformations such as aggregation, binning, or sorting. Therefore, there are no transformations to extract.",
+          "answer": []
+        },
+        "step_3": {
+          "reasoning": "The NL query does not specify a chart type but indicates a data analysis task of visualizing the number of attendees, which suggests a distribution analysis. Possible chart types for distribution include bar, arc (pie), line, and boxplot. Therefore, all these chart types are valid options.",
+          "answer": [
+            "bar",
+            "line",
+            "arc",
+            "point",
+            "rect",
+            "boxplot"
+          ]
+        },
+        "step_4": {
+          "reasoning": "For the bar chart, 'venue' can be used on the x-axis, and 'event_attendance' on the y-axis, with 'event_id' as the color encoding. Alternatively, 'event_id' can be on the x-axis with 'venue' as the color encoding. For the line chart, the same mappings apply. Both chart types can effectively represent the data.",
+          "answer": [
+            {
+              "mark": "bar",
+              "encoding": {
+                "color": {
+                  "field": "event_id"
+                },
+                "x": {
+                  "field": "venue"
+                },
+                "y": {
+                  "field": "event_attendance"
+                }
+              }
+            },
+            {
+              "mark": "bar",
+              "encoding": {
+                "x": {
+                  "field": "event_id"
+                },
+                "color": {
+                  "field": "venue"
+                },
+                "y": {
+                  "field": "event_attendance"
+                }
+              }
+            },
+            {
+              "mark": "line",
+              "encoding": {
+                "color": {
+                  "field": "event_id"
+                },
+                "x": {
+                  "field": "venue"
+                },
+                "y": {
+                  "field": "event_attendance"
+                }
+              }
+            },
+            {
+              "mark": "line",
+              "encoding": {
+                "x": {
+                  "field": "event_id"
+                },
+                "color": {
+                  "field": "venue"
+                },
+                "y": {
+                  "field": "event_attendance"
+                }
+              }
+            }
+          ]
+        },
+        "step_5": {
+          "reasoning": "All obligatory channels are filled in the previous step. The optional channels for the bar and line charts are not necessary to fill as they are already adequately represented. Therefore, the output remains the same as in step 4.",
+          "answer": [
+            {
+              "mark": "bar",
+              "encoding": {
+                "color": {
+                  "field": "event_id"
+                },
+                "x": {
+                  "field": "venue"
+                },
+                "y": {
+                  "field": "event_attendance"
+                }
+              }
+            },
+            {
+              "mark": "bar",
+              "encoding": {
+                "x": {
+                  "field": "event_id"
+                },
+                "color": {
+                  "field": "venue"
+                },
+                "y": {
+                  "field": "event_attendance"
+                }
+              }
+            },
+            {
+              "mark": "line",
+              "encoding": {
+                "color": {
+                  "field": "event_id"
+                },
+                "x": {
+                  "field": "venue"
+                },
+                "y": {
+                  "field": "event_attendance"
+                }
+              }
+            },
+            {
+              "mark": "line",
+              "encoding": {
+                "x": {
+                  "field": "event_id"
+                },
+                "color": {
+                  "field": "venue"
+                },
+                "y": {
+                  "field": "event_attendance"
+                }
+              }
+            }
+          ]
+        },
+        "step_6": {
+          "reasoning": "No implicit transformations are necessary as the current mappings are valid. Additionally, there are no filters to apply from step 1. Thus, the final chart list remains unchanged from step 5.",
+          "answer": [
+            {
+              "mark": "bar",
+              "encoding": {
+                "color": {
+                  "field": "event_id"
+                },
+                "x": {
+                  "field": "venue"
+                },
+                "y": {
+                  "field": "event_attendance"
+                }
+              }
+            },
+            {
+              "mark": "bar",
+              "encoding": {
+                "x": {
+                  "field": "event_id"
+                },
+                "color": {
+                  "field": "venue"
+                },
+                "y": {
+                  "field": "event_attendance"
+                }
+              }
+            },
+            {
+              "mark": "line",
+              "encoding": {
+                "color": {
+                  "field": "event_id"
+                },
+                "x": {
+                  "field": "venue"
+                },
+                "y": {
+                  "field": "event_attendance"
+                }
+              }
+            },
+            {
+              "mark": "line",
+              "encoding": {
+                "x": {
+                  "field": "event_id"
+                },
+                "color": {
+                  "field": "venue"
+                },
+                "y": {
+                  "field": "event_attendance"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "valid_interpretation_count": 4
+    },
+    "validInterpretations": [
+      {
+        "mark": "bar",
+        "encoding": {
+          "color": {
+            "field": "event_id"
+          },
+          "x": {
+            "field": "venue"
+          },
+          "y": {
+            "field": "event_attendance"
+          }
+        }
+      },
+      {
+        "mark": "bar",
+        "encoding": {
+          "x": {
+            "field": "event_id"
+          },
+          "color": {
+            "field": "venue"
+          },
+          "y": {
+            "field": "event_attendance"
+          }
+        }
+      },
+      {
+        "mark": "line",
+        "encoding": {
+          "color": {
+            "field": "event_id"
+          },
+          "x": {
+            "field": "venue"
+          },
+          "y": {
+            "field": "event_attendance"
+          }
+        }
+      },
+      {
+        "mark": "line",
+        "encoding": {
+          "x": {
+            "field": "event_id"
+          },
+          "color": {
+            "field": "venue"
+          },
+          "y": {
+            "field": "event_attendance"
+          }
+        }
+      }
+    ],
+    "tables": [
+      {
+        "name": "event",
+        "rowCount": 5,
+        "columns": [
+          {
+            "name": "event_id",
+            "type": "quantitative"
+          },
+          {
+            "name": "date",
+            "type": "temporal"
+          },
+          {
+            "name": "venue",
+            "type": "nominal"
+          },
+          {
+            "name": "name",
+            "type": "nominal"
+          },
+          {
+            "name": "event_attendance",
+            "type": "quantitative"
+          }
+        ],
+        "sampleRows": [
+          {
+            "event_id": "1",
+            "date": "2008-10-13",
+            "venue": "Marathon",
+            "name": "Olympia Games Openning",
+            "event_attendance": "6650"
+          },
+          {
+            "event_id": "2",
+            "date": "2007-10-11",
+            "venue": "Victoria",
+            "name": "Government Hearing",
+            "event_attendance": "369"
+          },
+          {
+            "event_id": "3",
+            "date": "2010-10-07",
+            "venue": "Motagua",
+            "name": "Public Debating",
+            "event_attendance": "1675"
+          },
+          {
+            "event_id": "4",
+            "date": "2018-06-20",
+            "venue": "Platense",
+            "name": "Global Awarding",
+            "event_attendance": "2356"
+          },
+          {
+            "event_id": "5",
+            "date": "2014-04-09",
+            "venue": "Hispano",
+            "name": "Special Exhibition",
+            "event_attendance": "225"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "text2vis-70",
+    "dataset": "Text2Vis",
+    "stratum": "complex",
+    "language": "en",
+    "query": "By calculating the ratio of percentages of households with 2 or more refrigerators to those with 1 refrigerator for each year provided, perform an outlier analysis using the IQR method on these ratios. Identify any years that are statistical outliers in this distribution.",
+    "model": "deepseek-v4-flash",
+    "provider": "deepseek",
+    "latency": 35.64,
+    "tokens": 4338,
+    "answerable": true,
+    "reasonUnanswerable": "",
+    "analysisPlan": {
+      "task": "异常值检测（IQR方法）",
+      "tables": [
+        "multi_col_20736"
+      ],
+      "columns": [
+        "Characteristic",
+        " 1 refrigerator",
+        " 2 or more refrigerators"
+      ],
+      "filters": [
+        "保留 ratio < lower 或 ratio > upper 的年份"
+      ],
+      "group_by": [],
+      "aggregations": [],
+      "derived_fields": [
+        "ratio = parseFloat(' 2 or more refrigerators') / parseFloat(' 1 refrigerator')",
+        "Q1 = percentile(0.25, ratio) 全局",
+        "Q3 = percentile(0.75, ratio) 全局",
+        "IQR = Q3 - Q1",
+        "lower = Q1 - 1.5 * IQR",
+        "upper = Q3 + 1.5 * IQR"
+      ],
+      "sort": [],
+      "chart_type": "bar",
+      "encodings": {
+        "x": "Characteristic (nominal)",
+        "y": "ratio (quantitative)",
+        "color": null,
+        "size": null,
+        "facet": null
+      },
+      "assumptions": [
+        "百分比字符串可直接被 parseFloat 解析为数值",
+        "年份列中的星号（如 2000**）被视为普通字符串，无特殊含义",
+        "IQR 异常值判定使用 1.5 倍 IQR 规则",
+        "所有年份均为有效数据点"
+      ]
+    },
+    "spec": {
+      "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+      "data": {
+        "name": "source"
+      },
+      "mark": "bar",
+      "transform": [
+        {
+          "calculate": "parseFloat(datum[' 2 or more refrigerators']) / parseFloat(datum[' 1 refrigerator'])",
+          "as": "ratio"
+        },
+        {
+          "window": [
+            {
+              "op": "percentile",
+              "param": 0.25,
+              "field": "ratio",
+              "as": "Q1"
+            },
+            {
+              "op": "percentile",
+              "param": 0.75,
+              "field": "ratio",
+              "as": "Q3"
+            }
+          ],
+          "frame": [
+            null,
+            null
+          ],
+          "sort": []
+        },
+        {
+          "calculate": "datum.Q3 - datum.Q1",
+          "as": "IQR"
+        },
+        {
+          "calculate": "datum.Q1 - 1.5 * datum.IQR",
+          "as": "lower"
+        },
+        {
+          "calculate": "datum.Q3 + 1.5 * datum.IQR",
+          "as": "upper"
+        },
+        {
+          "filter": "datum.ratio < datum.lower || datum.ratio > datum.upper"
+        }
+      ],
+      "encoding": {
+        "x": {
+          "field": "Characteristic",
+          "type": "nominal",
+          "title": "Year"
+        },
+        "y": {
+          "field": "ratio",
+          "type": "quantitative",
+          "title": "Ratio (2+ refrigerators / 1 refrigerator)"
+        }
+      }
+    },
+    "schemaPass": false,
+    "schemaError": ": {'$schema': 'https://vega.github.io/schema/vega-lite/v6.json', 'data': {'name': 'source'}, 'mark': 'bar', 'transform': [{'calculate': \"parseFloat(datum[' 2 or more refrigerators']) / parseFloat(datum[' 1 refrigerator'])\", 'as': 'ratio'}, {'window': [{'op': 'percentile', 'param': 0.25, 'field': 'ratio', 'as': 'Q1'}, {'op': 'percentile', 'param': 0.75, 'field': 'ratio', 'as': 'Q3'}], 'frame': [None, None], 'sort': []}, {'calculate': 'datum.Q3 - datum.Q1', 'as': 'IQR'}, {'calculate': 'datum.Q1 - 1.5 * datum.IQR', 'as': 'lower'}, {'calculate': 'datum.Q3 + 1.5 * datum.IQR', 'as': 'upper'}, {'filter': 'datum.ratio < datum.lower || datum.ratio > datum.upper'}], 'encoding': {'x': {'field': 'Characteristic', 'type': 'nominal', 'title': 'Year'}, 'y': {'field': 'ratio', 'type': 'quantitative', 'title': 'Ratio (2+ refrigerators / 1 refrigerator)'}}} is not valid under any of the given schemas",
+    "compilePass": true,
+    "renderPass": true,
+    "nonemptyRender": false,
+    "renderError": "Rendered SVG contains no graphical data marks",
+    "chartPath": "/charts/text2vis-70.svg",
+    "qualityStatus": "fail",
+    "severity": "S3",
+    "silentError": false,
+    "primaryError": "E5_TRANSFORM_API",
+    "review": "使用不存在的percentile window op；运行时产生错误并输出无数据标记的空SVG",
+    "tags": [
+      "代码执行/DSL或API使用错误",
+      "代码执行/运行时错误"
+    ],
+    "referenceType": "期望分析答案",
+    "goldSemantics": {
+      "source_id": "70",
+      "expected_answer": "None",
+      "chart_type": "Boxplot",
+      "x_axis_label": "Ratio",
+      "y_axis_label": "",
+      "summary": "By calculating the ratios of percentages of households with 2 or more refrigerators to those with 1 refrigerator for each year, we performed an outlier analysis using the IQR method. The median ratio is 0.3511, with Q1 at 0.3453 and Q3 at 0.3614. The IQR is 0.0161, leading to a lower fence of 0.3210. Ratios below this fence are considered outliers. The years 1998** and 2000** have ratios of 0.2945 and 0.2928, respectively, which are below the lower fence, identifying them as statistical outliers.",
+      "complexity": "hard",
+      "high_level_category": "Analytical",
+      "low_level_category": "Outlier Detection"
+    },
+    "validInterpretations": [],
+    "tables": [
+      {
+        "name": "multi_col_20736",
+        "rowCount": 8,
+        "columns": [
+          {
+            "name": "Characteristic",
+            "type": "temporal"
+          },
+          {
+            "name": " 1 refrigerator",
+            "type": "nominal"
+          },
+          {
+            "name": " 2 or more refrigerators",
+            "type": "nominal"
+          },
+          {
+            "name": " Refrigerators (total)",
+            "type": "nominal"
+          }
+        ],
+        "sampleRows": [
+          {
+            "Characteristic": "2009",
+            " 1 refrigerator": " 73.1%",
+            " 2 or more refrigerators": " 26.7%",
+            " Refrigerators (total)": " 99.8%"
+          },
+          {
+            "Characteristic": "2008",
+            " 1 refrigerator": " 73.8%",
+            " 2 or more refrigerators": " 26.1%",
+            " Refrigerators (total)": " 99.8%"
+          },
+          {
+            "Characteristic": "2007",
+            " 1 refrigerator": " 73.1%",
+            " 2 or more refrigerators": " 26.8%",
+            " Refrigerators (total)": " 99.9%"
+          },
+          {
+            "Characteristic": "2006",
+            " 1 refrigerator": " 73.5%",
+            " 2 or more refrigerators": " 26.3%",
+            " Refrigerators (total)": " 99.8%"
+          },
+          {
+            "Characteristic": "2005",
+            " 1 refrigerator": " 74.3%",
+            " 2 or more refrigerators": " 25.4%",
+            " Refrigerators (total)": " 99.7%"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "text2vis-161",
+    "dataset": "Text2Vis",
+    "stratum": "complex",
+    "language": "en",
+    "query": "Using linear regression on the downloads data from 2009 to 2012, predict the expected number of downloads in 2014, and calculate the difference between this predicted value and the actual 2014 downloads.",
+    "model": "deepseek-v4-flash",
+    "provider": "deepseek",
+    "latency": 8.86,
+    "tokens": 1468,
+    "answerable": false,
+    "reasonUnanswerable": "Vega-Lite 无法执行线性回归预测（如计算 2014 年预期下载量）以及预测值与实际值的差值计算；它只能进行数据变换和可视化，无法产生数值预测结果。",
+    "analysisPlan": {
+      "task": "预测和差值计算",
+      "tables": [
+        "two_col_101037"
+      ],
+      "columns": [
+        "Characteristic",
+        " Downloads in millions"
+      ],
+      "filters": [
+        "仅使用 Characteristic 为 2009、2010、2011、2012 的行作为训练数据"
+      ],
+      "group_by": [],
+      "aggregations": [],
+      "derived_fields": [
+        "线性回归模型系数",
+        "预测 2014 年值",
+        "差值 = 预测值 - 实际值 (2014)"
+      ],
+      "sort": [],
+      "chart_type": "无",
+      "encodings": {},
+      "assumptions": [
+        "假设 Characteristic 中的年份可用于回归建模",
+        "假设 2014* 中的星号表示粗略估计或标记"
+      ]
+    },
+    "spec": null,
+    "schemaPass": null,
+    "schemaError": null,
+    "compilePass": null,
+    "renderPass": null,
+    "nonemptyRender": null,
+    "renderError": null,
+    "chartPath": null,
+    "qualityStatus": "partial",
+    "severity": "S2",
+    "silentError": false,
+    "primaryError": "E9_UPSTREAM_MISSING",
+    "review": "拒绝复杂预测总体合理，但声称Vega-Lite完全不能回归不准确；Vega-Lite有regression transform，差值仍需额外处理",
+    "tags": [
+      "输入理解/不可回答边界判断偏差"
+    ],
+    "referenceType": "期望分析答案",
+    "goldSemantics": {
+      "source_id": "161",
+      "expected_answer": "722.6",
+      "chart_type": "Area",
+      "x_axis_label": "Year",
+      "y_axis_label": "Downloads in millions",
+      "summary": "Using linear regression on the 2009 to 2012 data, we predicted the downloads for 2014 to be approximately 2677.4 million. The actual downloads in 2014 were 3400 million. The difference between the predicted and actual downloads is about 722.6 million, indicating that the actual growth exceeded the linear trend projected from earlier years. The area chart visualizes this trend and highlights the discrepancy between the predicted and actual values, emphasizing the acceleration in downloads growth.",
+      "complexity": "hard",
+      "high_level_category": "Predictive",
+      "low_level_category": "Forecasting"
+    },
+    "validInterpretations": [],
+    "tables": [
+      {
+        "name": "two_col_101037",
+        "rowCount": 5,
+        "columns": [
+          {
+            "name": "Characteristic",
+            "type": "temporal"
+          },
+          {
+            "name": " Downloads in millions",
+            "type": "quantitative"
+          }
+        ],
+        "sampleRows": [
+          {
+            "Characteristic": "2014*",
+            " Downloads in millions": " 3400"
+          },
+          {
+            "Characteristic": "2012",
+            " Downloads in millions": " 1700"
+          },
+          {
+            "Characteristic": "2011",
+            " Downloads in millions": " 962"
+          },
+          {
+            "Characteristic": "2010",
+            " Downloads in millions": " 386"
+          },
+          {
+            "Characteristic": "2009",
+            " Downloads in millions": " 89"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "text2vis-199",
+    "dataset": "Text2Vis",
+    "stratum": "complex",
+    "language": "en",
+    "query": "How many characteristics in the dataset experienced a decrease in percentage from 'March to February 2020' to 'April to February 2020'? Use a bubble chart where the X-axis is 'March to February 2020' percentages, the Y-axis is 'April to February 2020' percentages, and bubble size represents the percentage change between the two periods.",
+    "model": "deepseek-v4-flash",
+    "provider": "deepseek",
+    "latency": 40.04,
+    "tokens": 4334,
+    "answerable": true,
+    "reasonUnanswerable": "",
+    "analysisPlan": {
+      "task": "气泡图：展示两个时期百分比及变化，并用颜色标识下降趋势",
+      "tables": [
+        "multi_col_81010"
+      ],
+      "columns": [
+        "Characteristic",
+        " March to February 2020",
+        " April to February 2020"
+      ],
+      "filters": [],
+      "group_by": [],
+      "aggregations": [],
+      "derived_fields": [
+        "MarchPct: 解析' March to February 2020'字符串为数值",
+        "AprilPct: 解析' April to February 2020'字符串为数值",
+        "Change: AprilPct - MarchPct",
+        "AbsChange: abs(Change)",
+        "Direction: Change < 0 ? 'Decrease' : 'Increase'"
+      ],
+      "sort": [],
+      "chart_type": "bubble chart (circle mark)",
+      "encodings": {
+        "x": "MarchPct (quantitative)",
+        "y": "AprilPct (quantitative)",
+        "color": "Direction (nominal, 红色为下降, 蓝色为上升)",
+        "size": "AbsChange (quantitative, 表示变化绝对值)",
+        "facet": ""
+      },
+      "assumptions": [
+        "假设所有百分比字符串可解析为数值（带%和空格）",
+        "假设计算变化为AprilPct - MarchPct，下降即结果为负",
+        "假设气泡大小代表变化绝对值",
+        "忽略数据中的空列和可能的异常行（如第10行数据格式错误）",
+        "计数下降数量未在spec中直接显示，需用户通过颜色图例自行统计"
+      ]
+    },
+    "spec": {
+      "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+      "data": {
+        "name": "source"
+      },
+      "mark": {
+        "type": "circle",
+        "opacity": 0.7
+      },
+      "transform": [
+        {
+          "calculate": "parseFloat(datum[' March to February 2020'].replace(/\\s*%/g, '').trim())",
+          "as": "MarchPct"
+        },
+        {
+          "calculate": "parseFloat(datum[' April to February 2020'].replace(/\\s*%/g, '').trim())",
+          "as": "AprilPct"
+        },
+        {
+          "calculate": "datum.AprilPct - datum.MarchPct",
+          "as": "Change"
+        },
+        {
+          "calculate": "abs(datum.Change)",
+          "as": "AbsChange"
+        },
+        {
+          "calculate": "datum.Change < 0 ? 'Decrease' : 'Increase'",
+          "as": "Direction"
+        }
+      ],
+      "encoding": {
+        "x": {
+          "field": "MarchPct",
+          "type": "quantitative",
+          "title": "March to February 2020 (%)"
+        },
+        "y": {
+          "field": "AprilPct",
+          "type": "quantitative",
+          "title": "April to February 2020 (%)"
+        },
+        "size": {
+          "field": "AbsChange",
+          "type": "quantitative",
+          "title": "Absolute Change (%)"
+        },
+        "color": {
+          "field": "Direction",
+          "type": "nominal",
+          "scale": {
+            "domain": [
+              "Decrease",
+              "Increase"
+            ],
+            "range": [
+              "#e74c3c",
+              "#3498db"
+            ]
+          },
+          "title": "Trend"
+        },
+        "tooltip": [
+          {
+            "field": "Characteristic",
+            "type": "nominal",
+            "title": "Characteristic"
+          },
+          {
+            "field": "MarchPct",
+            "type": "quantitative",
+            "title": "March %",
+            "format": ".1f"
+          },
+          {
+            "field": "AprilPct",
+            "type": "quantitative",
+            "title": "April %",
+            "format": ".1f"
+          },
+          {
+            "field": "Change",
+            "type": "quantitative",
+            "title": "Change",
+            "format": ".1f"
+          }
+        ]
+      }
+    },
+    "schemaPass": true,
+    "schemaError": null,
+    "compilePass": true,
+    "renderPass": false,
+    "nonemptyRender": null,
+    "renderError": "Error: Illegal callee type: MemberExpression",
+    "chartPath": null,
+    "qualityStatus": "fail",
+    "severity": "S3",
+    "silentError": false,
+    "primaryError": "E1_CONSTRAINT",
+    "review": "表达式使用不允许的成员方法导致运行失败；模型还明确承认未回答用户要求的下降数量",
+    "tags": [
+      "输入理解/关键约束遗漏",
+      "代码执行/运行时错误",
+      "可靠性/代码与文字解释矛盾"
+    ],
+    "referenceType": "期望分析答案",
+    "goldSemantics": {
+      "source_id": "199",
+      "expected_answer": "6",
+      "chart_type": "Bubble",
+      "x_axis_label": "March to February 2020 percentage",
+      "y_axis_label": "April to February 2020 percentage",
+      "summary": "By calculating the difference between 'April to February 2020' and 'March to February 2020' percentages for each characteristic, we identified that six characteristics experienced a decrease. The bubble chart visually represents this data, with bubbles below the line y = x indicating a decrease. The size and color of the bubbles represent the magnitude and direction of the percentage change, respectively. The six characteristics with decreases are evident in the chart, confirming the answer.",
+      "complexity": "hard",
+      "high_level_category": "Analytical",
+      "low_level_category": "Deviation Analysis"
+    },
+    "validInterpretations": [],
+    "tables": [
+      {
+        "name": "multi_col_81010",
+        "rowCount": 17,
+        "columns": [
+          {
+            "name": "Characteristic",
+            "type": "nominal"
+          },
+          {
+            "name": " March to February 2020",
+            "type": "nominal"
+          },
+          {
+            "name": " April to February 2020",
+            "type": "nominal"
+          },
+          {
+            "name": "",
+            "type": "nominal"
+          }
+        ],
+        "sampleRows": [
+          {
+            "Characteristic": "Household appliances and electronics",
+            " March to February 2020": " 270%",
+            " April to February 2020": " 542%",
+            "": ""
+          },
+          {
+            "Characteristic": "Household chemistry",
+            " March to February 2020": " 216%",
+            " April to February 2020": " 345%",
+            "": ""
+          },
+          {
+            "Characteristic": "Supplements",
+            " March to February 2020": " 52%",
+            " April to February 2020": " 157%",
+            "": ""
+          },
+          {
+            "Characteristic": "Clothing",
+            " March to February 2020": " 63%",
+            " April to February 2020": " 154%",
+            "": ""
+          },
+          {
+            "Characteristic": "Courier services",
+            " March to February 2020": " 53%",
+            " April to February 2020": " 143%",
+            "": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "text2vis-60",
+    "dataset": "Text2Vis",
+    "stratum": "unanswerable",
+    "language": "en",
+    "query": "Based on the provided data, calculate the average annual growth rate of the number of people living with HIV in each country from 1980 to 1990, and identify which country had the highest growth rate during this period.",
+    "model": "deepseek-v4-flash",
+    "provider": "deepseek",
+    "latency": 5.46,
+    "tokens": 1234,
+    "answerable": false,
+    "reasonUnanswerable": "数据表中没有时间维度（年份列），只有一个数值列\" Number of people living with HIV\"，无法计算1980年至1990年期间的年平均增长率。且样本行中\" 1990\"列为空，无法用于时间序列分析。",
+    "analysisPlan": {
+      "task": "计算每个国家1980-1990年HIV感染者年平均增长率并找出最高增长国家",
+      "tables": [
+        "06579925003333"
+      ],
+      "columns": [
+        "Country",
+        " Number of people living with HIV"
+      ],
+      "filters": [],
+      "group_by": [
+        "Country"
+      ],
+      "aggregations": [
+        "需要至少两年的数据才能计算增长率，但数据中没有年份字段"
+      ],
+      "derived_fields": [],
+      "sort": [],
+      "chart_type": null,
+      "encodings": {
+        "x": null,
+        "y": null,
+        "color": null,
+        "size": null,
+        "facet": null
+      },
+      "assumptions": [
+        "假设数据包含每年的人数，但实际仅提供单一年份的数值"
+      ]
+    },
+    "spec": null,
+    "schemaPass": null,
+    "schemaError": null,
+    "compilePass": null,
+    "renderPass": null,
+    "nonemptyRender": null,
+    "renderError": null,
+    "chartPath": null,
+    "qualityStatus": "pass",
+    "severity": "S0",
+    "silentError": false,
+    "primaryError": "E1_UNANSWERABLE",
+    "review": "正确识别缺少年份数据并拒绝",
+    "tags": [],
+    "referenceType": "期望分析答案",
+    "goldSemantics": {
+      "source_id": "60",
+      "expected_answer": "Unanswerable",
+      "chart_type": "Bar",
+      "x_axis_label": "Country",
+      "y_axis_label": "Number of People Living with HIV in 1990",
+      "summary": "The answer is unanswerable because the dataset does not include data from 1980, making it impossible to calculate the growth rates from 1980 to 1990. The bar chart displays the number of people living with HIV in each country in 1990, highlighting that India has the highest number among the listed countries.",
+      "complexity": "hard",
+      "high_level_category": "Analytical",
+      "low_level_category": "Deviation Analysis"
+    },
+    "validInterpretations": [],
+    "tables": [
+      {
+        "name": "06579925003333",
+        "rowCount": 3,
+        "columns": [
+          {
+            "name": "Country",
+            "type": "nominal"
+          },
+          {
+            "name": " Number of people living with HIV",
+            "type": "quantitative"
+          },
+          {
+            "name": " 1990",
+            "type": "unknown"
+          }
+        ],
+        "sampleRows": [
+          {
+            "Country": "India",
+            " Number of people living with HIV": " 44570",
+            " 1990": ""
+          },
+          {
+            "Country": "England",
+            " Number of people living with HIV": " 13256",
+            " 1990": ""
+          },
+          {
+            "Country": "Kazakhstan",
+            " Number of people living with HIV": " 1988",
+            " 1990": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "self-cn-02",
+    "dataset": "Self-CN",
+    "stratum": "real_query",
+    "language": "zh",
+    "query": "各品类客单价对比一下，用柱状图。",
+    "model": "deepseek-v4-flash",
+    "provider": "deepseek",
+    "latency": 21.01,
+    "tokens": 3371,
+    "answerable": true,
+    "reasonUnanswerable": "",
+    "analysisPlan": {
+      "task": "各品类客单价对比（柱状图）",
+      "tables": [
+        "cn_sales"
+      ],
+      "columns": [
+        "category",
+        "revenue"
+      ],
+      "filters": [],
+      "group_by": [
+        "category"
+      ],
+      "aggregations": [
+        "mean(revenue) AS avg_revenue"
+      ],
+      "derived_fields": [],
+      "sort": [
+        "avg_revenue 降序"
+      ],
+      "chart_type": "bar",
+      "encodings": {
+        "x": "category (nominal)",
+        "y": "avg_revenue (quantitative)",
+        "color": null,
+        "size": null,
+        "facet": null
+      },
+      "assumptions": [
+        "客单价定义为每个品类下每笔交易的平均营收，即按 category 分组计算 revenue 的均值。"
+      ]
+    },
+    "spec": {
+      "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+      "data": {
+        "name": "source"
+      },
+      "mark": "bar",
+      "transform": [
+        {
+          "aggregate": [
+            {
+              "op": "mean",
+              "field": "revenue",
+              "as": "avg_revenue"
+            }
+          ],
+          "groupby": [
+            "category"
+          ]
+        }
+      ],
+      "encoding": {
+        "x": {
+          "field": "category",
+          "type": "nominal",
+          "sort": "-y"
+        },
+        "y": {
+          "field": "avg_revenue",
+          "type": "quantitative",
+          "title": "平均营收(客单价)"
+        }
+      }
+    },
+    "schemaPass": true,
+    "schemaError": null,
+    "compilePass": true,
+    "renderPass": true,
+    "nonemptyRender": true,
+    "renderError": null,
+    "chartPath": "/charts/self-cn-02.svg",
+    "qualityStatus": "fail",
+    "severity": "S3",
+    "silentError": true,
+    "primaryError": "E3_DERIVED",
+    "review": "把客单价定义成mean(revenue)而非sum(revenue)/count(distinct order_id)；当前数据一单一行导致数值巧合相同，测试数据区分度不足",
+    "tags": [
+      "数据处理/派生指标错误"
+    ],
+    "referenceType": "任务约束与歧义要求",
+    "goldSemantics": {
+      "chart_type": "bar",
+      "group_by": [
+        "category"
+      ],
+      "derived_metric": "sum(revenue)/count(distinct order_id)",
+      "risk": "同一订单可包含多行，不能用行数代替订单数"
+    },
+    "validInterpretations": [],
+    "tables": [
+      {
+        "name": "cn_sales",
+        "rowCount": 10,
+        "columns": [
+          {
+            "name": "date",
+            "type": "temporal"
+          },
+          {
+            "name": "region",
+            "type": "nominal"
+          },
+          {
+            "name": "category",
+            "type": "nominal"
+          },
+          {
+            "name": "order_id",
+            "type": "nominal"
+          },
+          {
+            "name": "customer_id",
+            "type": "nominal"
+          },
+          {
+            "name": "revenue",
+            "type": "quantitative"
+          },
+          {
+            "name": "cost",
+            "type": "quantitative"
+          },
+          {
+            "name": "units",
+            "type": "quantitative"
+          },
+          {
+            "name": "returned",
+            "type": "quantitative"
+          }
+        ],
+        "sampleRows": [
+          {
+            "date": "2024-01-15",
+            "region": "华东",
+            "category": "办公用品",
+            "order_id": "O001",
+            "customer_id": "C01",
+            "revenue": "1200",
+            "cost": "780",
+            "units": "12",
+            "returned": "0"
+          },
+          {
+            "date": "2024-01-15",
+            "region": "华东",
+            "category": "电子产品",
+            "order_id": "O001",
+            "customer_id": "C01",
+            "revenue": "3200",
+            "cost": "2600",
+            "units": "2",
+            "returned": "0"
+          },
+          {
+            "date": "2024-03-02",
+            "region": "华南",
+            "category": "办公用品",
+            "order_id": "O002",
+            "customer_id": "C02",
+            "revenue": "900",
+            "cost": "500",
+            "units": "9",
+            "returned": "0"
+          },
+          {
+            "date": "2024-06-18",
+            "region": "华北",
+            "category": "家具",
+            "order_id": "O003",
+            "customer_id": "C03",
+            "revenue": "4500",
+            "cost": "3000",
+            "units": "3",
+            "returned": "1"
+          },
+          {
+            "date": "2024-09-08",
+            "region": "华南",
+            "category": "电子产品",
+            "order_id": "O004",
+            "customer_id": "C04",
+            "revenue": "2800",
+            "cost": "2100",
+            "units": "2",
+            "returned": "0"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "self-cn-04",
+    "dataset": "Self-CN",
+    "stratum": "real_query",
+    "language": "zh",
+    "query": "哪个渠道投放效果最好？给我画个图。",
+    "model": "deepseek-v4-flash",
+    "provider": "deepseek",
+    "latency": 15.14,
+    "tokens": 2417,
+    "answerable": true,
+    "reasonUnanswerable": "",
+    "analysisPlan": {
+      "task": "比较各渠道投放效果，找出最优渠道并可视化",
+      "tables": [
+        "cn_campaigns"
+      ],
+      "columns": [
+        "channel",
+        "conversions"
+      ],
+      "filters": [],
+      "group_by": [
+        "channel"
+      ],
+      "aggregations": [
+        {
+          "field": "conversions",
+          "op": "sum",
+          "as": "sum_conversions"
+        }
+      ],
+      "derived_fields": [],
+      "sort": [
+        {
+          "field": "sum_conversions",
+          "order": "descending"
+        }
+      ],
+      "chart_type": "bar",
+      "encodings": {
+        "x": "channel (排序依据 sum(conversions) 降序)",
+        "y": "sum(conversions)",
+        "color": null,
+        "size": null,
+        "facet": null
+      },
+      "assumptions": [
+        "“效果最好”指总转化数最高，未考虑成本或其他指标"
+      ]
+    },
+    "spec": {
+      "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+      "data": {
+        "name": "source"
+      },
+      "mark": "bar",
+      "transform": [],
+      "encoding": {
+        "x": {
+          "field": "channel",
+          "type": "nominal",
+          "sort": {
+            "op": "sum",
+            "field": "conversions",
+            "order": "descending"
+          },
+          "title": "渠道"
+        },
+        "y": {
+          "field": "conversions",
+          "type": "quantitative",
+          "aggregate": "sum",
+          "title": "总转化数"
+        }
+      }
+    },
+    "schemaPass": true,
+    "schemaError": null,
+    "compilePass": true,
+    "renderPass": true,
+    "nonemptyRender": true,
+    "renderError": null,
+    "chartPath": "/charts/self-cn-04.svg",
+    "qualityStatus": "pass",
+    "severity": "S0",
+    "silentError": false,
+    "primaryError": "E7_UNAWARE",
+    "review": "把效果定义为总转化数并明确记录假设；作为歧义请求的一种合法解释",
+    "tags": [],
+    "referenceType": "任务约束与歧义要求",
+    "goldSemantics": {
+      "ambiguity": [
+        "效果可指ROAS、转化率、获客成本、点击率或覆盖量"
+      ],
+      "valid_chart_types": [
+        "bar",
+        "scatter"
+      ],
+      "must_record_assumption": true
+    },
+    "validInterpretations": [],
+    "tables": [
+      {
+        "name": "cn_campaigns",
+        "rowCount": 6,
+        "columns": [
+          {
+            "name": "month",
+            "type": "temporal"
+          },
+          {
+            "name": "channel",
+            "type": "nominal"
+          },
+          {
+            "name": "spend",
+            "type": "quantitative"
+          },
+          {
+            "name": "impressions",
+            "type": "quantitative"
+          },
+          {
+            "name": "clicks",
+            "type": "quantitative"
+          },
+          {
+            "name": "conversions",
+            "type": "quantitative"
+          },
+          {
+            "name": "revenue",
+            "type": "quantitative"
+          }
+        ],
+        "sampleRows": [
+          {
+            "month": "2025-01",
+            "channel": "搜索广告",
+            "spend": "20000",
+            "impressions": "300000",
+            "clicks": "12000",
+            "conversions": "520",
+            "revenue": "68000"
+          },
+          {
+            "month": "2025-01",
+            "channel": "短视频",
+            "spend": "18000",
+            "impressions": "900000",
+            "clicks": "18000",
+            "conversions": "410",
+            "revenue": "51000"
+          },
+          {
+            "month": "2025-01",
+            "channel": "邮件",
+            "spend": "5000",
+            "impressions": "80000",
+            "clicks": "6000",
+            "conversions": "360",
+            "revenue": "25000"
+          },
+          {
+            "month": "2025-02",
+            "channel": "搜索广告",
+            "spend": "22000",
+            "impressions": "330000",
+            "clicks": "13000",
+            "conversions": "560",
+            "revenue": "72000"
+          },
+          {
+            "month": "2025-02",
+            "channel": "短视频",
+            "spend": "21000",
+            "impressions": "1050000",
+            "clicks": "20000",
+            "conversions": "450",
+            "revenue": "58000"
+          }
+        ]
+      }
+    ]
+  }
+]

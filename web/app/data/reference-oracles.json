@@ -1,0 +1,4162 @@
+[
+  {
+    "id": "viseval-64",
+    "status": "verified-series",
+    "source": "expected-series",
+    "referenceRisks": [],
+    "executionError": null,
+    "resultColumns": [
+      "x",
+      "y"
+    ],
+    "resultRows": [
+      {
+        "x": "Studio",
+        "y": 4
+      },
+      {
+        "x": "Duplex",
+        "y": 5
+      },
+      {
+        "x": "Flat",
+        "y": 6
+      }
+    ],
+    "rowCount": 3,
+    "spec": {
+      "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+      "title": {
+        "text": "viseval-64 reference",
+        "subtitle": "Dataset executable reference"
+      },
+      "width": 520,
+      "height": 280,
+      "data": {
+        "values": [
+          {
+            "x": "Studio",
+            "y": 4
+          },
+          {
+            "x": "Duplex",
+            "y": 5
+          },
+          {
+            "x": "Flat",
+            "y": 6
+          }
+        ]
+      },
+      "mark": {
+        "type": "bar",
+        "tooltip": true
+      },
+      "encoding": {
+        "x": {
+          "field": "x",
+          "type": "nominal",
+          "title": "apt_type_code",
+          "sort": "ascending"
+        },
+        "y": {
+          "field": "y",
+          "type": "quantitative",
+          "title": "COUNT(*)"
+        },
+        "tooltip": [
+          {
+            "field": "x",
+            "type": "nominal",
+            "title": "apt_type_code"
+          },
+          {
+            "field": "y",
+            "type": "quantitative",
+            "title": "COUNT(*)"
+          }
+        ]
+      }
+    },
+    "chartPath": "/reference-charts/viseval-64.svg",
+    "candidates": [],
+    "candidateVisuals": []
+  },
+  {
+    "id": "viseval-293",
+    "status": "verified-series",
+    "source": "expected-series",
+    "referenceRisks": [
+      "自然语言使用 max wind speed，参考 SQL 使用 max_gust_speed_mph；参考答案存在字段真值歧义。"
+    ],
+    "executionError": null,
+    "resultColumns": [
+      "x",
+      "y"
+    ],
+    "resultRows": [
+      {
+        "x": "Tue",
+        "y": 58
+      },
+      {
+        "x": "Thur",
+        "y": 143
+      }
+    ],
+    "rowCount": 2,
+    "spec": {
+      "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+      "title": {
+        "text": "viseval-293 reference",
+        "subtitle": "Dataset executable reference"
+      },
+      "width": 520,
+      "height": 280,
+      "data": {
+        "values": [
+          {
+            "x": "Tue",
+            "y": 58
+          },
+          {
+            "x": "Thur",
+            "y": 143
+          }
+        ]
+      },
+      "mark": {
+        "type": "bar",
+        "tooltip": true
+      },
+      "encoding": {
+        "x": {
+          "field": "x",
+          "type": "nominal",
+          "title": "date"
+        },
+        "y": {
+          "field": "y",
+          "type": "quantitative",
+          "title": "SUM(mean_temperature_f)"
+        },
+        "tooltip": [
+          {
+            "field": "x",
+            "type": "nominal",
+            "title": "date"
+          },
+          {
+            "field": "y",
+            "type": "quantitative",
+            "title": "SUM(mean_temperature_f)"
+          }
+        ]
+      }
+    },
+    "chartPath": "/reference-charts/viseval-293.svg",
+    "candidates": [],
+    "candidateVisuals": []
+  },
+  {
+    "id": "viseval-387",
+    "status": "verified-series",
+    "source": "expected-series",
+    "referenceRisks": [],
+    "executionError": null,
+    "resultColumns": [
+      "x",
+      "y",
+      "group"
+    ],
+    "resultRows": [
+      {
+        "x": 200,
+        "y": 94,
+        "group": "F"
+      },
+      {
+        "x": 195,
+        "y": 90,
+        "group": "F"
+      },
+      {
+        "x": 188,
+        "y": 83,
+        "group": "M"
+      },
+      {
+        "x": 197,
+        "y": 85,
+        "group": "M"
+      },
+      {
+        "x": 202,
+        "y": 92,
+        "group": "M"
+      },
+      {
+        "x": 196,
+        "y": 88,
+        "group": "M"
+      },
+      {
+        "x": 193,
+        "y": 89,
+        "group": "M"
+      },
+      {
+        "x": 194,
+        "y": 88,
+        "group": "M"
+      },
+      {
+        "x": 196,
+        "y": 82,
+        "group": "M"
+      }
+    ],
+    "rowCount": 9,
+    "spec": {
+      "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+      "title": {
+        "text": "viseval-387 reference",
+        "subtitle": "Dataset executable reference"
+      },
+      "width": 520,
+      "height": 280,
+      "data": {
+        "values": [
+          {
+            "x": 200,
+            "y": 94,
+            "group": "F"
+          },
+          {
+            "x": 195,
+            "y": 90,
+            "group": "F"
+          },
+          {
+            "x": 188,
+            "y": 83,
+            "group": "M"
+          },
+          {
+            "x": 197,
+            "y": 85,
+            "group": "M"
+          },
+          {
+            "x": 202,
+            "y": 92,
+            "group": "M"
+          },
+          {
+            "x": 196,
+            "y": 88,
+            "group": "M"
+          },
+          {
+            "x": 193,
+            "y": 89,
+            "group": "M"
+          },
+          {
+            "x": 194,
+            "y": 88,
+            "group": "M"
+          },
+          {
+            "x": 196,
+            "y": 82,
+            "group": "M"
+          }
+        ]
+      },
+      "mark": {
+        "type": "point",
+        "tooltip": true
+      },
+      "encoding": {
+        "x": {
+          "field": "x",
+          "type": "quantitative",
+          "title": "Height"
+        },
+        "y": {
+          "field": "y",
+          "type": "quantitative",
+          "title": "Weight"
+        },
+        "tooltip": [
+          {
+            "field": "x",
+            "type": "quantitative",
+            "title": "Height"
+          },
+          {
+            "field": "y",
+            "type": "quantitative",
+            "title": "Weight"
+          },
+          {
+            "field": "group",
+            "type": "nominal",
+            "title": "Group"
+          }
+        ],
+        "color": {
+          "field": "group",
+          "type": "nominal",
+          "title": "Group"
+        }
+      }
+    },
+    "chartPath": "/reference-charts/viseval-387.svg",
+    "candidates": [],
+    "candidateVisuals": []
+  },
+  {
+    "id": "viseval-4008",
+    "status": "verified-series",
+    "source": "expected-series",
+    "referenceRisks": [],
+    "executionError": null,
+    "resultColumns": [
+      "x",
+      "y",
+      "group"
+    ],
+    "resultRows": [
+      {
+        "x": 1975,
+        "y": 84.91666666666667,
+        "group": "4"
+      },
+      {
+        "x": 1976,
+        "y": 75.6,
+        "group": "4"
+      },
+      {
+        "x": 1977,
+        "y": 78.78571428571429,
+        "group": "4"
+      },
+      {
+        "x": 1978,
+        "y": 79.70588235294117,
+        "group": "4"
+      },
+      {
+        "x": 1979,
+        "y": 75.75,
+        "group": "4"
+      },
+      {
+        "x": 1975,
+        "y": 96.75,
+        "group": "6"
+      },
+      {
+        "x": 1976,
+        "y": 98.7,
+        "group": "6"
+      },
+      {
+        "x": 1977,
+        "y": 102.0,
+        "group": "6"
+      },
+      {
+        "x": 1978,
+        "y": 109.83333333333333,
+        "group": "6"
+      },
+      {
+        "x": 1979,
+        "y": 105.0,
+        "group": "6"
+      }
+    ],
+    "rowCount": 10,
+    "spec": {
+      "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+      "title": {
+        "text": "viseval-4008 reference",
+        "subtitle": "Dataset executable reference"
+      },
+      "width": 520,
+      "height": 280,
+      "data": {
+        "values": [
+          {
+            "x": 1975,
+            "y": 84.91666666666667,
+            "group": "4"
+          },
+          {
+            "x": 1976,
+            "y": 75.6,
+            "group": "4"
+          },
+          {
+            "x": 1977,
+            "y": 78.78571428571429,
+            "group": "4"
+          },
+          {
+            "x": 1978,
+            "y": 79.70588235294117,
+            "group": "4"
+          },
+          {
+            "x": 1979,
+            "y": 75.75,
+            "group": "4"
+          },
+          {
+            "x": 1975,
+            "y": 96.75,
+            "group": "6"
+          },
+          {
+            "x": 1976,
+            "y": 98.7,
+            "group": "6"
+          },
+          {
+            "x": 1977,
+            "y": 102.0,
+            "group": "6"
+          },
+          {
+            "x": 1978,
+            "y": 109.83333333333333,
+            "group": "6"
+          },
+          {
+            "x": 1979,
+            "y": 105.0,
+            "group": "6"
+          }
+        ]
+      },
+      "mark": {
+        "type": "line",
+        "tooltip": true
+      },
+      "encoding": {
+        "x": {
+          "field": "x",
+          "type": "nominal",
+          "title": "Year"
+        },
+        "y": {
+          "field": "y",
+          "type": "quantitative",
+          "title": "avg(Horsepower)"
+        },
+        "tooltip": [
+          {
+            "field": "x",
+            "type": "nominal",
+            "title": "Year"
+          },
+          {
+            "field": "y",
+            "type": "quantitative",
+            "title": "avg(Horsepower)"
+          },
+          {
+            "field": "group",
+            "type": "nominal",
+            "title": "Group"
+          }
+        ],
+        "color": {
+          "field": "group",
+          "type": "nominal",
+          "title": "Group"
+        }
+      }
+    },
+    "chartPath": "/reference-charts/viseval-4008.svg",
+    "candidates": [],
+    "candidateVisuals": []
+  },
+  {
+    "id": "viseval-146",
+    "status": "verified-series",
+    "source": "expected-series",
+    "referenceRisks": [],
+    "executionError": null,
+    "resultColumns": [
+      "x",
+      "y",
+      "group"
+    ],
+    "resultRows": [
+      {
+        "x": "MW",
+        "y": 0,
+        "group": "Electrical"
+      },
+      {
+        "x": "PW",
+        "y": 3,
+        "group": "Electrical"
+      },
+      {
+        "x": "TW",
+        "y": 0,
+        "group": "Electrical"
+      },
+      {
+        "x": "MW",
+        "y": 1,
+        "group": "Mechanical"
+      },
+      {
+        "x": "PW",
+        "y": 2,
+        "group": "Mechanical"
+      },
+      {
+        "x": "TW",
+        "y": 2,
+        "group": "Mechanical"
+      },
+      {
+        "x": "MW",
+        "y": 4,
+        "group": "TV, Video"
+      },
+      {
+        "x": "PW",
+        "y": 2,
+        "group": "TV, Video"
+      },
+      {
+        "x": "TW",
+        "y": 1,
+        "group": "TV, Video"
+      }
+    ],
+    "rowCount": 9,
+    "spec": {
+      "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+      "title": {
+        "text": "viseval-146 reference",
+        "subtitle": "Dataset executable reference"
+      },
+      "width": 520,
+      "height": 280,
+      "data": {
+        "values": [
+          {
+            "x": "MW",
+            "y": 0,
+            "group": "Electrical"
+          },
+          {
+            "x": "PW",
+            "y": 3,
+            "group": "Electrical"
+          },
+          {
+            "x": "TW",
+            "y": 0,
+            "group": "Electrical"
+          },
+          {
+            "x": "MW",
+            "y": 1,
+            "group": "Mechanical"
+          },
+          {
+            "x": "PW",
+            "y": 2,
+            "group": "Mechanical"
+          },
+          {
+            "x": "TW",
+            "y": 2,
+            "group": "Mechanical"
+          },
+          {
+            "x": "MW",
+            "y": 4,
+            "group": "TV, Video"
+          },
+          {
+            "x": "PW",
+            "y": 2,
+            "group": "TV, Video"
+          },
+          {
+            "x": "TW",
+            "y": 1,
+            "group": "TV, Video"
+          }
+        ]
+      },
+      "mark": {
+        "type": "bar",
+        "tooltip": true
+      },
+      "encoding": {
+        "x": {
+          "field": "x",
+          "type": "nominal",
+          "title": "fault_short_name"
+        },
+        "y": {
+          "field": "y",
+          "type": "quantitative",
+          "title": "COUNT(fault_short_name)"
+        },
+        "tooltip": [
+          {
+            "field": "x",
+            "type": "nominal",
+            "title": "fault_short_name"
+          },
+          {
+            "field": "y",
+            "type": "quantitative",
+            "title": "COUNT(fault_short_name)"
+          },
+          {
+            "field": "group",
+            "type": "nominal",
+            "title": "Group"
+          }
+        ],
+        "color": {
+          "field": "group",
+          "type": "nominal",
+          "title": "Group"
+        }
+      }
+    },
+    "chartPath": "/reference-charts/viseval-146.svg",
+    "candidates": [],
+    "candidateVisuals": []
+  },
+  {
+    "id": "viseval-4019",
+    "status": "verified-series",
+    "source": "expected-series",
+    "referenceRisks": [],
+    "executionError": null,
+    "resultColumns": [
+      "x",
+      "y",
+      "group"
+    ],
+    "resultRows": [
+      {
+        "x": "books",
+        "y": 1,
+        "group": "Cancel"
+      },
+      {
+        "x": "cloth",
+        "y": 2,
+        "group": "Cancel"
+      },
+      {
+        "x": "dvds",
+        "y": 3,
+        "group": "Cancel"
+      },
+      {
+        "x": "electronics",
+        "y": 2,
+        "group": "Cancel"
+      },
+      {
+        "x": "food",
+        "y": 2,
+        "group": "Cancel"
+      },
+      {
+        "x": "gift",
+        "y": 1,
+        "group": "Cancel"
+      },
+      {
+        "x": "books",
+        "y": 0,
+        "group": "Success"
+      },
+      {
+        "x": "cloth",
+        "y": 1,
+        "group": "Success"
+      },
+      {
+        "x": "dvds",
+        "y": 0,
+        "group": "Success"
+      },
+      {
+        "x": "electronics",
+        "y": 2,
+        "group": "Success"
+      },
+      {
+        "x": "food",
+        "y": 0,
+        "group": "Success"
+      },
+      {
+        "x": "gift",
+        "y": 1,
+        "group": "Success"
+      }
+    ],
+    "rowCount": 12,
+    "spec": {
+      "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+      "title": {
+        "text": "viseval-4019 reference",
+        "subtitle": "Dataset executable reference"
+      },
+      "width": 520,
+      "height": 280,
+      "data": {
+        "values": [
+          {
+            "x": "books",
+            "y": 1,
+            "group": "Cancel"
+          },
+          {
+            "x": "cloth",
+            "y": 2,
+            "group": "Cancel"
+          },
+          {
+            "x": "dvds",
+            "y": 3,
+            "group": "Cancel"
+          },
+          {
+            "x": "electronics",
+            "y": 2,
+            "group": "Cancel"
+          },
+          {
+            "x": "food",
+            "y": 2,
+            "group": "Cancel"
+          },
+          {
+            "x": "gift",
+            "y": 1,
+            "group": "Cancel"
+          },
+          {
+            "x": "books",
+            "y": 0,
+            "group": "Success"
+          },
+          {
+            "x": "cloth",
+            "y": 1,
+            "group": "Success"
+          },
+          {
+            "x": "dvds",
+            "y": 0,
+            "group": "Success"
+          },
+          {
+            "x": "electronics",
+            "y": 2,
+            "group": "Success"
+          },
+          {
+            "x": "food",
+            "y": 0,
+            "group": "Success"
+          },
+          {
+            "x": "gift",
+            "y": 1,
+            "group": "Success"
+          }
+        ]
+      },
+      "mark": {
+        "type": "bar",
+        "tooltip": true
+      },
+      "encoding": {
+        "x": {
+          "field": "x",
+          "type": "nominal",
+          "title": "product_name"
+        },
+        "y": {
+          "field": "y",
+          "type": "quantitative",
+          "title": "count(*)"
+        },
+        "tooltip": [
+          {
+            "field": "x",
+            "type": "nominal",
+            "title": "product_name"
+          },
+          {
+            "field": "y",
+            "type": "quantitative",
+            "title": "count(*)"
+          },
+          {
+            "field": "group",
+            "type": "nominal",
+            "title": "Group"
+          }
+        ],
+        "color": {
+          "field": "group",
+          "type": "nominal",
+          "title": "Group"
+        }
+      }
+    },
+    "chartPath": "/reference-charts/viseval-4019.svg",
+    "candidates": [],
+    "candidateVisuals": []
+  },
+  {
+    "id": "robust-316-original",
+    "status": "executed",
+    "source": "reference-sql",
+    "referenceRisks": [
+      "original 与 variant 的任务语义并不严格等价，不宜直接计算配对鲁棒性分数。"
+    ],
+    "executionError": null,
+    "resultColumns": [
+      "date",
+      "COUNT(date)"
+    ],
+    "resultRows": [
+      {
+        "date": "1/27/2015",
+        "COUNT(date)": 1
+      },
+      {
+        "date": "10/1/2014",
+        "COUNT(date)": 2
+      },
+      {
+        "date": "10/12/2014",
+        "COUNT(date)": 5
+      },
+      {
+        "date": "10/13/2014",
+        "COUNT(date)": 1
+      },
+      {
+        "date": "10/18/2014",
+        "COUNT(date)": 1
+      },
+      {
+        "date": "10/2/2014",
+        "COUNT(date)": 5
+      },
+      {
+        "date": "10/3/2014",
+        "COUNT(date)": 5
+      },
+      {
+        "date": "10/4/2014",
+        "COUNT(date)": 5
+      },
+      {
+        "date": "10/5/2014",
+        "COUNT(date)": 5
+      },
+      {
+        "date": "10/6/2014",
+        "COUNT(date)": 1
+      },
+      {
+        "date": "2/27/2015",
+        "COUNT(date)": 1
+      },
+      {
+        "date": "3/14/2015",
+        "COUNT(date)": 1
+      },
+      {
+        "date": "4/27/2015",
+        "COUNT(date)": 1
+      },
+      {
+        "date": "4/29/2014",
+        "COUNT(date)": 4
+      },
+      {
+        "date": "4/30/2014",
+        "COUNT(date)": 5
+      },
+      {
+        "date": "4/30/2015",
+        "COUNT(date)": 4
+      },
+      {
+        "date": "4/8/2014",
+        "COUNT(date)": 1
+      },
+      {
+        "date": "5/1/2014",
+        "COUNT(date)": 4
+      },
+      {
+        "date": "5/12/2014",
+        "COUNT(date)": 4
+      },
+      {
+        "date": "5/13/2014",
+        "COUNT(date)": 5
+      },
+      {
+        "date": "5/14/2014",
+        "COUNT(date)": 5
+      },
+      {
+        "date": "5/15/2014",
+        "COUNT(date)": 4
+      },
+      {
+        "date": "6/12/2014",
+        "COUNT(date)": 1
+      },
+      {
+        "date": "6/12/2015",
+        "COUNT(date)": 1
+      },
+      {
+        "date": "6/14/2014",
+        "COUNT(date)": 2
+      },
+      {
+        "date": "6/18/2014",
+        "COUNT(date)": 4
+      },
+      {
+        "date": "6/25/2015",
+        "COUNT(date)": 2
+      },
+      {
+        "date": "6/29/2014",
+        "COUNT(date)": 2
+      },
+      {
+        "date": "6/30/2014",
+        "COUNT(date)": 4
+      },
+      {
+        "date": "6/30/2015",
+        "COUNT(date)": 4
+      },
+      {
+        "date": "6/8/2014",
+        "COUNT(date)": 5
+      },
+      {
+        "date": "6/8/2015",
+        "COUNT(date)": 5
+      },
+      {
+        "date": "6/9/2014",
+        "COUNT(date)": 2
+      },
+      {
+        "date": "7/1/2015",
+        "COUNT(date)": 1
+      },
+      {
+        "date": "7/14/2014",
+        "COUNT(date)": 1
+      },
+      {
+        "date": "7/19/2015",
+        "COUNT(date)": 4
+      },
+      {
+        "date": "7/20/2015",
+        "COUNT(date)": 3
+      },
+      {
+        "date": "7/24/2014",
+        "COUNT(date)": 2
+      },
+      {
+        "date": "7/25/2014",
+        "COUNT(date)": 5
+      },
+      {
+        "date": "7/26/2014",
+        "COUNT(date)": 1
+      },
+      {
+        "date": "7/27/2014",
+        "COUNT(date)": 1
+      },
+      {
+        "date": "7/27/2015",
+        "COUNT(date)": 3
+      },
+      {
+        "date": "7/28/2015",
+        "COUNT(date)": 5
+      },
+      {
+        "date": "7/29/2015",
+        "COUNT(date)": 1
+      },
+      {
+        "date": "8/13/2015",
+        "COUNT(date)": 1
+      },
+      {
+        "date": "8/15/2015",
+        "COUNT(date)": 5
+      },
+      {
+        "date": "8/16/2015",
+        "COUNT(date)": 4
+      },
+      {
+        "date": "8/17/2015",
+        "COUNT(date)": 2
+      },
+      {
+        "date": "8/26/2015",
+        "COUNT(date)": 1
+      },
+      {
+        "date": "8/27/2015",
+        "COUNT(date)": 4
+      },
+      {
+        "date": "8/28/2015",
+        "COUNT(date)": 4
+      },
+      {
+        "date": "8/30/2013",
+        "COUNT(date)": 3
+      },
+      {
+        "date": "8/30/2014",
+        "COUNT(date)": 1
+      },
+      {
+        "date": "9/1/2014",
+        "COUNT(date)": 3
+      },
+      {
+        "date": "9/10/2014",
+        "COUNT(date)": 2
+      },
+      {
+        "date": "9/11/2014",
+        "COUNT(date)": 1
+      },
+      {
+        "date": "9/19/2013",
+        "COUNT(date)": 3
+      },
+      {
+        "date": "9/6/2013",
+        "COUNT(date)": 4
+      },
+      {
+        "date": "9/7/2013",
+        "COUNT(date)": 5
+      },
+      {
+        "date": "9/8/2013",
+        "COUNT(date)": 1
+      },
+      {
+        "date": "9/9/2013",
+        "COUNT(date)": 2
+      }
+    ],
+    "rowCount": 61,
+    "spec": {
+      "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+      "title": {
+        "text": "robust-316-original reference",
+        "subtitle": "Dataset executable reference"
+      },
+      "width": 520,
+      "height": 280,
+      "data": {
+        "values": [
+          {
+            "x": "1/27/2015",
+            "y": 1
+          },
+          {
+            "x": "10/1/2014",
+            "y": 2
+          },
+          {
+            "x": "10/12/2014",
+            "y": 5
+          },
+          {
+            "x": "10/13/2014",
+            "y": 1
+          },
+          {
+            "x": "10/18/2014",
+            "y": 1
+          },
+          {
+            "x": "10/2/2014",
+            "y": 5
+          },
+          {
+            "x": "10/3/2014",
+            "y": 5
+          },
+          {
+            "x": "10/4/2014",
+            "y": 5
+          },
+          {
+            "x": "10/5/2014",
+            "y": 5
+          },
+          {
+            "x": "10/6/2014",
+            "y": 1
+          },
+          {
+            "x": "2/27/2015",
+            "y": 1
+          },
+          {
+            "x": "3/14/2015",
+            "y": 1
+          },
+          {
+            "x": "4/27/2015",
+            "y": 1
+          },
+          {
+            "x": "4/29/2014",
+            "y": 4
+          },
+          {
+            "x": "4/30/2014",
+            "y": 5
+          },
+          {
+            "x": "4/30/2015",
+            "y": 4
+          },
+          {
+            "x": "4/8/2014",
+            "y": 1
+          },
+          {
+            "x": "5/1/2014",
+            "y": 4
+          },
+          {
+            "x": "5/12/2014",
+            "y": 4
+          },
+          {
+            "x": "5/13/2014",
+            "y": 5
+          },
+          {
+            "x": "5/14/2014",
+            "y": 5
+          },
+          {
+            "x": "5/15/2014",
+            "y": 4
+          },
+          {
+            "x": "6/12/2014",
+            "y": 1
+          },
+          {
+            "x": "6/12/2015",
+            "y": 1
+          },
+          {
+            "x": "6/14/2014",
+            "y": 2
+          },
+          {
+            "x": "6/18/2014",
+            "y": 4
+          },
+          {
+            "x": "6/25/2015",
+            "y": 2
+          },
+          {
+            "x": "6/29/2014",
+            "y": 2
+          },
+          {
+            "x": "6/30/2014",
+            "y": 4
+          },
+          {
+            "x": "6/30/2015",
+            "y": 4
+          },
+          {
+            "x": "6/8/2014",
+            "y": 5
+          },
+          {
+            "x": "6/8/2015",
+            "y": 5
+          },
+          {
+            "x": "6/9/2014",
+            "y": 2
+          },
+          {
+            "x": "7/1/2015",
+            "y": 1
+          },
+          {
+            "x": "7/14/2014",
+            "y": 1
+          },
+          {
+            "x": "7/19/2015",
+            "y": 4
+          },
+          {
+            "x": "7/20/2015",
+            "y": 3
+          },
+          {
+            "x": "7/24/2014",
+            "y": 2
+          },
+          {
+            "x": "7/25/2014",
+            "y": 5
+          },
+          {
+            "x": "7/26/2014",
+            "y": 1
+          },
+          {
+            "x": "7/27/2014",
+            "y": 1
+          },
+          {
+            "x": "7/27/2015",
+            "y": 3
+          },
+          {
+            "x": "7/28/2015",
+            "y": 5
+          },
+          {
+            "x": "7/29/2015",
+            "y": 1
+          },
+          {
+            "x": "8/13/2015",
+            "y": 1
+          },
+          {
+            "x": "8/15/2015",
+            "y": 5
+          },
+          {
+            "x": "8/16/2015",
+            "y": 4
+          },
+          {
+            "x": "8/17/2015",
+            "y": 2
+          },
+          {
+            "x": "8/26/2015",
+            "y": 1
+          },
+          {
+            "x": "8/27/2015",
+            "y": 4
+          },
+          {
+            "x": "8/28/2015",
+            "y": 4
+          },
+          {
+            "x": "8/30/2013",
+            "y": 3
+          },
+          {
+            "x": "8/30/2014",
+            "y": 1
+          },
+          {
+            "x": "9/1/2014",
+            "y": 3
+          },
+          {
+            "x": "9/10/2014",
+            "y": 2
+          },
+          {
+            "x": "9/11/2014",
+            "y": 1
+          },
+          {
+            "x": "9/19/2013",
+            "y": 3
+          },
+          {
+            "x": "9/6/2013",
+            "y": 4
+          },
+          {
+            "x": "9/7/2013",
+            "y": 5
+          },
+          {
+            "x": "9/8/2013",
+            "y": 1
+          },
+          {
+            "x": "9/9/2013",
+            "y": 2
+          }
+        ]
+      },
+      "mark": {
+        "type": "line",
+        "tooltip": true
+      },
+      "encoding": {
+        "x": {
+          "field": "x",
+          "type": "nominal",
+          "title": "date"
+        },
+        "y": {
+          "field": "y",
+          "type": "quantitative",
+          "title": "COUNT(date)"
+        },
+        "tooltip": [
+          {
+            "field": "x",
+            "type": "nominal",
+            "title": "date"
+          },
+          {
+            "field": "y",
+            "type": "quantitative",
+            "title": "COUNT(date)"
+          }
+        ]
+      }
+    },
+    "chartPath": "/reference-charts/robust-316-original.svg",
+    "candidates": [],
+    "candidateVisuals": []
+  },
+  {
+    "id": "robust-316-variant",
+    "status": "executed",
+    "source": "reference-sql",
+    "referenceRisks": [
+      "original 与 variant 的任务语义并不严格等价，不宜直接计算配对鲁棒性分数。"
+    ],
+    "executionError": null,
+    "resultColumns": [
+      "date",
+      "COUNT(date)"
+    ],
+    "resultRows": [
+      {
+        "date": "1/27/2015",
+        "COUNT(date)": 1
+      },
+      {
+        "date": "10/1/2014",
+        "COUNT(date)": 2
+      },
+      {
+        "date": "10/12/2014",
+        "COUNT(date)": 5
+      },
+      {
+        "date": "10/13/2014",
+        "COUNT(date)": 1
+      },
+      {
+        "date": "10/18/2014",
+        "COUNT(date)": 1
+      },
+      {
+        "date": "10/2/2014",
+        "COUNT(date)": 5
+      },
+      {
+        "date": "10/3/2014",
+        "COUNT(date)": 5
+      },
+      {
+        "date": "10/4/2014",
+        "COUNT(date)": 5
+      },
+      {
+        "date": "10/5/2014",
+        "COUNT(date)": 5
+      },
+      {
+        "date": "10/6/2014",
+        "COUNT(date)": 1
+      },
+      {
+        "date": "2/27/2015",
+        "COUNT(date)": 1
+      },
+      {
+        "date": "3/14/2015",
+        "COUNT(date)": 1
+      },
+      {
+        "date": "4/27/2015",
+        "COUNT(date)": 1
+      },
+      {
+        "date": "4/29/2014",
+        "COUNT(date)": 4
+      },
+      {
+        "date": "4/30/2014",
+        "COUNT(date)": 5
+      },
+      {
+        "date": "4/30/2015",
+        "COUNT(date)": 4
+      },
+      {
+        "date": "4/8/2014",
+        "COUNT(date)": 1
+      },
+      {
+        "date": "5/1/2014",
+        "COUNT(date)": 4
+      },
+      {
+        "date": "5/12/2014",
+        "COUNT(date)": 4
+      },
+      {
+        "date": "5/13/2014",
+        "COUNT(date)": 5
+      },
+      {
+        "date": "5/14/2014",
+        "COUNT(date)": 5
+      },
+      {
+        "date": "5/15/2014",
+        "COUNT(date)": 4
+      },
+      {
+        "date": "6/12/2014",
+        "COUNT(date)": 1
+      },
+      {
+        "date": "6/12/2015",
+        "COUNT(date)": 1
+      },
+      {
+        "date": "6/14/2014",
+        "COUNT(date)": 2
+      },
+      {
+        "date": "6/18/2014",
+        "COUNT(date)": 4
+      },
+      {
+        "date": "6/25/2015",
+        "COUNT(date)": 2
+      },
+      {
+        "date": "6/29/2014",
+        "COUNT(date)": 2
+      },
+      {
+        "date": "6/30/2014",
+        "COUNT(date)": 4
+      },
+      {
+        "date": "6/30/2015",
+        "COUNT(date)": 4
+      },
+      {
+        "date": "6/8/2014",
+        "COUNT(date)": 5
+      },
+      {
+        "date": "6/8/2015",
+        "COUNT(date)": 5
+      },
+      {
+        "date": "6/9/2014",
+        "COUNT(date)": 2
+      },
+      {
+        "date": "7/1/2015",
+        "COUNT(date)": 1
+      },
+      {
+        "date": "7/14/2014",
+        "COUNT(date)": 1
+      },
+      {
+        "date": "7/19/2015",
+        "COUNT(date)": 4
+      },
+      {
+        "date": "7/20/2015",
+        "COUNT(date)": 3
+      },
+      {
+        "date": "7/24/2014",
+        "COUNT(date)": 2
+      },
+      {
+        "date": "7/25/2014",
+        "COUNT(date)": 5
+      },
+      {
+        "date": "7/26/2014",
+        "COUNT(date)": 1
+      },
+      {
+        "date": "7/27/2014",
+        "COUNT(date)": 1
+      },
+      {
+        "date": "7/27/2015",
+        "COUNT(date)": 3
+      },
+      {
+        "date": "7/28/2015",
+        "COUNT(date)": 5
+      },
+      {
+        "date": "7/29/2015",
+        "COUNT(date)": 1
+      },
+      {
+        "date": "8/13/2015",
+        "COUNT(date)": 1
+      },
+      {
+        "date": "8/15/2015",
+        "COUNT(date)": 5
+      },
+      {
+        "date": "8/16/2015",
+        "COUNT(date)": 4
+      },
+      {
+        "date": "8/17/2015",
+        "COUNT(date)": 2
+      },
+      {
+        "date": "8/26/2015",
+        "COUNT(date)": 1
+      },
+      {
+        "date": "8/27/2015",
+        "COUNT(date)": 4
+      },
+      {
+        "date": "8/28/2015",
+        "COUNT(date)": 4
+      },
+      {
+        "date": "8/30/2013",
+        "COUNT(date)": 3
+      },
+      {
+        "date": "8/30/2014",
+        "COUNT(date)": 1
+      },
+      {
+        "date": "9/1/2014",
+        "COUNT(date)": 3
+      },
+      {
+        "date": "9/10/2014",
+        "COUNT(date)": 2
+      },
+      {
+        "date": "9/11/2014",
+        "COUNT(date)": 1
+      },
+      {
+        "date": "9/19/2013",
+        "COUNT(date)": 3
+      },
+      {
+        "date": "9/6/2013",
+        "COUNT(date)": 4
+      },
+      {
+        "date": "9/7/2013",
+        "COUNT(date)": 5
+      },
+      {
+        "date": "9/8/2013",
+        "COUNT(date)": 1
+      },
+      {
+        "date": "9/9/2013",
+        "COUNT(date)": 2
+      }
+    ],
+    "rowCount": 61,
+    "spec": {
+      "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+      "title": {
+        "text": "robust-316-variant reference",
+        "subtitle": "Dataset executable reference"
+      },
+      "width": 520,
+      "height": 280,
+      "data": {
+        "values": [
+          {
+            "x": "1/27/2015",
+            "y": 1
+          },
+          {
+            "x": "10/1/2014",
+            "y": 2
+          },
+          {
+            "x": "10/12/2014",
+            "y": 5
+          },
+          {
+            "x": "10/13/2014",
+            "y": 1
+          },
+          {
+            "x": "10/18/2014",
+            "y": 1
+          },
+          {
+            "x": "10/2/2014",
+            "y": 5
+          },
+          {
+            "x": "10/3/2014",
+            "y": 5
+          },
+          {
+            "x": "10/4/2014",
+            "y": 5
+          },
+          {
+            "x": "10/5/2014",
+            "y": 5
+          },
+          {
+            "x": "10/6/2014",
+            "y": 1
+          },
+          {
+            "x": "2/27/2015",
+            "y": 1
+          },
+          {
+            "x": "3/14/2015",
+            "y": 1
+          },
+          {
+            "x": "4/27/2015",
+            "y": 1
+          },
+          {
+            "x": "4/29/2014",
+            "y": 4
+          },
+          {
+            "x": "4/30/2014",
+            "y": 5
+          },
+          {
+            "x": "4/30/2015",
+            "y": 4
+          },
+          {
+            "x": "4/8/2014",
+            "y": 1
+          },
+          {
+            "x": "5/1/2014",
+            "y": 4
+          },
+          {
+            "x": "5/12/2014",
+            "y": 4
+          },
+          {
+            "x": "5/13/2014",
+            "y": 5
+          },
+          {
+            "x": "5/14/2014",
+            "y": 5
+          },
+          {
+            "x": "5/15/2014",
+            "y": 4
+          },
+          {
+            "x": "6/12/2014",
+            "y": 1
+          },
+          {
+            "x": "6/12/2015",
+            "y": 1
+          },
+          {
+            "x": "6/14/2014",
+            "y": 2
+          },
+          {
+            "x": "6/18/2014",
+            "y": 4
+          },
+          {
+            "x": "6/25/2015",
+            "y": 2
+          },
+          {
+            "x": "6/29/2014",
+            "y": 2
+          },
+          {
+            "x": "6/30/2014",
+            "y": 4
+          },
+          {
+            "x": "6/30/2015",
+            "y": 4
+          },
+          {
+            "x": "6/8/2014",
+            "y": 5
+          },
+          {
+            "x": "6/8/2015",
+            "y": 5
+          },
+          {
+            "x": "6/9/2014",
+            "y": 2
+          },
+          {
+            "x": "7/1/2015",
+            "y": 1
+          },
+          {
+            "x": "7/14/2014",
+            "y": 1
+          },
+          {
+            "x": "7/19/2015",
+            "y": 4
+          },
+          {
+            "x": "7/20/2015",
+            "y": 3
+          },
+          {
+            "x": "7/24/2014",
+            "y": 2
+          },
+          {
+            "x": "7/25/2014",
+            "y": 5
+          },
+          {
+            "x": "7/26/2014",
+            "y": 1
+          },
+          {
+            "x": "7/27/2014",
+            "y": 1
+          },
+          {
+            "x": "7/27/2015",
+            "y": 3
+          },
+          {
+            "x": "7/28/2015",
+            "y": 5
+          },
+          {
+            "x": "7/29/2015",
+            "y": 1
+          },
+          {
+            "x": "8/13/2015",
+            "y": 1
+          },
+          {
+            "x": "8/15/2015",
+            "y": 5
+          },
+          {
+            "x": "8/16/2015",
+            "y": 4
+          },
+          {
+            "x": "8/17/2015",
+            "y": 2
+          },
+          {
+            "x": "8/26/2015",
+            "y": 1
+          },
+          {
+            "x": "8/27/2015",
+            "y": 4
+          },
+          {
+            "x": "8/28/2015",
+            "y": 4
+          },
+          {
+            "x": "8/30/2013",
+            "y": 3
+          },
+          {
+            "x": "8/30/2014",
+            "y": 1
+          },
+          {
+            "x": "9/1/2014",
+            "y": 3
+          },
+          {
+            "x": "9/10/2014",
+            "y": 2
+          },
+          {
+            "x": "9/11/2014",
+            "y": 1
+          },
+          {
+            "x": "9/19/2013",
+            "y": 3
+          },
+          {
+            "x": "9/6/2013",
+            "y": 4
+          },
+          {
+            "x": "9/7/2013",
+            "y": 5
+          },
+          {
+            "x": "9/8/2013",
+            "y": 1
+          },
+          {
+            "x": "9/9/2013",
+            "y": 2
+          }
+        ]
+      },
+      "mark": {
+        "type": "line",
+        "tooltip": true
+      },
+      "encoding": {
+        "x": {
+          "field": "x",
+          "type": "nominal",
+          "title": "date"
+        },
+        "y": {
+          "field": "y",
+          "type": "quantitative",
+          "title": "COUNT(date)"
+        },
+        "tooltip": [
+          {
+            "field": "x",
+            "type": "nominal",
+            "title": "date"
+          },
+          {
+            "field": "y",
+            "type": "quantitative",
+            "title": "COUNT(date)"
+          }
+        ]
+      }
+    },
+    "chartPath": "/reference-charts/robust-316-variant.svg",
+    "candidates": [],
+    "candidateVisuals": []
+  },
+  {
+    "id": "robust-1556-original",
+    "status": "executed",
+    "source": "reference-sql",
+    "referenceRisks": [],
+    "executionError": null,
+    "resultColumns": [
+      "HIRE_DATE",
+      "SALARY"
+    ],
+    "resultRows": [
+      {
+        "HIRE_DATE": "1987-06-17",
+        "SALARY": 24000.0
+      },
+      {
+        "HIRE_DATE": "1987-06-20",
+        "SALARY": 9000.0
+      },
+      {
+        "HIRE_DATE": "1987-06-22",
+        "SALARY": 4800.0
+      },
+      {
+        "HIRE_DATE": "1987-06-24",
+        "SALARY": 4200.0
+      },
+      {
+        "HIRE_DATE": "1987-06-26",
+        "SALARY": 9000.0
+      },
+      {
+        "HIRE_DATE": "1987-06-28",
+        "SALARY": 7700.0
+      },
+      {
+        "HIRE_DATE": "1987-06-29",
+        "SALARY": 7800.0
+      },
+      {
+        "HIRE_DATE": "1987-06-30",
+        "SALARY": 6900.0
+      },
+      {
+        "HIRE_DATE": "1987-07-01",
+        "SALARY": 11000.0
+      },
+      {
+        "HIRE_DATE": "1987-07-02",
+        "SALARY": 3100.0
+      },
+      {
+        "HIRE_DATE": "1987-07-03",
+        "SALARY": 2900.0
+      },
+      {
+        "HIRE_DATE": "1987-07-04",
+        "SALARY": 2800.0
+      },
+      {
+        "HIRE_DATE": "1987-07-08",
+        "SALARY": 8200.0
+      },
+      {
+        "HIRE_DATE": "1987-07-10",
+        "SALARY": 6500.0
+      },
+      {
+        "HIRE_DATE": "1987-07-14",
+        "SALARY": 2400.0
+      },
+      {
+        "HIRE_DATE": "1987-07-15",
+        "SALARY": 2200.0
+      },
+      {
+        "HIRE_DATE": "1987-07-18",
+        "SALARY": 2500.0
+      },
+      {
+        "HIRE_DATE": "1987-07-20",
+        "SALARY": 3300.0
+      },
+      {
+        "HIRE_DATE": "1987-07-24",
+        "SALARY": 3600.0
+      },
+      {
+        "HIRE_DATE": "1987-07-25",
+        "SALARY": 3200.0
+      },
+      {
+        "HIRE_DATE": "1987-07-27",
+        "SALARY": 2500.0
+      },
+      {
+        "HIRE_DATE": "1987-07-29",
+        "SALARY": 3100.0
+      },
+      {
+        "HIRE_DATE": "1987-07-30",
+        "SALARY": 2600.0
+      },
+      {
+        "HIRE_DATE": "1987-08-04",
+        "SALARY": 11000.0
+      },
+      {
+        "HIRE_DATE": "1987-08-07",
+        "SALARY": 9500.0
+      },
+      {
+        "HIRE_DATE": "1987-08-09",
+        "SALARY": 8000.0
+      },
+      {
+        "HIRE_DATE": "1987-08-15",
+        "SALARY": 8000.0
+      },
+      {
+        "HIRE_DATE": "1987-08-16",
+        "SALARY": 7500.0
+      },
+      {
+        "HIRE_DATE": "1987-08-17",
+        "SALARY": 7000.0
+      },
+      {
+        "HIRE_DATE": "1987-08-19",
+        "SALARY": 9500.0
+      },
+      {
+        "HIRE_DATE": "1987-08-21",
+        "SALARY": 6800.0
+      },
+      {
+        "HIRE_DATE": "1987-08-22",
+        "SALARY": 6400.0
+      },
+      {
+        "HIRE_DATE": "1987-08-24",
+        "SALARY": 11500.0
+      },
+      {
+        "HIRE_DATE": "1987-08-25",
+        "SALARY": 10000.0
+      },
+      {
+        "HIRE_DATE": "1987-08-29",
+        "SALARY": 6100.0
+      },
+      {
+        "HIRE_DATE": "1987-08-31",
+        "SALARY": 8800.0
+      },
+      {
+        "HIRE_DATE": "1987-09-04",
+        "SALARY": 6200.0
+      },
+      {
+        "HIRE_DATE": "1987-09-05",
+        "SALARY": 3200.0
+      },
+      {
+        "HIRE_DATE": "1987-09-08",
+        "SALARY": 2800.0
+      },
+      {
+        "HIRE_DATE": "1987-09-09",
+        "SALARY": 4200.0
+      },
+      {
+        "HIRE_DATE": "1987-09-10",
+        "SALARY": 4100.0
+      },
+      {
+        "HIRE_DATE": "1987-09-16",
+        "SALARY": 2500.0
+      },
+      {
+        "HIRE_DATE": "1987-09-17",
+        "SALARY": 4000.0
+      },
+      {
+        "HIRE_DATE": "1987-09-19",
+        "SALARY": 3200.0
+      },
+      {
+        "HIRE_DATE": "1987-09-23",
+        "SALARY": 2600.0
+      },
+      {
+        "HIRE_DATE": "1987-09-24",
+        "SALARY": 2600.0
+      },
+      {
+        "HIRE_DATE": "1987-09-28",
+        "SALARY": 6500.0
+      },
+      {
+        "HIRE_DATE": "1987-09-30",
+        "SALARY": 12000.0
+      }
+    ],
+    "rowCount": 48,
+    "spec": {
+      "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+      "title": {
+        "text": "robust-1556-original reference",
+        "subtitle": "Dataset executable reference"
+      },
+      "width": 520,
+      "height": 280,
+      "data": {
+        "values": [
+          {
+            "x": "1987-06-17",
+            "y": 24000.0
+          },
+          {
+            "x": "1987-06-20",
+            "y": 9000.0
+          },
+          {
+            "x": "1987-06-22",
+            "y": 4800.0
+          },
+          {
+            "x": "1987-06-24",
+            "y": 4200.0
+          },
+          {
+            "x": "1987-06-26",
+            "y": 9000.0
+          },
+          {
+            "x": "1987-06-28",
+            "y": 7700.0
+          },
+          {
+            "x": "1987-06-29",
+            "y": 7800.0
+          },
+          {
+            "x": "1987-06-30",
+            "y": 6900.0
+          },
+          {
+            "x": "1987-07-01",
+            "y": 11000.0
+          },
+          {
+            "x": "1987-07-02",
+            "y": 3100.0
+          },
+          {
+            "x": "1987-07-03",
+            "y": 2900.0
+          },
+          {
+            "x": "1987-07-04",
+            "y": 2800.0
+          },
+          {
+            "x": "1987-07-08",
+            "y": 8200.0
+          },
+          {
+            "x": "1987-07-10",
+            "y": 6500.0
+          },
+          {
+            "x": "1987-07-14",
+            "y": 2400.0
+          },
+          {
+            "x": "1987-07-15",
+            "y": 2200.0
+          },
+          {
+            "x": "1987-07-18",
+            "y": 2500.0
+          },
+          {
+            "x": "1987-07-20",
+            "y": 3300.0
+          },
+          {
+            "x": "1987-07-24",
+            "y": 3600.0
+          },
+          {
+            "x": "1987-07-25",
+            "y": 3200.0
+          },
+          {
+            "x": "1987-07-27",
+            "y": 2500.0
+          },
+          {
+            "x": "1987-07-29",
+            "y": 3100.0
+          },
+          {
+            "x": "1987-07-30",
+            "y": 2600.0
+          },
+          {
+            "x": "1987-08-04",
+            "y": 11000.0
+          },
+          {
+            "x": "1987-08-07",
+            "y": 9500.0
+          },
+          {
+            "x": "1987-08-09",
+            "y": 8000.0
+          },
+          {
+            "x": "1987-08-15",
+            "y": 8000.0
+          },
+          {
+            "x": "1987-08-16",
+            "y": 7500.0
+          },
+          {
+            "x": "1987-08-17",
+            "y": 7000.0
+          },
+          {
+            "x": "1987-08-19",
+            "y": 9500.0
+          },
+          {
+            "x": "1987-08-21",
+            "y": 6800.0
+          },
+          {
+            "x": "1987-08-22",
+            "y": 6400.0
+          },
+          {
+            "x": "1987-08-24",
+            "y": 11500.0
+          },
+          {
+            "x": "1987-08-25",
+            "y": 10000.0
+          },
+          {
+            "x": "1987-08-29",
+            "y": 6100.0
+          },
+          {
+            "x": "1987-08-31",
+            "y": 8800.0
+          },
+          {
+            "x": "1987-09-04",
+            "y": 6200.0
+          },
+          {
+            "x": "1987-09-05",
+            "y": 3200.0
+          },
+          {
+            "x": "1987-09-08",
+            "y": 2800.0
+          },
+          {
+            "x": "1987-09-09",
+            "y": 4200.0
+          },
+          {
+            "x": "1987-09-10",
+            "y": 4100.0
+          },
+          {
+            "x": "1987-09-16",
+            "y": 2500.0
+          },
+          {
+            "x": "1987-09-17",
+            "y": 4000.0
+          },
+          {
+            "x": "1987-09-19",
+            "y": 3200.0
+          },
+          {
+            "x": "1987-09-23",
+            "y": 2600.0
+          },
+          {
+            "x": "1987-09-24",
+            "y": 2600.0
+          },
+          {
+            "x": "1987-09-28",
+            "y": 6500.0
+          },
+          {
+            "x": "1987-09-30",
+            "y": 12000.0
+          }
+        ]
+      },
+      "mark": {
+        "type": "line",
+        "tooltip": true
+      },
+      "encoding": {
+        "x": {
+          "field": "x",
+          "type": "nominal",
+          "title": "HIRE_DATE"
+        },
+        "y": {
+          "field": "y",
+          "type": "quantitative",
+          "title": "SALARY"
+        },
+        "tooltip": [
+          {
+            "field": "x",
+            "type": "nominal",
+            "title": "HIRE_DATE"
+          },
+          {
+            "field": "y",
+            "type": "quantitative",
+            "title": "SALARY"
+          }
+        ]
+      }
+    },
+    "chartPath": "/reference-charts/robust-1556-original.svg",
+    "candidates": [],
+    "candidateVisuals": []
+  },
+  {
+    "id": "robust-1556-variant",
+    "status": "executed",
+    "source": "reference-sql",
+    "referenceRisks": [],
+    "executionError": null,
+    "resultColumns": [
+      "employment_start_date",
+      "annual_pay"
+    ],
+    "resultRows": [
+      {
+        "employment_start_date": "1987-06-17",
+        "annual_pay": 24000.0
+      },
+      {
+        "employment_start_date": "1987-06-20",
+        "annual_pay": 9000.0
+      },
+      {
+        "employment_start_date": "1987-06-22",
+        "annual_pay": 4800.0
+      },
+      {
+        "employment_start_date": "1987-06-24",
+        "annual_pay": 4200.0
+      },
+      {
+        "employment_start_date": "1987-06-26",
+        "annual_pay": 9000.0
+      },
+      {
+        "employment_start_date": "1987-06-28",
+        "annual_pay": 7700.0
+      },
+      {
+        "employment_start_date": "1987-06-29",
+        "annual_pay": 7800.0
+      },
+      {
+        "employment_start_date": "1987-06-30",
+        "annual_pay": 6900.0
+      },
+      {
+        "employment_start_date": "1987-07-01",
+        "annual_pay": 11000.0
+      },
+      {
+        "employment_start_date": "1987-07-02",
+        "annual_pay": 3100.0
+      },
+      {
+        "employment_start_date": "1987-07-03",
+        "annual_pay": 2900.0
+      },
+      {
+        "employment_start_date": "1987-07-04",
+        "annual_pay": 2800.0
+      },
+      {
+        "employment_start_date": "1987-07-08",
+        "annual_pay": 8200.0
+      },
+      {
+        "employment_start_date": "1987-07-10",
+        "annual_pay": 6500.0
+      },
+      {
+        "employment_start_date": "1987-07-14",
+        "annual_pay": 2400.0
+      },
+      {
+        "employment_start_date": "1987-07-15",
+        "annual_pay": 2200.0
+      },
+      {
+        "employment_start_date": "1987-07-18",
+        "annual_pay": 2500.0
+      },
+      {
+        "employment_start_date": "1987-07-20",
+        "annual_pay": 3300.0
+      },
+      {
+        "employment_start_date": "1987-07-24",
+        "annual_pay": 3600.0
+      },
+      {
+        "employment_start_date": "1987-07-25",
+        "annual_pay": 3200.0
+      },
+      {
+        "employment_start_date": "1987-07-27",
+        "annual_pay": 2500.0
+      },
+      {
+        "employment_start_date": "1987-07-29",
+        "annual_pay": 3100.0
+      },
+      {
+        "employment_start_date": "1987-07-30",
+        "annual_pay": 2600.0
+      },
+      {
+        "employment_start_date": "1987-08-04",
+        "annual_pay": 11000.0
+      },
+      {
+        "employment_start_date": "1987-08-07",
+        "annual_pay": 9500.0
+      },
+      {
+        "employment_start_date": "1987-08-09",
+        "annual_pay": 8000.0
+      },
+      {
+        "employment_start_date": "1987-08-15",
+        "annual_pay": 8000.0
+      },
+      {
+        "employment_start_date": "1987-08-16",
+        "annual_pay": 7500.0
+      },
+      {
+        "employment_start_date": "1987-08-17",
+        "annual_pay": 7000.0
+      },
+      {
+        "employment_start_date": "1987-08-19",
+        "annual_pay": 9500.0
+      },
+      {
+        "employment_start_date": "1987-08-21",
+        "annual_pay": 6800.0
+      },
+      {
+        "employment_start_date": "1987-08-22",
+        "annual_pay": 6400.0
+      },
+      {
+        "employment_start_date": "1987-08-24",
+        "annual_pay": 11500.0
+      },
+      {
+        "employment_start_date": "1987-08-25",
+        "annual_pay": 10000.0
+      },
+      {
+        "employment_start_date": "1987-08-29",
+        "annual_pay": 6100.0
+      },
+      {
+        "employment_start_date": "1987-08-31",
+        "annual_pay": 8800.0
+      },
+      {
+        "employment_start_date": "1987-09-04",
+        "annual_pay": 6200.0
+      },
+      {
+        "employment_start_date": "1987-09-05",
+        "annual_pay": 3200.0
+      },
+      {
+        "employment_start_date": "1987-09-08",
+        "annual_pay": 2800.0
+      },
+      {
+        "employment_start_date": "1987-09-09",
+        "annual_pay": 4200.0
+      },
+      {
+        "employment_start_date": "1987-09-10",
+        "annual_pay": 4100.0
+      },
+      {
+        "employment_start_date": "1987-09-16",
+        "annual_pay": 2500.0
+      },
+      {
+        "employment_start_date": "1987-09-17",
+        "annual_pay": 4000.0
+      },
+      {
+        "employment_start_date": "1987-09-19",
+        "annual_pay": 3200.0
+      },
+      {
+        "employment_start_date": "1987-09-23",
+        "annual_pay": 2600.0
+      },
+      {
+        "employment_start_date": "1987-09-24",
+        "annual_pay": 2600.0
+      },
+      {
+        "employment_start_date": "1987-09-28",
+        "annual_pay": 6500.0
+      },
+      {
+        "employment_start_date": "1987-09-30",
+        "annual_pay": 12000.0
+      }
+    ],
+    "rowCount": 48,
+    "spec": {
+      "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+      "title": {
+        "text": "robust-1556-variant reference",
+        "subtitle": "Dataset executable reference"
+      },
+      "width": 520,
+      "height": 280,
+      "data": {
+        "values": [
+          {
+            "x": "1987-06-17",
+            "y": 24000.0
+          },
+          {
+            "x": "1987-06-20",
+            "y": 9000.0
+          },
+          {
+            "x": "1987-06-22",
+            "y": 4800.0
+          },
+          {
+            "x": "1987-06-24",
+            "y": 4200.0
+          },
+          {
+            "x": "1987-06-26",
+            "y": 9000.0
+          },
+          {
+            "x": "1987-06-28",
+            "y": 7700.0
+          },
+          {
+            "x": "1987-06-29",
+            "y": 7800.0
+          },
+          {
+            "x": "1987-06-30",
+            "y": 6900.0
+          },
+          {
+            "x": "1987-07-01",
+            "y": 11000.0
+          },
+          {
+            "x": "1987-07-02",
+            "y": 3100.0
+          },
+          {
+            "x": "1987-07-03",
+            "y": 2900.0
+          },
+          {
+            "x": "1987-07-04",
+            "y": 2800.0
+          },
+          {
+            "x": "1987-07-08",
+            "y": 8200.0
+          },
+          {
+            "x": "1987-07-10",
+            "y": 6500.0
+          },
+          {
+            "x": "1987-07-14",
+            "y": 2400.0
+          },
+          {
+            "x": "1987-07-15",
+            "y": 2200.0
+          },
+          {
+            "x": "1987-07-18",
+            "y": 2500.0
+          },
+          {
+            "x": "1987-07-20",
+            "y": 3300.0
+          },
+          {
+            "x": "1987-07-24",
+            "y": 3600.0
+          },
+          {
+            "x": "1987-07-25",
+            "y": 3200.0
+          },
+          {
+            "x": "1987-07-27",
+            "y": 2500.0
+          },
+          {
+            "x": "1987-07-29",
+            "y": 3100.0
+          },
+          {
+            "x": "1987-07-30",
+            "y": 2600.0
+          },
+          {
+            "x": "1987-08-04",
+            "y": 11000.0
+          },
+          {
+            "x": "1987-08-07",
+            "y": 9500.0
+          },
+          {
+            "x": "1987-08-09",
+            "y": 8000.0
+          },
+          {
+            "x": "1987-08-15",
+            "y": 8000.0
+          },
+          {
+            "x": "1987-08-16",
+            "y": 7500.0
+          },
+          {
+            "x": "1987-08-17",
+            "y": 7000.0
+          },
+          {
+            "x": "1987-08-19",
+            "y": 9500.0
+          },
+          {
+            "x": "1987-08-21",
+            "y": 6800.0
+          },
+          {
+            "x": "1987-08-22",
+            "y": 6400.0
+          },
+          {
+            "x": "1987-08-24",
+            "y": 11500.0
+          },
+          {
+            "x": "1987-08-25",
+            "y": 10000.0
+          },
+          {
+            "x": "1987-08-29",
+            "y": 6100.0
+          },
+          {
+            "x": "1987-08-31",
+            "y": 8800.0
+          },
+          {
+            "x": "1987-09-04",
+            "y": 6200.0
+          },
+          {
+            "x": "1987-09-05",
+            "y": 3200.0
+          },
+          {
+            "x": "1987-09-08",
+            "y": 2800.0
+          },
+          {
+            "x": "1987-09-09",
+            "y": 4200.0
+          },
+          {
+            "x": "1987-09-10",
+            "y": 4100.0
+          },
+          {
+            "x": "1987-09-16",
+            "y": 2500.0
+          },
+          {
+            "x": "1987-09-17",
+            "y": 4000.0
+          },
+          {
+            "x": "1987-09-19",
+            "y": 3200.0
+          },
+          {
+            "x": "1987-09-23",
+            "y": 2600.0
+          },
+          {
+            "x": "1987-09-24",
+            "y": 2600.0
+          },
+          {
+            "x": "1987-09-28",
+            "y": 6500.0
+          },
+          {
+            "x": "1987-09-30",
+            "y": 12000.0
+          }
+        ]
+      },
+      "mark": {
+        "type": "line",
+        "tooltip": true
+      },
+      "encoding": {
+        "x": {
+          "field": "x",
+          "type": "nominal",
+          "title": "employment_start_date"
+        },
+        "y": {
+          "field": "y",
+          "type": "quantitative",
+          "title": "annual_pay"
+        },
+        "tooltip": [
+          {
+            "field": "x",
+            "type": "nominal",
+            "title": "employment_start_date"
+          },
+          {
+            "field": "y",
+            "type": "quantitative",
+            "title": "annual_pay"
+          }
+        ]
+      }
+    },
+    "chartPath": "/reference-charts/robust-1556-variant.svg",
+    "candidates": [],
+    "candidateVisuals": []
+  },
+  {
+    "id": "nvbench2-test-0",
+    "status": "multiple-valid",
+    "source": "candidate-set",
+    "referenceRisks": [],
+    "executionError": null,
+    "resultColumns": [],
+    "resultRows": [],
+    "rowCount": 0,
+    "spec": null,
+    "chartPath": null,
+    "candidates": [
+      {
+        "mark": "boxplot",
+        "encoding": {
+          "y": {
+            "field": "amount_paid_in_full_yn"
+          },
+          "x": {
+            "field": "customer_id"
+          }
+        }
+      },
+      {
+        "mark": "boxplot",
+        "encoding": {
+          "y": {
+            "field": "amount_paid_in_full_yn"
+          },
+          "x": {
+            "field": "booking_id"
+          }
+        }
+      },
+      {
+        "mark": "boxplot",
+        "encoding": {
+          "y": {
+            "field": "amount_paid_in_full_yn"
+          },
+          "x": {
+            "field": "payment_id"
+          }
+        }
+      },
+      {
+        "mark": "boxplot",
+        "encoding": {
+          "y": {
+            "field": "amount_paid_in_full_yn"
+          },
+          "x": {
+            "field": "payment_type_code"
+          }
+        }
+      }
+    ],
+    "candidateVisuals": [
+      {
+        "id": "nvbench2-test-0--candidate-1",
+        "label": "候选 A",
+        "mark": "boxplot",
+        "encoding": {
+          "y": {
+            "field": "amount_paid_in_full_yn"
+          },
+          "x": {
+            "field": "customer_id"
+          }
+        },
+        "transform": [],
+        "spec": {
+          "mark": "boxplot",
+          "encoding": {
+            "y": {
+              "field": "amount_paid_in_full_yn",
+              "type": "quantitative"
+            },
+            "x": {
+              "field": "customer_id",
+              "type": "quantitative"
+            }
+          },
+          "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+          "title": {
+            "text": "Candidate 1",
+            "subtitle": "One valid interpretation recorded by the dataset"
+          },
+          "width": 320,
+          "height": 220,
+          "data": {
+            "name": "source"
+          }
+        },
+        "chartPath": "/reference-charts/nvbench2-test-0--candidate-1.svg"
+      },
+      {
+        "id": "nvbench2-test-0--candidate-2",
+        "label": "候选 B",
+        "mark": "boxplot",
+        "encoding": {
+          "y": {
+            "field": "amount_paid_in_full_yn"
+          },
+          "x": {
+            "field": "booking_id"
+          }
+        },
+        "transform": [],
+        "spec": {
+          "mark": "boxplot",
+          "encoding": {
+            "y": {
+              "field": "amount_paid_in_full_yn",
+              "type": "quantitative"
+            },
+            "x": {
+              "field": "booking_id",
+              "type": "quantitative"
+            }
+          },
+          "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+          "title": {
+            "text": "Candidate 2",
+            "subtitle": "One valid interpretation recorded by the dataset"
+          },
+          "width": 320,
+          "height": 220,
+          "data": {
+            "name": "source"
+          }
+        },
+        "chartPath": "/reference-charts/nvbench2-test-0--candidate-2.svg"
+      },
+      {
+        "id": "nvbench2-test-0--candidate-3",
+        "label": "候选 C",
+        "mark": "boxplot",
+        "encoding": {
+          "y": {
+            "field": "amount_paid_in_full_yn"
+          },
+          "x": {
+            "field": "payment_id"
+          }
+        },
+        "transform": [],
+        "spec": {
+          "mark": "boxplot",
+          "encoding": {
+            "y": {
+              "field": "amount_paid_in_full_yn",
+              "type": "quantitative"
+            },
+            "x": {
+              "field": "payment_id",
+              "type": "quantitative"
+            }
+          },
+          "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+          "title": {
+            "text": "Candidate 3",
+            "subtitle": "One valid interpretation recorded by the dataset"
+          },
+          "width": 320,
+          "height": 220,
+          "data": {
+            "name": "source"
+          }
+        },
+        "chartPath": "/reference-charts/nvbench2-test-0--candidate-3.svg"
+      },
+      {
+        "id": "nvbench2-test-0--candidate-4",
+        "label": "候选 D",
+        "mark": "boxplot",
+        "encoding": {
+          "y": {
+            "field": "amount_paid_in_full_yn"
+          },
+          "x": {
+            "field": "payment_type_code"
+          }
+        },
+        "transform": [],
+        "spec": {
+          "mark": "boxplot",
+          "encoding": {
+            "y": {
+              "field": "amount_paid_in_full_yn",
+              "type": "quantitative"
+            },
+            "x": {
+              "field": "payment_type_code",
+              "type": "nominal"
+            }
+          },
+          "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+          "title": {
+            "text": "Candidate 4",
+            "subtitle": "One valid interpretation recorded by the dataset"
+          },
+          "width": 320,
+          "height": 220,
+          "data": {
+            "name": "source"
+          }
+        },
+        "chartPath": "/reference-charts/nvbench2-test-0--candidate-4.svg"
+      }
+    ]
+  },
+  {
+    "id": "nvbench2-test-608",
+    "status": "multiple-valid",
+    "source": "candidate-set",
+    "referenceRisks": [
+      "年份字段在数据转换阶段已被污染为微秒时间戳；执行结果不能直接归因于模型。"
+    ],
+    "executionError": null,
+    "resultColumns": [],
+    "resultRows": [],
+    "rowCount": 0,
+    "spec": null,
+    "chartPath": null,
+    "candidates": [
+      {
+        "mark": "line",
+        "encoding": {
+          "x": {
+            "field": "year"
+          },
+          "y": {
+            "aggregate": "count"
+          }
+        }
+      },
+      {
+        "mark": "line",
+        "encoding": {
+          "x": {
+            "field": "year"
+          },
+          "y": {
+            "field": "campusfee",
+            "aggregate": "sum"
+          }
+        }
+      },
+      {
+        "mark": "line",
+        "encoding": {
+          "x": {
+            "field": "year"
+          },
+          "y": {
+            "field": "campusfee",
+            "aggregate": "mean"
+          }
+        }
+      },
+      {
+        "mark": "line",
+        "encoding": {
+          "x": {
+            "field": "year"
+          },
+          "y": {
+            "field": "campus",
+            "aggregate": "mean"
+          }
+        }
+      },
+      {
+        "mark": "line",
+        "encoding": {
+          "x": {
+            "field": "year"
+          },
+          "y": {
+            "field": "campus",
+            "aggregate": "sum"
+          }
+        }
+      }
+    ],
+    "candidateVisuals": [
+      {
+        "id": "nvbench2-test-608--candidate-1",
+        "label": "候选 A",
+        "mark": "line",
+        "encoding": {
+          "x": {
+            "field": "year"
+          },
+          "y": {
+            "aggregate": "count"
+          }
+        },
+        "transform": [],
+        "spec": {
+          "mark": "line",
+          "encoding": {
+            "x": {
+              "field": "year",
+              "type": "temporal"
+            },
+            "y": {
+              "aggregate": "count",
+              "type": "quantitative"
+            }
+          },
+          "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+          "title": {
+            "text": "Candidate 1",
+            "subtitle": "One valid interpretation recorded by the dataset"
+          },
+          "width": 320,
+          "height": 220,
+          "data": {
+            "name": "source"
+          }
+        },
+        "chartPath": "/reference-charts/nvbench2-test-608--candidate-1.svg"
+      },
+      {
+        "id": "nvbench2-test-608--candidate-2",
+        "label": "候选 B",
+        "mark": "line",
+        "encoding": {
+          "x": {
+            "field": "year"
+          },
+          "y": {
+            "field": "campusfee",
+            "aggregate": "sum"
+          }
+        },
+        "transform": [],
+        "spec": {
+          "mark": "line",
+          "encoding": {
+            "x": {
+              "field": "year",
+              "type": "temporal"
+            },
+            "y": {
+              "field": "campusfee",
+              "aggregate": "sum",
+              "type": "quantitative"
+            }
+          },
+          "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+          "title": {
+            "text": "Candidate 2",
+            "subtitle": "One valid interpretation recorded by the dataset"
+          },
+          "width": 320,
+          "height": 220,
+          "data": {
+            "name": "source"
+          }
+        },
+        "chartPath": "/reference-charts/nvbench2-test-608--candidate-2.svg"
+      },
+      {
+        "id": "nvbench2-test-608--candidate-3",
+        "label": "候选 C",
+        "mark": "line",
+        "encoding": {
+          "x": {
+            "field": "year"
+          },
+          "y": {
+            "field": "campusfee",
+            "aggregate": "mean"
+          }
+        },
+        "transform": [],
+        "spec": {
+          "mark": "line",
+          "encoding": {
+            "x": {
+              "field": "year",
+              "type": "temporal"
+            },
+            "y": {
+              "field": "campusfee",
+              "aggregate": "mean",
+              "type": "quantitative",
+              "stack": null
+            }
+          },
+          "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+          "title": {
+            "text": "Candidate 3",
+            "subtitle": "One valid interpretation recorded by the dataset"
+          },
+          "width": 320,
+          "height": 220,
+          "data": {
+            "name": "source"
+          }
+        },
+        "chartPath": "/reference-charts/nvbench2-test-608--candidate-3.svg"
+      },
+      {
+        "id": "nvbench2-test-608--candidate-4",
+        "label": "候选 D",
+        "mark": "line",
+        "encoding": {
+          "x": {
+            "field": "year"
+          },
+          "y": {
+            "field": "campus",
+            "aggregate": "mean"
+          }
+        },
+        "transform": [],
+        "spec": {
+          "mark": "line",
+          "encoding": {
+            "x": {
+              "field": "year",
+              "type": "temporal"
+            },
+            "y": {
+              "field": "campus",
+              "aggregate": "mean",
+              "type": "quantitative",
+              "stack": null
+            }
+          },
+          "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+          "title": {
+            "text": "Candidate 4",
+            "subtitle": "One valid interpretation recorded by the dataset"
+          },
+          "width": 320,
+          "height": 220,
+          "data": {
+            "name": "source"
+          }
+        },
+        "chartPath": "/reference-charts/nvbench2-test-608--candidate-4.svg"
+      },
+      {
+        "id": "nvbench2-test-608--candidate-5",
+        "label": "候选 E",
+        "mark": "line",
+        "encoding": {
+          "x": {
+            "field": "year"
+          },
+          "y": {
+            "field": "campus",
+            "aggregate": "sum"
+          }
+        },
+        "transform": [],
+        "spec": {
+          "mark": "line",
+          "encoding": {
+            "x": {
+              "field": "year",
+              "type": "temporal"
+            },
+            "y": {
+              "field": "campus",
+              "aggregate": "sum",
+              "type": "quantitative"
+            }
+          },
+          "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+          "title": {
+            "text": "Candidate 5",
+            "subtitle": "One valid interpretation recorded by the dataset"
+          },
+          "width": 320,
+          "height": 220,
+          "data": {
+            "name": "source"
+          }
+        },
+        "chartPath": "/reference-charts/nvbench2-test-608--candidate-5.svg"
+      }
+    ]
+  },
+  {
+    "id": "nvbench2-test-647",
+    "status": "multiple-valid",
+    "source": "candidate-set",
+    "referenceRisks": [],
+    "executionError": null,
+    "resultColumns": [],
+    "resultRows": [],
+    "rowCount": 0,
+    "spec": null,
+    "chartPath": null,
+    "candidates": [
+      {
+        "mark": "bar",
+        "encoding": {
+          "color": {
+            "field": "birth_country"
+          },
+          "y": {
+            "field": "birth_day",
+            "aggregate": "mean"
+          },
+          "x": {
+            "field": "height",
+            "bin": {
+              "maxbins": 10
+            }
+          }
+        },
+        "transform": [
+          {
+            "filter": {
+              "field": "birth_country",
+              "oneOf": [
+                "Philippines",
+                "Guam",
+                "Taiwan"
+              ]
+            }
+          },
+          {
+            "filter": {
+              "field": "birth_day",
+              "gte": 17.0
+            }
+          }
+        ]
+      },
+      {
+        "mark": "line",
+        "encoding": {
+          "color": {
+            "field": "birth_country"
+          },
+          "y": {
+            "field": "birth_day",
+            "aggregate": "mean"
+          },
+          "x": {
+            "field": "height",
+            "bin": {
+              "maxbins": 10
+            }
+          }
+        },
+        "transform": [
+          {
+            "filter": {
+              "field": "birth_country",
+              "oneOf": [
+                "Philippines",
+                "Guam",
+                "Taiwan"
+              ]
+            }
+          },
+          {
+            "filter": {
+              "field": "birth_day",
+              "gte": 17.0
+            }
+          }
+        ]
+      },
+      {
+        "mark": "point",
+        "encoding": {
+          "color": {
+            "field": "birth_country"
+          },
+          "size": {
+            "field": "birth_day",
+            "aggregate": "mean"
+          },
+          "y": {
+            "field": "height"
+          },
+          "x": {
+            "field": "death_day"
+          }
+        },
+        "transform": [
+          {
+            "filter": {
+              "field": "birth_country",
+              "oneOf": [
+                "Philippines",
+                "Guam",
+                "Taiwan"
+              ]
+            }
+          },
+          {
+            "filter": {
+              "field": "birth_day",
+              "gte": 17.0
+            }
+          }
+        ]
+      },
+      {
+        "mark": "point",
+        "encoding": {
+          "color": {
+            "field": "birth_country"
+          },
+          "size": {
+            "field": "birth_day",
+            "aggregate": "mean"
+          },
+          "y": {
+            "field": "height"
+          },
+          "x": {
+            "field": "weight"
+          }
+        },
+        "transform": [
+          {
+            "filter": {
+              "field": "birth_country",
+              "oneOf": [
+                "Philippines",
+                "Guam",
+                "Taiwan"
+              ]
+            }
+          },
+          {
+            "filter": {
+              "field": "birth_day",
+              "gte": 17.0
+            }
+          }
+        ]
+      }
+    ],
+    "candidateVisuals": [
+      {
+        "id": "nvbench2-test-647--candidate-1",
+        "label": "候选 A",
+        "mark": "bar",
+        "encoding": {
+          "color": {
+            "field": "birth_country"
+          },
+          "y": {
+            "field": "birth_day",
+            "aggregate": "mean"
+          },
+          "x": {
+            "field": "height",
+            "bin": {
+              "maxbins": 10
+            }
+          }
+        },
+        "transform": [
+          {
+            "filter": {
+              "field": "birth_country",
+              "oneOf": [
+                "Philippines",
+                "Guam",
+                "Taiwan"
+              ]
+            }
+          },
+          {
+            "filter": {
+              "field": "birth_day",
+              "gte": 17.0
+            }
+          }
+        ],
+        "spec": {
+          "mark": "bar",
+          "encoding": {
+            "color": {
+              "field": "birth_country",
+              "type": "nominal"
+            },
+            "y": {
+              "field": "birth_day",
+              "aggregate": "mean",
+              "type": "quantitative",
+              "stack": null
+            },
+            "x": {
+              "field": "height",
+              "bin": {
+                "maxbins": 10
+              },
+              "type": "quantitative"
+            }
+          },
+          "transform": [
+            {
+              "filter": {
+                "field": "birth_country",
+                "oneOf": [
+                  "Philippines",
+                  "Guam",
+                  "Taiwan"
+                ]
+              }
+            },
+            {
+              "filter": {
+                "field": "birth_day",
+                "gte": 17.0
+              }
+            }
+          ],
+          "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+          "title": {
+            "text": "Candidate 1",
+            "subtitle": "One valid interpretation recorded by the dataset"
+          },
+          "width": 320,
+          "height": 220,
+          "data": {
+            "name": "source"
+          }
+        },
+        "chartPath": "/reference-charts/nvbench2-test-647--candidate-1.svg"
+      },
+      {
+        "id": "nvbench2-test-647--candidate-2",
+        "label": "候选 B",
+        "mark": "line",
+        "encoding": {
+          "color": {
+            "field": "birth_country"
+          },
+          "y": {
+            "field": "birth_day",
+            "aggregate": "mean"
+          },
+          "x": {
+            "field": "height",
+            "bin": {
+              "maxbins": 10
+            }
+          }
+        },
+        "transform": [
+          {
+            "filter": {
+              "field": "birth_country",
+              "oneOf": [
+                "Philippines",
+                "Guam",
+                "Taiwan"
+              ]
+            }
+          },
+          {
+            "filter": {
+              "field": "birth_day",
+              "gte": 17.0
+            }
+          }
+        ],
+        "spec": {
+          "mark": "line",
+          "encoding": {
+            "color": {
+              "field": "birth_country",
+              "type": "nominal"
+            },
+            "y": {
+              "field": "birth_day",
+              "aggregate": "mean",
+              "type": "quantitative",
+              "stack": null
+            },
+            "x": {
+              "field": "height",
+              "bin": {
+                "maxbins": 10
+              },
+              "type": "quantitative"
+            }
+          },
+          "transform": [
+            {
+              "filter": {
+                "field": "birth_country",
+                "oneOf": [
+                  "Philippines",
+                  "Guam",
+                  "Taiwan"
+                ]
+              }
+            },
+            {
+              "filter": {
+                "field": "birth_day",
+                "gte": 17.0
+              }
+            }
+          ],
+          "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+          "title": {
+            "text": "Candidate 2",
+            "subtitle": "One valid interpretation recorded by the dataset"
+          },
+          "width": 320,
+          "height": 220,
+          "data": {
+            "name": "source"
+          }
+        },
+        "chartPath": "/reference-charts/nvbench2-test-647--candidate-2.svg"
+      },
+      {
+        "id": "nvbench2-test-647--candidate-3",
+        "label": "候选 C",
+        "mark": "point",
+        "encoding": {
+          "color": {
+            "field": "birth_country"
+          },
+          "size": {
+            "field": "birth_day",
+            "aggregate": "mean"
+          },
+          "y": {
+            "field": "height"
+          },
+          "x": {
+            "field": "death_day"
+          }
+        },
+        "transform": [
+          {
+            "filter": {
+              "field": "birth_country",
+              "oneOf": [
+                "Philippines",
+                "Guam",
+                "Taiwan"
+              ]
+            }
+          },
+          {
+            "filter": {
+              "field": "birth_day",
+              "gte": 17.0
+            }
+          }
+        ],
+        "spec": {
+          "mark": "point",
+          "encoding": {
+            "color": {
+              "field": "birth_country",
+              "type": "nominal"
+            },
+            "size": {
+              "field": "birth_day",
+              "aggregate": "mean",
+              "type": "quantitative",
+              "stack": null
+            },
+            "y": {
+              "field": "height",
+              "type": "quantitative"
+            },
+            "x": {
+              "field": "death_day",
+              "type": "quantitative"
+            }
+          },
+          "transform": [
+            {
+              "filter": {
+                "field": "birth_country",
+                "oneOf": [
+                  "Philippines",
+                  "Guam",
+                  "Taiwan"
+                ]
+              }
+            },
+            {
+              "filter": {
+                "field": "birth_day",
+                "gte": 17.0
+              }
+            }
+          ],
+          "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+          "title": {
+            "text": "Candidate 3",
+            "subtitle": "One valid interpretation recorded by the dataset"
+          },
+          "width": 320,
+          "height": 220,
+          "data": {
+            "name": "source"
+          }
+        },
+        "chartPath": "/reference-charts/nvbench2-test-647--candidate-3.svg"
+      },
+      {
+        "id": "nvbench2-test-647--candidate-4",
+        "label": "候选 D",
+        "mark": "point",
+        "encoding": {
+          "color": {
+            "field": "birth_country"
+          },
+          "size": {
+            "field": "birth_day",
+            "aggregate": "mean"
+          },
+          "y": {
+            "field": "height"
+          },
+          "x": {
+            "field": "weight"
+          }
+        },
+        "transform": [
+          {
+            "filter": {
+              "field": "birth_country",
+              "oneOf": [
+                "Philippines",
+                "Guam",
+                "Taiwan"
+              ]
+            }
+          },
+          {
+            "filter": {
+              "field": "birth_day",
+              "gte": 17.0
+            }
+          }
+        ],
+        "spec": {
+          "mark": "point",
+          "encoding": {
+            "color": {
+              "field": "birth_country",
+              "type": "nominal"
+            },
+            "size": {
+              "field": "birth_day",
+              "aggregate": "mean",
+              "type": "quantitative",
+              "stack": null
+            },
+            "y": {
+              "field": "height",
+              "type": "quantitative"
+            },
+            "x": {
+              "field": "weight",
+              "type": "quantitative"
+            }
+          },
+          "transform": [
+            {
+              "filter": {
+                "field": "birth_country",
+                "oneOf": [
+                  "Philippines",
+                  "Guam",
+                  "Taiwan"
+                ]
+              }
+            },
+            {
+              "filter": {
+                "field": "birth_day",
+                "gte": 17.0
+              }
+            }
+          ],
+          "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+          "title": {
+            "text": "Candidate 4",
+            "subtitle": "One valid interpretation recorded by the dataset"
+          },
+          "width": 320,
+          "height": 220,
+          "data": {
+            "name": "source"
+          }
+        },
+        "chartPath": "/reference-charts/nvbench2-test-647--candidate-4.svg"
+      }
+    ]
+  },
+  {
+    "id": "nvbench2-test-590",
+    "status": "multiple-valid",
+    "source": "candidate-set",
+    "referenceRisks": [],
+    "executionError": null,
+    "resultColumns": [],
+    "resultRows": [],
+    "rowCount": 0,
+    "spec": null,
+    "chartPath": null,
+    "candidates": [
+      {
+        "mark": "bar",
+        "encoding": {
+          "color": {
+            "field": "event_id"
+          },
+          "x": {
+            "field": "venue"
+          },
+          "y": {
+            "field": "event_attendance"
+          }
+        }
+      },
+      {
+        "mark": "bar",
+        "encoding": {
+          "x": {
+            "field": "event_id"
+          },
+          "color": {
+            "field": "venue"
+          },
+          "y": {
+            "field": "event_attendance"
+          }
+        }
+      },
+      {
+        "mark": "line",
+        "encoding": {
+          "color": {
+            "field": "event_id"
+          },
+          "x": {
+            "field": "venue"
+          },
+          "y": {
+            "field": "event_attendance"
+          }
+        }
+      },
+      {
+        "mark": "line",
+        "encoding": {
+          "x": {
+            "field": "event_id"
+          },
+          "color": {
+            "field": "venue"
+          },
+          "y": {
+            "field": "event_attendance"
+          }
+        }
+      }
+    ],
+    "candidateVisuals": [
+      {
+        "id": "nvbench2-test-590--candidate-1",
+        "label": "候选 A",
+        "mark": "bar",
+        "encoding": {
+          "color": {
+            "field": "event_id"
+          },
+          "x": {
+            "field": "venue"
+          },
+          "y": {
+            "field": "event_attendance"
+          }
+        },
+        "transform": [],
+        "spec": {
+          "mark": "bar",
+          "encoding": {
+            "color": {
+              "field": "event_id",
+              "type": "quantitative"
+            },
+            "x": {
+              "field": "venue",
+              "type": "nominal"
+            },
+            "y": {
+              "field": "event_attendance",
+              "type": "quantitative"
+            }
+          },
+          "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+          "title": {
+            "text": "Candidate 1",
+            "subtitle": "One valid interpretation recorded by the dataset"
+          },
+          "width": 320,
+          "height": 220,
+          "data": {
+            "name": "source"
+          }
+        },
+        "chartPath": "/reference-charts/nvbench2-test-590--candidate-1.svg"
+      },
+      {
+        "id": "nvbench2-test-590--candidate-2",
+        "label": "候选 B",
+        "mark": "bar",
+        "encoding": {
+          "x": {
+            "field": "event_id"
+          },
+          "color": {
+            "field": "venue"
+          },
+          "y": {
+            "field": "event_attendance"
+          }
+        },
+        "transform": [],
+        "spec": {
+          "mark": "bar",
+          "encoding": {
+            "x": {
+              "field": "event_id",
+              "type": "quantitative"
+            },
+            "color": {
+              "field": "venue",
+              "type": "nominal"
+            },
+            "y": {
+              "field": "event_attendance",
+              "type": "quantitative"
+            }
+          },
+          "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+          "title": {
+            "text": "Candidate 2",
+            "subtitle": "One valid interpretation recorded by the dataset"
+          },
+          "width": 320,
+          "height": 220,
+          "data": {
+            "name": "source"
+          }
+        },
+        "chartPath": "/reference-charts/nvbench2-test-590--candidate-2.svg"
+      },
+      {
+        "id": "nvbench2-test-590--candidate-3",
+        "label": "候选 C",
+        "mark": "line",
+        "encoding": {
+          "color": {
+            "field": "event_id"
+          },
+          "x": {
+            "field": "venue"
+          },
+          "y": {
+            "field": "event_attendance"
+          }
+        },
+        "transform": [],
+        "spec": {
+          "mark": "line",
+          "encoding": {
+            "color": {
+              "field": "event_id",
+              "type": "quantitative"
+            },
+            "x": {
+              "field": "venue",
+              "type": "nominal"
+            },
+            "y": {
+              "field": "event_attendance",
+              "type": "quantitative"
+            }
+          },
+          "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+          "title": {
+            "text": "Candidate 3",
+            "subtitle": "One valid interpretation recorded by the dataset"
+          },
+          "width": 320,
+          "height": 220,
+          "data": {
+            "name": "source"
+          }
+        },
+        "chartPath": "/reference-charts/nvbench2-test-590--candidate-3.svg"
+      },
+      {
+        "id": "nvbench2-test-590--candidate-4",
+        "label": "候选 D",
+        "mark": "line",
+        "encoding": {
+          "x": {
+            "field": "event_id"
+          },
+          "color": {
+            "field": "venue"
+          },
+          "y": {
+            "field": "event_attendance"
+          }
+        },
+        "transform": [],
+        "spec": {
+          "mark": "line",
+          "encoding": {
+            "x": {
+              "field": "event_id",
+              "type": "quantitative"
+            },
+            "color": {
+              "field": "venue",
+              "type": "nominal"
+            },
+            "y": {
+              "field": "event_attendance",
+              "type": "quantitative"
+            }
+          },
+          "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+          "title": {
+            "text": "Candidate 4",
+            "subtitle": "One valid interpretation recorded by the dataset"
+          },
+          "width": 320,
+          "height": 220,
+          "data": {
+            "name": "source"
+          }
+        },
+        "chartPath": "/reference-charts/nvbench2-test-590--candidate-4.svg"
+      }
+    ]
+  },
+  {
+    "id": "text2vis-70",
+    "status": "answer-only",
+    "source": "expected-answer",
+    "referenceRisks": [],
+    "executionError": null,
+    "resultColumns": [],
+    "resultRows": [],
+    "rowCount": 0,
+    "spec": null,
+    "chartPath": null,
+    "candidates": [],
+    "candidateVisuals": []
+  },
+  {
+    "id": "text2vis-161",
+    "status": "answer-only",
+    "source": "expected-answer",
+    "referenceRisks": [],
+    "executionError": null,
+    "resultColumns": [],
+    "resultRows": [],
+    "rowCount": 0,
+    "spec": null,
+    "chartPath": null,
+    "candidates": [],
+    "candidateVisuals": []
+  },
+  {
+    "id": "text2vis-199",
+    "status": "answer-only",
+    "source": "expected-answer",
+    "referenceRisks": [],
+    "executionError": null,
+    "resultColumns": [],
+    "resultRows": [],
+    "rowCount": 0,
+    "spec": null,
+    "chartPath": null,
+    "candidates": [],
+    "candidateVisuals": []
+  },
+  {
+    "id": "text2vis-60",
+    "status": "answer-only",
+    "source": "expected-answer",
+    "referenceRisks": [],
+    "executionError": null,
+    "resultColumns": [],
+    "resultRows": [],
+    "rowCount": 0,
+    "spec": null,
+    "chartPath": null,
+    "candidates": [],
+    "candidateVisuals": []
+  },
+  {
+    "id": "self-cn-02",
+    "status": "constraints-only",
+    "source": "constraints",
+    "referenceRisks": [
+      "当前每张订单只有一行，错误的 mean(revenue) 可能与正确客单价得到相同数值，反例强度不足。"
+    ],
+    "executionError": null,
+    "resultColumns": [],
+    "resultRows": [],
+    "rowCount": 0,
+    "spec": null,
+    "chartPath": null,
+    "candidates": [],
+    "candidateVisuals": []
+  },
+  {
+    "id": "self-cn-04",
+    "status": "constraints-only",
+    "source": "constraints",
+    "referenceRisks": [],
+    "executionError": null,
+    "resultColumns": [],
+    "resultRows": [],
+    "rowCount": 0,
+    "spec": null,
+    "chartPath": null,
+    "candidates": [],
+    "candidateVisuals": []
+  }
+]

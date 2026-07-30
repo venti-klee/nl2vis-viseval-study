@@ -1,0 +1,147 @@
+{
+  "method": {
+    "official_functions_reused_without_modification": [
+      "viseval.check.chart_check.chart_check",
+      "viseval.check.data_check.data_check"
+    ],
+    "replaced_stage": "official SVG deconstruction",
+    "replacement": "Vega runtime role=mark datum extraction",
+    "order_check": "Vega-specific v2 adapter using visible mark screen order; official order_check cannot run without SVG-deconstructed scales",
+    "warning": "chart and data reuse official checks; order is an adapter implementation and must be reported separately"
+  },
+  "totals": {
+    "total": 2524,
+    "applicable": 1705,
+    "chart_type_pass": 1701,
+    "data_pass": 1195,
+    "chart_and_data_pass": 1195,
+    "order_pass": 1176,
+    "legality_pass": 907,
+    "adapter_errors": 0,
+    "benchmark_risks": 10
+  },
+  "adapter_error_counts": {},
+  "by_table_stratum": {
+    "multiple_table": {
+      "total": 936,
+      "applicable": 215,
+      "chart_type_pass": 215,
+      "data_pass": 16,
+      "chart_and_data_pass": 16,
+      "order_pass": 112,
+      "legality_pass": 12
+    },
+    "single_table": {
+      "total": 1588,
+      "applicable": 1490,
+      "chart_type_pass": 1486,
+      "data_pass": 1179,
+      "chart_and_data_pass": 1179,
+      "order_pass": 1064,
+      "legality_pass": 895
+    }
+  },
+  "by_chart_type": {
+    "Bar": {
+      "total": 1607,
+      "applicable": 1124,
+      "chart_type_pass": 1124,
+      "data_pass": 791,
+      "chart_and_data_pass": 791,
+      "order_pass": 646,
+      "legality_pass": 519
+    },
+    "Grouping Line": {
+      "total": 25,
+      "applicable": 19,
+      "chart_type_pass": 19,
+      "data_pass": 4,
+      "chart_and_data_pass": 4,
+      "order_pass": 11,
+      "legality_pass": 4
+    },
+    "Grouping Scatter": {
+      "total": 58,
+      "applicable": 49,
+      "chart_type_pass": 46,
+      "data_pass": 34,
+      "chart_and_data_pass": 34,
+      "order_pass": 49,
+      "legality_pass": 34
+    },
+    "Line": {
+      "total": 123,
+      "applicable": 82,
+      "chart_type_pass": 82,
+      "data_pass": 38,
+      "chart_and_data_pass": 38,
+      "order_pass": 51,
+      "legality_pass": 30
+    },
+    "Pie": {
+      "total": 561,
+      "applicable": 324,
+      "chart_type_pass": 324,
+      "data_pass": 259,
+      "chart_and_data_pass": 259,
+      "order_pass": 324,
+      "legality_pass": 259
+    },
+    "Scatter": {
+      "total": 80,
+      "applicable": 56,
+      "chart_type_pass": 56,
+      "data_pass": 49,
+      "chart_and_data_pass": 49,
+      "order_pass": 56,
+      "legality_pass": 49
+    },
+    "Stacked Bar": {
+      "total": 70,
+      "applicable": 51,
+      "chart_type_pass": 50,
+      "data_pass": 20,
+      "chart_and_data_pass": 20,
+      "order_pass": 39,
+      "legality_pass": 12
+    }
+  },
+  "by_hardness": {
+    "Easy": {
+      "total": 622,
+      "applicable": 589,
+      "chart_type_pass": 589,
+      "data_pass": 504,
+      "chart_and_data_pass": 504,
+      "order_pass": 534,
+      "legality_pass": 474
+    },
+    "Extra Hard": {
+      "total": 237,
+      "applicable": 60,
+      "chart_type_pass": 60,
+      "data_pass": 7,
+      "chart_and_data_pass": 7,
+      "order_pass": 32,
+      "legality_pass": 5
+    },
+    "Hard": {
+      "total": 535,
+      "applicable": 219,
+      "chart_type_pass": 218,
+      "data_pass": 94,
+      "chart_and_data_pass": 94,
+      "order_pass": 94,
+      "legality_pass": 58
+    },
+    "Medium": {
+      "total": 1130,
+      "applicable": 837,
+      "chart_type_pass": 834,
+      "data_pass": 590,
+      "chart_and_data_pass": 590,
+      "order_pass": 516,
+      "legality_pass": 370
+    }
+  }
+}

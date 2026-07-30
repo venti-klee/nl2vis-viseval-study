@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+node_modules/
+/dist/
+/build/
+.next/
+.wrangler/
+__pycache__/
+*.pyc
+*.log
+*.tmp
+experiment/runs/
+experiment/data/viseval_full/databases/

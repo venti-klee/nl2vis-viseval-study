@@ -1,0 +1,84 @@
+{
+  "experiment": {
+    "dataset": "VisEval official full benchmark",
+    "nl_vis_pairs": 2524,
+    "input_condition": "schema + first 10 rows per referenced table",
+    "model": "deepseek-v4-flash",
+    "repetitions": 1
+  },
+  "output_states": {
+    "refused": 621,
+    "parse_failed": 92,
+    "spec_generated": 1807,
+    "api_failed": 4
+  },
+  "execution": {
+    "specs": 1807,
+    "schema_pass": 1584,
+    "compile_pass": 1740,
+    "render_pass": 1705,
+    "nonempty_pass": 1701,
+    "strict_technical_pass": 1558,
+    "warning_free_technical_pass": 1481,
+    "schema_fail": 223,
+    "warning_cases": 186,
+    "rendered_with_warning_cases": 183,
+    "compile_fail": 67,
+    "render_fail": 35,
+    "nonempty_fail": 4
+  },
+  "semantic_legality": {
+    "legality_pass": 907,
+    "legality_rate_all_2524": 0.35935,
+    "known_benchmark_risk_cases": 10,
+    "legality_pass_excluding_known_risks": 907,
+    "denominator_excluding_known_risks": 2514,
+    "rate_excluding_known_risks": 0.36078,
+    "order_result_states": {
+      "None": 1060,
+      "True": 1176,
+      "False": 288
+    },
+    "method_note": "Official VisEval chart_check and data_check are reused. Order uses a documented Vega visible-mark screen-order adapter."
+  },
+  "silent_error_candidates": {
+    "rendered_nonempty_but_legality_failed": 794,
+    "strict_technical_but_legality_failed": 683,
+    "warning_free_technical_but_legality_failed": 612,
+    "legality_pass": 907
+  },
+  "static_preflight_errors": {
+    "E5_JSON": 96,
+    "E2_COLUMN_HALLUCINATION": 25,
+    "E5_DATA_BINDING": 37
+  },
+  "rates": {
+    "spec_generated_all": 0.715927,
+    "strict_technical_all": 0.617274,
+    "warning_free_technical_all": 0.586767,
+    "rendered_nonempty_all": 0.67393
+  },
+  "cost_and_latency": {
+    "usage": {
+      "prompt_tokens": 4222206,
+      "completion_tokens": 3435446,
+      "total_tokens": 7657652,
+      "prompt_cache_hit_tokens": 1333120,
+      "prompt_cache_miss_tokens": 2889086
+    },
+    "estimated_cost_usd": 1.37013,
+    "latency_seconds": {
+      "count": 2520,
+      "mean": 13.464,
+      "median": 11.3271,
+      "max": 70.5689
+    }
+  },
+  "incident_disclosure": {
+    "duplicate_api_calls": 1499,
+    "malformed_concurrent_append_lines": 1,
+    "final_metric_file_unique_keys": 2524,
+    "retention_rule": "earliest started_at_unix per sample_id/repetition",
+    "duplicate_calls_excluded_from_metrics": true
+  }
+}

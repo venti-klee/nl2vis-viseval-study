@@ -1,0 +1,177 @@
+{
+  "dataset": "VisEval",
+  "source_commit": "e31f904bce65b029d2b5fa0edb3be786a73a5452",
+  "official_scope": {
+    "visualization_objects": 1150,
+    "nl_vis_pairs": 2524,
+    "used_databases": 146,
+    "single_table_pairs": 1588,
+    "multiple_table_pairs": 936
+  },
+  "prompt_token_estimation": {
+    "method": "0.3 token per English character",
+    "source": "https://api-docs.deepseek.com/quick_start/token_usage",
+    "note": "Actual billing uses API-reported token counts."
+  },
+  "deepseek_pricing": {
+    "source": "https://api-docs.deepseek.com/quick_start/pricing",
+    "verified_date": "2026-07-30",
+    "model": "deepseek-v4-flash",
+    "usd_per_million_input_cache_miss": 0.14,
+    "usd_per_million_input_cache_hit": 0.0028,
+    "usd_per_million_output": 0.28,
+    "context_tokens": 1000000
+  },
+  "pilot_completion_token_basis": {
+    "successful_runs": 40,
+    "mean_completion_tokens": 1468
+  },
+  "input_conditions": {
+    "schema_only": {
+      "samples": 2524,
+      "estimated_input_tokens_total": 1753223,
+      "estimated_input_tokens_mean": 695,
+      "p50": 660,
+      "p90": 843,
+      "p95": 910,
+      "p99": 1101,
+      "max": 1743,
+      "over_200k": 0,
+      "over_500k": 0,
+      "over_900k": 0,
+      "over_1m": 0,
+      "predicted_output_tokens_from_pilot_mean": 3705232,
+      "estimated_cost_usd_all_cache_miss": 1.28
+    },
+    "sample_rows": {
+      "samples": 2524,
+      "estimated_input_tokens_total": 3792733,
+      "estimated_input_tokens_mean": 1503,
+      "p50": 1359,
+      "p90": 2210,
+      "p95": 2565,
+      "p99": 3704,
+      "max": 6189,
+      "over_200k": 0,
+      "over_500k": 0,
+      "over_900k": 0,
+      "over_1m": 0,
+      "predicted_output_tokens_from_pilot_mean": 3705232,
+      "estimated_cost_usd_all_cache_miss": 1.57
+    },
+    "full_data": {
+      "samples": 2524,
+      "estimated_input_tokens_total": 357673030,
+      "estimated_input_tokens_mean": 141709,
+      "p50": 1586,
+      "p90": 12324,
+      "p95": 48272,
+      "p99": 953179,
+      "max": 70177985,
+      "over_200k": 70,
+      "over_500k": 54,
+      "over_900k": 44,
+      "over_1m": 17,
+      "predicted_output_tokens_from_pilot_mean": 3705232,
+      "estimated_cost_usd_all_cache_miss": 51.11
+    }
+  },
+  "data_quality_findings": {
+    "query_meta_mismatches": [
+      {
+        "object_id": "2088@x_name@ASC",
+        "nl_query_count": 1,
+        "query_meta_count": 2,
+        "resolution": "retain every NL query and use query_meta at the same index; ignore surplus metadata"
+      }
+    ],
+    "duplicate_query_groups": 6,
+    "duplicate_records": 12,
+    "duplicate_groups_with_conflicting_gold": 4,
+    "conflicting_duplicate_examples": [
+      [
+        {
+          "sample_id": "viseval-611-q0",
+          "object_id": "611",
+          "query": "Find the number of courses offered by Psychology department in each year with a line chart."
+        },
+        {
+          "sample_id": "viseval-612-q0",
+          "object_id": "612",
+          "query": "Find the number of courses offered by Psychology department in each year with a line chart."
+        }
+      ],
+      [
+        {
+          "sample_id": "viseval-611-q1",
+          "object_id": "611",
+          "query": "How many courses are in the Psychology department for each year? Return a line chart."
+        },
+        {
+          "sample_id": "viseval-612-q1",
+          "object_id": "612",
+          "query": "How many courses are in the Psychology department for each year? Return a line chart."
+        }
+      ],
+      [
+        {
+          "sample_id": "viseval-1277-q0",
+          "object_id": "1277",
+          "query": "Find the number of courses for each subject in a pie chart."
+        },
+        {
+          "sample_id": "viseval-1288-q0",
+          "object_id": "1288",
+          "query": "Find the number of courses for each subject in a pie chart."
+        }
+      ],
+      [
+        {
+          "sample_id": "viseval-1277-q1",
+          "object_id": "1277",
+          "query": "How many courses for each subject? Plot a pie chart."
+        },
+        {
+          "sample_id": "viseval-1288-q1",
+          "object_id": "1288",
+          "query": "How many courses for each subject? Plot a pie chart."
+        }
+      ]
+    ],
+    "expected_series_shape_mismatches": [
+      {
+        "sample_id": "viseval-4008-q0",
+        "object_id": "4008",
+        "chart": "line",
+        "x_lengths": [
+          5
+        ],
+        "y_lengths": [
+          5,
+          6
+        ]
+      }
+    ],
+    "known_manual_risks": [
+      "viseval-293 natural language says max wind speed while source SQL orders by max gust speed.",
+      "viseval-4008 has 5 shared x values but one y series contains 6 values."
+    ]
+  },
+  "recommended_design": {
+    "primary_full_benchmark_track": "sample_rows",
+    "reason": [
+      "Covers all 2,524 pairs with a fixed prompt contract.",
+      "Maximum estimated prompt is below 6,200 tokens.",
+      "Estimated total API cost is low enough for a complete run."
+    ],
+    "official_system_track": "Give the evaluated NL2VIS system access to the complete referenced CSV files, as the official VisEval Agent interface supplies table paths.",
+    "direct_llm_ablation_track": "Run schema_only vs sample_rows vs full_data only as a separately reported input-access experiment; do not merge denominators.",
+    "full_data_warning": "17 prompts exceed the 1M context estimate, and the all-cache-miss estimated cost is above $50 because of a heavy table-size tail.",
+    "reporting": [
+      "Report single-table and multiple-table results separately.",
+      "Report chart type and hardness strata.",
+      "Separate execution validity, semantic legality, readability, and silent-error rates.",
+      "Exclude or sensitivity-analyze known gold conflicts instead of silently treating them as correct."
+    ]
+  }
+}

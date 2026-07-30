@@ -1,0 +1,161 @@
+{
+  "denominator": 2524,
+  "totals": {
+    "specs": 1807,
+    "schema_pass": 1584,
+    "compile_pass": 1740,
+    "render_pass": 1705,
+    "nonempty_pass": 1701,
+    "strict_technical_pass": 1558,
+    "warning_free_technical_pass": 1481,
+    "schema_fail": 223,
+    "warning_cases": 186,
+    "rendered_with_warning_cases": 183,
+    "compile_fail": 67,
+    "render_fail": 35,
+    "nonempty_fail": 4
+  },
+  "definitions": {
+    "strict_technical_pass": "schema=true AND compile=true AND render=true AND nonempty=true",
+    "warning_free_technical_pass": "strict_technical_pass AND no captured compiler/runtime warning",
+    "rendered_with_warning_cases": "render=true but compiler/runtime emitted warnings; semantic correctness is not established"
+  },
+  "warning_message_categories": {
+    "empty_or_invalid_encoded_extent": 193,
+    "ignored_invalid_transform": 83,
+    "invalid_or_questionable_stacking": 8,
+    "invalid_aggregation": 4,
+    "runtime_logged_error": 4,
+    "encoding_dropped": 3,
+    "conflicting_field_parse": 3,
+    "other_warning": 2
+  },
+  "preflight_error_categories": {
+    "E5_JSON": 96,
+    "E5_DATA_BINDING": 37,
+    "E2_COLUMN_HALLUCINATION": 25
+  },
+  "by_table_stratum": {
+    "multiple_table": {
+      "total": 936,
+      "specs": 264,
+      "schema_pass": 182,
+      "render_pass": 215,
+      "nonempty_pass": 213,
+      "strict_technical_pass": 177,
+      "warning_free_technical_pass": 117
+    },
+    "single_table": {
+      "total": 1588,
+      "specs": 1543,
+      "schema_pass": 1402,
+      "render_pass": 1490,
+      "nonempty_pass": 1488,
+      "strict_technical_pass": 1381,
+      "warning_free_technical_pass": 1364
+    }
+  },
+  "by_chart_type": {
+    "Bar": {
+      "total": 1607,
+      "specs": 1189,
+      "schema_pass": 1023,
+      "render_pass": 1124,
+      "nonempty_pass": 1123,
+      "strict_technical_pass": 1009,
+      "warning_free_technical_pass": 963
+    },
+    "Grouping Line": {
+      "total": 25,
+      "specs": 19,
+      "schema_pass": 17,
+      "render_pass": 19,
+      "nonempty_pass": 19,
+      "strict_technical_pass": 17,
+      "warning_free_technical_pass": 17
+    },
+    "Grouping Scatter": {
+      "total": 58,
+      "specs": 49,
+      "schema_pass": 48,
+      "render_pass": 49,
+      "nonempty_pass": 48,
+      "strict_technical_pass": 48,
+      "warning_free_technical_pass": 46
+    },
+    "Line": {
+      "total": 123,
+      "specs": 91,
+      "schema_pass": 83,
+      "render_pass": 82,
+      "nonempty_pass": 82,
+      "strict_technical_pass": 80,
+      "warning_free_technical_pass": 72
+    },
+    "Pie": {
+      "total": 561,
+      "specs": 345,
+      "schema_pass": 312,
+      "render_pass": 324,
+      "nonempty_pass": 323,
+      "strict_technical_pass": 306,
+      "warning_free_technical_pass": 291
+    },
+    "Scatter": {
+      "total": 80,
+      "specs": 59,
+      "schema_pass": 54,
+      "render_pass": 56,
+      "nonempty_pass": 55,
+      "strict_technical_pass": 53,
+      "warning_free_technical_pass": 50
+    },
+    "Stacked Bar": {
+      "total": 70,
+      "specs": 55,
+      "schema_pass": 47,
+      "render_pass": 51,
+      "nonempty_pass": 51,
+      "strict_technical_pass": 45,
+      "warning_free_technical_pass": 42
+    }
+  },
+  "by_hardness": {
+    "Easy": {
+      "total": 622,
+      "specs": 593,
+      "schema_pass": 571,
+      "render_pass": 589,
+      "nonempty_pass": 587,
+      "strict_technical_pass": 569,
+      "warning_free_technical_pass": 558
+    },
+    "Extra Hard": {
+      "total": 237,
+      "specs": 92,
+      "schema_pass": 60,
+      "render_pass": 60,
+      "nonempty_pass": 58,
+      "strict_technical_pass": 50,
+      "warning_free_technical_pass": 38
+    },
+    "Hard": {
+      "total": 535,
+      "specs": 259,
+      "schema_pass": 196,
+      "render_pass": 219,
+      "nonempty_pass": 219,
+      "strict_technical_pass": 187,
+      "warning_free_technical_pass": 163
+    },
+    "Medium": {
+      "total": 1130,
+      "specs": 863,
+      "schema_pass": 757,
+      "render_pass": 837,
+      "nonempty_pass": 837,
+      "strict_technical_pass": 752,
+      "warning_free_technical_pass": 722
+    }
+  }
+}

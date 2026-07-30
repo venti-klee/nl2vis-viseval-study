@@ -1,0 +1,3 @@
+sample_id,dataset,split,stratum,query,language,tables_json,gold_semantics_json,valid_interpretations_json,answerable,perturbation_group_id,ambiguity_group_id,source_version
+example-001,Self-CN,test,real_query,按年份展示各地区销售额趋势,zh,"[{""name"":""sales"",""path"":""data/raw/self_cn/sales.csv"",""columns"":[{""name"":""year"",""type"":""temporal""},{""name"":""region"",""type"":""nominal""},{""name"":""sales"",""type"":""quantitative""}],""sample_rows"":[{""year"":""2025"",""region"":""华东"",""sales"":120}]}]","{""columns"":[""year"",""region"",""sales""],""group_by"":[""year"",""region""],""aggregations"":[{""field"":""sales"",""op"":""sum""}],""legal_chart_types"":[""line""],""encodings"":{""x"":""year"",""y"":""sum(sales)"",""color"":""region""}}","[]",true,,,v1
+
